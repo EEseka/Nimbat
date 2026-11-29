@@ -59,6 +59,7 @@ data class Movement(
 )
 
 sealed interface WatchReading {
+    /** Judged over the last second, so a click can't flash a warning. */
     val isToneClear: Boolean
 
     /** Learning the still room; [progress] runs from 0 to 1. */
@@ -83,6 +84,7 @@ sealed interface WatchReading {
  */
 class MovementDetector(range: WatchRange) {
     private val room = StillRoom()
+    private val toneWatch = ToneWatch()
     private val triggerDb = when (range) {
         WatchRange.NEAR -> NEAR_TRIGGER_DB
         WatchRange.ROOM -> ROOM_TRIGGER_DB
@@ -101,8 +103,9 @@ class MovementDetector(range: WatchRange) {
     fun read(motion: Motion): WatchReading {
         // A tone still fading in isn't a lost one
         val isToneClear = motion.toneClarityDb >= TONE_CLEAR_DB || room.isSettling
+        val isToneHeard = toneWatch.isHeardAfter(isToneClear)
         room.learn(motion, isToneClear)?.let { progress ->
-            return WatchReading.Calibrating(progress = progress, isToneClear = isToneClear)
+            return WatchReading.Calibrating(progress = progress, isToneClear = isToneHeard)
         }
         readingIndex = readingIndex.saturatingIncrement()
 
@@ -117,16 +120,16 @@ class MovementDetector(range: WatchRange) {
         recentActivity.addLast(isActive)
         if (recentActivity.size > CONFIRM_WINDOW_READINGS) recentActivity.removeFirst()
 
-        val current = movement ?: return watchForStart(towardRiseDb, awayRiseDb, riseDb, isActive, isToneClear)
+        val current = movement ?: return watchForStart(towardRiseDb, awayRiseDb, riseDb, isActive, isToneHeard)
         current.add(towardRiseDb, awayRiseDb, riseDb, isActive, readingIndex)
         if (readingIndex - current.startIndex > LONG_MOVEMENT_READINGS && isToneClear) {
             room.drift(motion, towardRiseDb, awayRiseDb)
         }
-        if (quietInARow < END_QUIET_READINGS) return watching(riseDb, isToneClear, isMoving = true)
+        if (quietInARow < END_QUIET_READINGS) return watching(riseDb, isToneHeard, isMoving = true)
 
         movement = null
         recentActivity.clear()
-        return watching(riseDb, isToneClear, endedMovement = current.toMovement())
+        return watching(riseDb, isToneHeard, endedMovement = current.toMovement())
     }
 
     private fun watchForStart(
@@ -134,20 +137,20 @@ class MovementDetector(range: WatchRange) {
         awayRiseDb: Double,
         riseDb: Double,
         isActive: Boolean,
-        isToneClear: Boolean
+        isToneHeard: Boolean
     ): WatchReading {
-        if (recentActivity.count { it } < CONFIRM_READINGS) return watching(riseDb, isToneClear)
+        if (recentActivity.count { it } < CONFIRM_READINGS) return watching(riseDb, isToneHeard)
 
         val readingsSinceFirstActive = recentActivity.size - 1 - recentActivity.indexOf(true)
         movement = MovementInProgress(startIndex = readingIndex - readingsSinceFirstActive).apply {
             add(towardRiseDb, awayRiseDb, riseDb, isActive, readingIndex)
         }
-        return watching(riseDb, isToneClear, isMoving = true, hasMovementStarted = true)
+        return watching(riseDb, isToneHeard, isMoving = true, hasMovementStarted = true)
     }
 
     private fun watching(
         riseDb: Double,
-        isToneClear: Boolean,
+        isToneHeard: Boolean,
         isMoving: Boolean = false,
         hasMovementStarted: Boolean = false,
         endedMovement: Movement? = null
@@ -156,7 +159,7 @@ class MovementDetector(range: WatchRange) {
         isMoving = isMoving,
         hasMovementStarted = hasMovementStarted,
         endedMovement = endedMovement,
-        isToneClear = isToneClear
+        isToneClear = isToneHeard
     )
 
     private class MovementInProgress(val startIndex: Int) {

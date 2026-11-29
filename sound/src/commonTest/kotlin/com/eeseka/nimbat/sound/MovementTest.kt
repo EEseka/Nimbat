@@ -145,7 +145,8 @@ class MovementTest {
 
         val readings = detector.readAll(toneLost(times = READINGS_PER_SECOND), still(times = 40))
 
-        assertThat(readings.filter { !it.isToneClear }).hasSize(READINGS_PER_SECOND)
+        assertThat(readings.any { !it.isToneClear }).isTrue()
+        assertThat(readings.last().isToneClear).isTrue()
         assertThat(readings.starts()).hasSize(1)
         assertThat(readings.ends()).hasSize(1)
     }

@@ -1,4 +1,4 @@
-package com.eeseka.nimbat.guard.presentation.util
+package com.eeseka.nimbat.core.presentation.util
 
 import androidx.compose.runtime.Composable
 import kotlinx.datetime.LocalDate
@@ -10,17 +10,18 @@ import kotlinx.datetime.format.MonthNames
 import kotlinx.datetime.format.Padding
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
-import nimbat.feature.guard.generated.resources.Res
-import nimbat.feature.guard.generated.resources.am
-import nimbat.feature.guard.generated.resources.minutes_short
-import nimbat.feature.guard.generated.resources.pm
-import nimbat.feature.guard.generated.resources.seconds_short
+import nimbat.core.generated.resources.Res
+import nimbat.core.generated.resources.am
+import nimbat.core.generated.resources.minutes_short
+import nimbat.core.generated.resources.pm
+import nimbat.core.generated.resources.seconds_short
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.Instant
 
 private const val MILLIS_PER_SECOND = 1_000.0
+private const val TENTHS_UNDER_SECONDS = 10
 private const val SECONDS_PER_MINUTE = 60
 private const val NOON_HOUR = 12
 
@@ -48,18 +49,19 @@ fun Long.toShortDateTimeLabel(): String {
     return if (isToday) toTimeLabel() else "${date.toDateLabel()} · ${toTimeLabel()}"
 }
 
-// "2.4 s" under a minute, "6 min" after
+// "2.4 s" under 10 seconds, "45 s" under a minute, "6 min" after
 @Composable
 fun Long.toDurationLabel(): String {
     val seconds = this / MILLIS_PER_SECOND
-    if (seconds < SECONDS_PER_MINUTE) {
+    if (seconds < TENTHS_UNDER_SECONDS) {
         val tenths = (seconds * 10).roundToInt()
         return stringResource(Res.string.seconds_short, "${tenths / 10}.${tenths % 10}")
     }
+    if (seconds < SECONDS_PER_MINUTE) return stringResource(Res.string.seconds_short, seconds.roundToInt().toString())
     return stringResource(Res.string.minutes_short, (seconds / SECONDS_PER_MINUTE).roundToInt())
 }
 
-// Sat 5 Sep, or Sat 5 Sep 2025 if it's not the current year
+// Sat 5 Sep, or Sat 5 Sep 2026 if it's not the current year
 private fun LocalDate.toDateLabel(): String {
     val currentYear = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).year
     val label = format(

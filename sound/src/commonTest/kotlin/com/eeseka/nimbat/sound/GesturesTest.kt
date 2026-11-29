@@ -17,6 +17,7 @@ import kotlin.test.Test
 class GesturesTest {
     private companion object {
         const val STILL_DB = -60.0
+        const val READINGS_PER_SECOND = 23
     }
 
     @Test
@@ -142,7 +143,7 @@ class GesturesTest {
     fun `losing the tone never fires and shows no motion`() {
         val detector = calibratedDetector()
 
-        val muffled = List(10) {
+        val muffled = List(READINGS_PER_SECOND) {
             Motion(towardDb = 0.0, awayDb = -30.0, speedMetersPerSecond = 2.0, toneClarityDb = 3.0)
         }
         val readings = detector.readAll(muffled)
@@ -366,7 +367,20 @@ class GesturesTest {
 
     @Test
     fun `hiss alone is never a clear tone`() {
-        assertThat(GestureDetector().read(motion(hiss())).isToneClear).isFalse()
+        val detector = GestureDetector()
+
+        val readings = List(READINGS_PER_SECOND) { detector.read(motion(hiss())) }
+
+        assertThat(readings.last().isToneClear).isFalse()
+    }
+
+    @Test
+    fun `a click drowning the tone for a moment never loses it`() {
+        val detector = calibratedDetector()
+
+        val readings = detector.readAll(still(10), List(2) { still().copy(toneClarityDb = 3.0) }, still(10))
+
+        assertThat(readings.all { it.isToneClear }).isTrue()
     }
 
     private fun calibratedDetector(): GestureDetector = GestureDetector().apply {

@@ -22,6 +22,7 @@ import com.eeseka.nimbat.sound.pairSamples
 import com.eeseka.nimbat.testing.collectInBackground
 import com.eeseka.nimbat.testing.data.FakeAppPreferences
 import com.eeseka.nimbat.testing.data.FakeAudioEngine
+import com.eeseka.nimbat.testing.data.FakeBreatheStorage
 import com.eeseka.nimbat.testing.data.FakeGuardStorage
 import com.eeseka.nimbat.testing.data.FakeOnboardingStorage
 import com.eeseka.nimbat.testing.data.FakeWaveStorage
@@ -48,6 +49,7 @@ class SettingsViewModelTest {
     private lateinit var onboardingStorage: FakeOnboardingStorage
     private lateinit var waveStorage: FakeWaveStorage
     private lateinit var guardStorage: FakeGuardStorage
+    private lateinit var breatheStorage: FakeBreatheStorage
     private lateinit var audioEngine: FakeAudioEngine
 
     @BeforeTest
@@ -58,6 +60,7 @@ class SettingsViewModelTest {
         onboardingStorage = FakeOnboardingStorage()
         waveStorage = FakeWaveStorage()
         guardStorage = FakeGuardStorage()
+        breatheStorage = FakeBreatheStorage()
         audioEngine = FakeAudioEngine()
     }
 
@@ -235,6 +238,7 @@ class SettingsViewModelTest {
         onboardingStorage.setOnboardingCompleted()
         waveStorage.setBestBatDashScore(12)
         guardStorage.startSession(GuardMode.ALARM, startedAtMillis = 0L)
+        breatheStorage.addMeasure(measuredAtMillis = 0L, durationMillis = 60_000L, breathsPerMinute = 14)
         val viewModel = createViewModel()
 
         viewModel.events.test {
@@ -251,6 +255,7 @@ class SettingsViewModelTest {
             assertThat(onboardingStorage.hasSeenOnboarding.first()).isFalse()
             assertThat(waveStorage.bestBatDashScore.first()).isEqualTo(0)
             assertThat(guardStorage.sessions.first()).isEmpty()
+            assertThat(breatheStorage.measures.first()).isEmpty()
         }
     }
 
@@ -283,6 +288,7 @@ class SettingsViewModelTest {
             onboardingStorage = onboardingStorage,
             waveStorage = waveStorage,
             guardStorage = guardStorage,
+            breatheStorage = breatheStorage,
             audioEngine = audioEngine,
             soundChecker = AudioSoundChecker(audioEngine = audioEngine, soundDispatcher = testDispatcher)
         )

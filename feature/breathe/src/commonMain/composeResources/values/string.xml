@@ -1,0 +1,45 @@
+<resources>
+    <string name="breathe">Breathe</string>
+    <string name="back">Back</string>
+
+    <string name="hero_title">See Your Breathing</string>
+    <string name="hero_body">Set your device on a desk or table in front of you, within arm's reach. Tap Start, rest your hands in your lap and sit still. Your chest's rise and fall shows up live, with how many breaths you take a minute.</string>
+    <string name="hero_body_upright">Sit facing your computer, within arm's reach. Click Start, rest your hands in your lap and keep still. Your chest's rise and fall shows up live, with how many breaths you take a minute.</string>
+    <string name="experimental">Experimental. Not a medical device.</string>
+
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="try_again">Try Again</string>
+
+    <string name="hold_still">Hold Still…</string>
+    <string name="hold_still_message">Keep still while Breathe learns how your room sounds.</string>
+    <string name="finding_rhythm">Finding Your Rhythm</string>
+    <string name="finding_rhythm_message">Keep breathing as usual. Your count shows up after about 20 seconds.</string>
+    <string name="measuring">Measuring</string>
+    <string name="measuring_message">Keep breathing as usual. The count follows your last minute.</string>
+    <string name="moving">Moving Too Much</string>
+    <string name="moving_message">Your chest gets lost in the movement. Rest your hands in your lap and sit still, and it picks up again.</string>
+    <string name="cant_find_breathing">Can't Find Your Breathing</string>
+    <string name="cant_find_breathing_message">Bring the device within arm's reach, in front of your chest, and keep your hands in your lap.</string>
+    <string name="breaths_a_minute">breaths a minute</string>
+
+    <string name="cant_hear_tone">Can't Hear the Tone</string>
+    <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call.</string>
+    <string name="stopped_listening">Breathe Stopped Listening</string>
+    <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
+    <string name="measure_too_short">Too short to count. Sit still for at least half a minute.</string>
+
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">Breathe follows your chest through the echoes, so it needs the microphone.</string>
+    <string name="microphone_blocked_browser_message">Breathe follows your chest through the echoes. Allow the microphone from the site settings next to the address bar, then come back.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+
+    <string name="measures">Measures</string>
+    <string name="measures_kept">Keeps your last %1$d measures</string>
+    <string name="clear">Clear</string>
+    <string name="clear_measures_title">Clear Your Measures?</string>
+    <string name="clear_measures_message">Every measure will be deleted.</string>
+    <string name="cancel">Cancel</string>
+    <string name="measures_empty">Each measure shows up here.</string>
+</resources>

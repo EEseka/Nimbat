@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.domain.guard.model.GuardPhase
@@ -92,6 +93,7 @@ fun GuardProblemMessage(
                         else Res.string.allow_microphone
                     ),
                     onClick = { onAction(GuardAction.OnAllowMicrophoneClick) },
+                    style = NimbatButtonStyle.CONTRAST_PRIMARY,
                     isLoading = state.isRequestingMicrophone,
                     modifier = Modifier.padding(top = 8.dp)
                 )

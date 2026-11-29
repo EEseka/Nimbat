@@ -37,6 +37,7 @@ import nimbat.feature.guard.generated.resources.Res
 import nimbat.feature.guard.generated.resources.something_moved
 import nimbat.feature.guard.generated.resources.turn_off
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val THROB_MILLIS = 450
 private const val BUZZ_GAP_MILLIS = 600L
@@ -62,7 +63,7 @@ fun AlarmOverlay(
     LaunchedEffect(Unit) {
         while (true) {
             hapticFeedback(AppHaptic.ImpactHeavy)
-            delay(BUZZ_GAP_MILLIS)
+            delay(BUZZ_GAP_MILLIS.milliseconds)
         }
     }
 

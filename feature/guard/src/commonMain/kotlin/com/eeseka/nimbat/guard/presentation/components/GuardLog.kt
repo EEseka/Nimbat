@@ -36,13 +36,13 @@ import com.eeseka.nimbat.core.design_system.theme.extended
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.guard.model.GuardLogEntryKind
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
+import com.eeseka.nimbat.core.presentation.util.toDurationLabel
+import com.eeseka.nimbat.core.presentation.util.toShortDateTimeLabel
+import com.eeseka.nimbat.core.presentation.util.toTimeLabel
 import com.eeseka.nimbat.guard.presentation.mappers.getIcon
 import com.eeseka.nimbat.guard.presentation.mappers.getTitle
 import com.eeseka.nimbat.guard.presentation.model.GuardLogEntryUi
 import com.eeseka.nimbat.guard.presentation.model.GuardSessionUi
-import com.eeseka.nimbat.guard.presentation.util.toDurationLabel
-import com.eeseka.nimbat.guard.presentation.util.toShortDateTimeLabel
-import com.eeseka.nimbat.guard.presentation.util.toTimeLabel
 import com.eeseka.nimbat.sound.GestureDirection
 import kotlinx.collections.immutable.persistentListOf
 import nimbat.feature.guard.generated.resources.Res

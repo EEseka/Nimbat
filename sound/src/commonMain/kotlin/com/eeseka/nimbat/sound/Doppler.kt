@@ -52,6 +52,12 @@ data class Motion(
     val toneClarityDb: Double,
 )
 
+/**
+ * Everything that came back at the tone's own pitch in one block, added up into one complex number. Still echoes
+ * keep it steady; something creeping closer by half a wavelength (≈ 9 mm) turns it a full circle.
+ */
+data class ToneEcho(val real: Double, val imaginary: Double)
+
 /** What the device plays on repeat while sensing: one block of the Doppler tone. */
 fun dopplerTone(): FloatArray = loopingTone(cycles = CARRIER_SLOT, sampleCount = DOPPLER_BLOCK_SIZE)
 
@@ -102,6 +108,12 @@ fun motion(block: FloatArray, temperatureC: Double = DEFAULT_TEMPERATURE_C): Mot
 /** How far [dopplerTone] stands above the background hiss around it, in dB. */
 fun toneClarityDb(block: FloatArray): Double = clarityDb(slotPowers(block))
 
+/** The tone's own slot of [block]. A breathing chest moves too slowly to shift the pitch, so it turns this instead. */
+fun toneEcho(block: FloatArray): ToneEcho {
+    val (re, im) = hannSpectrum(block)
+    return ToneEcho(real = re[CARRIER_SLOT], imaginary = im[CARRIER_SLOT])
+}
+
 /** How many readings, one every [DOPPLER_HOP] samples, fit in [seconds]. */
 internal fun readingsFor(seconds: Double): Int = (seconds * SAMPLE_RATE / DOPPLER_HOP).roundToInt()
 
@@ -117,15 +129,20 @@ private fun clarityDb(power: DoubleArray): Double {
     return relativeDb(carrierPower(power) / CARRIER_SLOT_COUNT, background)
 }
 
-/** The power in each FFT slot of a Hann-faded [block], so a loud tone doesn't spill into its neighbours. */
 private fun slotPowers(block: FloatArray): DoubleArray {
+    val (re, im) = hannSpectrum(block)
+    return DoubleArray(re.size) { re[it] * re[it] + im[it] * im[it] }
+}
+
+/** The FFT of a Hann-faded [block], so a loud tone doesn't spill into its neighbours. */
+private fun hannSpectrum(block: FloatArray): Pair<DoubleArray, DoubleArray> {
     require(block.size == DOPPLER_BLOCK_SIZE) { "block must be $DOPPLER_BLOCK_SIZE samples, was ${block.size}" }
 
     val windowed = block.copyOf().also { fadeEdges(samples = it, fadeSamples = it.size / 2) }
     val re = DoubleArray(windowed.size) { windowed[it].toDouble() }
     val im = DoubleArray(windowed.size)
     fft(re, im)
-    return DoubleArray(windowed.size) { re[it] * re[it] + im[it] * im[it] }
+    return re to im
 }
 
 /** The Hann window spreads a clean tone over its own slot and one each side. */

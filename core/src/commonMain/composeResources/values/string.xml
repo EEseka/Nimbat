@@ -12,4 +12,9 @@
     <string name="error_device_name_blank">Device name cannot be empty.</string>
     <string name="error_device_name_too_long">Device name cannot exceed 30 characters.</string>
     <string name="nimbat_logo">Nimbat logo</string>
+
+    <string name="seconds_short">%1$s s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="am">AM</string>
+    <string name="pm">PM</string>
 </resources>

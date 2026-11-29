@@ -16,5 +16,8 @@ sealed interface HomeGraphRoutes {
     data object Guard : HomeGraphRoutes
 
     @Serializable
+    data object Breathe : HomeGraphRoutes
+
+    @Serializable
     data class FeaturePlaceholder(val featureName: String) : HomeGraphRoutes
 }

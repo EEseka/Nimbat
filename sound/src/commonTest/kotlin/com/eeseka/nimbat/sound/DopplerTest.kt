@@ -6,6 +6,7 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isGreaterThan
 import assertk.assertions.isLessThan
 import kotlin.math.PI
+import kotlin.math.atan2
 import kotlin.math.sin
 import kotlin.random.Random
 import kotlin.test.Test
@@ -97,6 +98,31 @@ class DopplerTest {
 
         assertThat(toneClarityDb(heard)).isLessThan(10.0)
     }
+
+    @Test
+    fun `an echo arriving later turns the tone echo back by the same angle`() {
+        val lag = 0.7
+        val tone = dopplerTone()
+        val later = FloatArray(DOPPLER_BLOCK_SIZE) { n ->
+            sin(2 * PI * DOPPLER_CARRIER_HZ * n / SAMPLE_RATE - lag).toFloat()
+        }
+
+        val turned = angleOf(toneEcho(later)) - angleOf(toneEcho(tone))
+
+        assertThat((turned + 3 * PI) % (2 * PI) - PI).isCloseTo(-lag, 1e-3)
+    }
+
+    @Test
+    fun `a reading half a block on hears the tone upside down`() {
+        val looped = dopplerTone() + dopplerTone()
+        val first = toneEcho(looped.copyOfRange(0, DOPPLER_BLOCK_SIZE))
+        val next = toneEcho(looped.copyOfRange(DOPPLER_HOP, DOPPLER_HOP + DOPPLER_BLOCK_SIZE))
+
+        assertThat(next.real).isCloseTo(-first.real, 1e-3)
+        assertThat(next.imaginary).isCloseTo(-first.imaginary, 1e-3)
+    }
+
+    private fun angleOf(echo: ToneEcho): Double = atan2(echo.imaginary, echo.real)
 
     /** Random noise, the same every run, between −[loudness] and [loudness]. */
     private fun hiss(loudness: Double): FloatArray {

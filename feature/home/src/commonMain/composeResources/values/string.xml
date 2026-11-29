@@ -9,7 +9,7 @@
     <string name="guard">Guard</string>
     <string name="guard_description">Get an alert when something moves nearby.</string>
     <string name="breathe">Breathe</string>
-    <string name="breathe_description">Watch your breathing as a live wave.</string>
+    <string name="breathe_description">Watch your breathing rise and fall, live.</string>
     <string name="join">Join</string>
     <string name="join_description">Got a code from another device? Join it by sound.</string>
     <string name="how_far">How Far</string>

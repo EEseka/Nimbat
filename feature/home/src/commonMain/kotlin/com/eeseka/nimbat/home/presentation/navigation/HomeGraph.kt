@@ -6,6 +6,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
+import com.eeseka.nimbat.breathe.presentation.BreatheRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
 import com.eeseka.nimbat.home.presentation.components.FeaturePlaceholder
@@ -26,6 +27,7 @@ fun NavGraphBuilder.homeGraph(
                     when (feature) {
                         HomeFeature.WAVE -> navController.navigate(HomeGraphRoutes.Wave)
                         HomeFeature.GUARD -> navController.navigate(HomeGraphRoutes.Guard)
+                        HomeFeature.BREATHE -> navController.navigate(HomeGraphRoutes.Breathe)
                         else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
                     }
                 }
@@ -40,6 +42,12 @@ fun NavGraphBuilder.homeGraph(
 
         composable<HomeGraphRoutes.Guard> {
             GuardRoot(
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable<HomeGraphRoutes.Breathe> {
+            BreatheRoot(
                 navigateBack = { navController.navigateUp() }
             )
         }

@@ -58,6 +58,7 @@ fun MainShellScreen(
         currentDestination?.hierarchy?.none {
             it.hasRoute(HomeGraphRoutes.Wave::class) ||
                 it.hasRoute(HomeGraphRoutes.Guard::class) ||
+                it.hasRoute(HomeGraphRoutes.Breathe::class) ||
                 it.hasRoute(HomeGraphRoutes.FeaturePlaceholder::class)
         } ?: true
     }

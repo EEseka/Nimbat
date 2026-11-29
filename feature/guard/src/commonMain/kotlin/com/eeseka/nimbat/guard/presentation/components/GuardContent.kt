@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
 import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
 import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
@@ -134,6 +135,7 @@ private fun GuardControls(
                 hapticFeedback(AppHaptic.ImpactMedium)
                 onAction(GuardAction.OnStartClick)
             },
+            style = NimbatButtonStyle.CONTRAST_PRIMARY,
             enabled = permission == PermissionState.GRANTED
         )
     }
