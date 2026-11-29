@@ -30,6 +30,7 @@ import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoo
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
 import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.design_system.theme.extended
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import kotlinx.coroutines.delay
@@ -119,5 +120,11 @@ fun AlarmOverlay(
 @Preview(widthDp = 412, heightDp = 860)
 @Composable
 private fun AlarmOverlayPreview() {
-    AlarmOverlay(configuration = DeviceConfiguration.MOBILE_PORTRAIT, onTurnOffClick = {})
+    NimbatTheme(darkTheme = true, pureBlack = true) {
+        AlarmOverlay(
+            configuration = DeviceConfiguration.MOBILE_PORTRAIT,
+            onTurnOffClick = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.background)
+        )
+    }
 }

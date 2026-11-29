@@ -9,8 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -94,71 +91,67 @@ fun MeasuringOverlay(
     onStopClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    NimbatTheme(darkTheme = true, pureBlack = true) {
-        val green = MaterialTheme.colorScheme.extended.greenContainer
+    val green = MaterialTheme.colorScheme.extended.greenContainer
 
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            if (configuration == DeviceConfiguration.MOBILE_LANDSCAPE) {
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
-                    verticalAlignment = Alignment.CenterVertically
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (configuration == DeviceConfiguration.MOBILE_LANDSCAPE) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BoxWithConstraints(
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    BoxWithConstraints(
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        BreathBadge(state = state, badgeSize = minOf(maxWidth, maxHeight, MAX_BADGE_SIZE))
-                    }
-                    Column(
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        MeasuringMessage(state = state)
-                        Spacer(modifier = Modifier.height(16.dp))
-                        ChestTrace(
-                            chestLevels = state.chestLevels,
-                            color = green,
-                            modifier = Modifier.fillMaxWidth().height(64.dp)
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        ExperimentalNote()
-                        Spacer(modifier = Modifier.height(12.dp))
-                        StopButton(onClick = onStopClick)
-                    }
+                    BreathBadge(state = state, badgeSize = minOf(maxWidth, maxHeight, MAX_BADGE_SIZE))
                 }
-            } else {
-                BoxWithConstraints(modifier = Modifier.widthIn(max = 480.dp).fillMaxSize()) {
-                    val badgeSize = minOf(maxWidth, maxHeight * TALL_BADGE_HEIGHT_FRACTION, MAX_BADGE_SIZE)
+                Column(
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    MeasuringMessage(state = state)
+                    Spacer(modifier = Modifier.height(16.dp))
+                    ChestTrace(
+                        chestLevels = state.chestLevels,
+                        color = green,
+                        modifier = Modifier.fillMaxWidth().height(64.dp)
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    ExperimentalNote()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    StopButton(onClick = onStopClick)
+                }
+            }
+        } else {
+            BoxWithConstraints(modifier = Modifier.widthIn(max = 480.dp).fillMaxSize()) {
+                val badgeSize = minOf(maxWidth, maxHeight * TALL_BADGE_HEIGHT_FRACTION, MAX_BADGE_SIZE)
 
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Spacer(modifier = Modifier.weight(1f))
-                        BreathBadge(state = state, badgeSize = badgeSize)
-                        Spacer(modifier = Modifier.height(32.dp))
-                        MeasuringMessage(state = state)
-                        Spacer(modifier = Modifier.height(24.dp))
-                        ChestTrace(
-                            chestLevels = state.chestLevels,
-                            color = green,
-                            modifier = Modifier.fillMaxWidth().height(96.dp)
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        ExperimentalNote()
-                        Spacer(modifier = Modifier.height(12.dp))
-                        StopButton(onClick = onStopClick)
-                    }
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    BreathBadge(state = state, badgeSize = badgeSize)
+                    Spacer(modifier = Modifier.height(32.dp))
+                    MeasuringMessage(state = state)
+                    Spacer(modifier = Modifier.height(24.dp))
+                    ChestTrace(
+                        chestLevels = state.chestLevels,
+                        color = green,
+                        modifier = Modifier.fillMaxWidth().height(96.dp)
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    ExperimentalNote()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    StopButton(onClick = onStopClick)
                 }
             }
         }
@@ -308,14 +301,17 @@ private fun StopButton(onClick: () -> Unit) {
 @Preview(widthDp = 412, heightDp = 860)
 @Composable
 private fun MeasuringOverlayPreview() {
-    MeasuringOverlay(
-        state = BreatheState(
-            phase = BreathePhase.MEASURING,
-            breathsPerMinute = 14,
-            chestLevels = List(BreatheConstants.CHEST_TRACE_LEVELS) { i -> 0.7f * sin(2 * PI * i / 100).toFloat() }
-                .toImmutableList()
-        ),
-        configuration = DeviceConfiguration.MOBILE_PORTRAIT,
-        onStopClick = {}
-    )
+    NimbatTheme(darkTheme = true, pureBlack = true) {
+        MeasuringOverlay(
+            state = BreatheState(
+                phase = BreathePhase.MEASURING,
+                breathsPerMinute = 14,
+                chestLevels = List(BreatheConstants.CHEST_TRACE_LEVELS) { i -> 0.7f * sin(2 * PI * i / 100).toFloat() }
+                    .toImmutableList()
+            ),
+            configuration = DeviceConfiguration.MOBILE_PORTRAIT,
+            onStopClick = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.background)
+        )
+    }
 }

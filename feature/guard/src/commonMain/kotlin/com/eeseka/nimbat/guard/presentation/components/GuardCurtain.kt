@@ -45,51 +45,48 @@ fun GuardCurtain(
         focusRequester.requestFocus()
     }
 
-    NimbatTheme(darkTheme = true, pureBlack = true) {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .focusRequester(focusRequester)
-                .onKeyEvent { event ->
-                    if (event.type == KeyEventType.KeyDown) onLift()
-                    true
-                }
-                .focusable()
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onLift
-                )
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                GuardScene(
-                    configuration = DeviceConfiguration.DESKTOP,
-                    color = MaterialTheme.colorScheme.extended.coralContainer,
-                    screenColor = MaterialTheme.colorScheme.background,
-                    pulseMillis = 4_000,
-                    modifier = Modifier.size(200.dp)
-                )
-
-                NimbatText(
-                    text = stringResource(Res.string.away),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center
-                )
-                NimbatText(
-                    text = stringResource(Res.string.away_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .focusRequester(focusRequester)
+            .onKeyEvent { event ->
+                if (event.type == KeyEventType.KeyDown) onLift()
+                true
             }
+            .focusable()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onLift
+            )
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            GuardScene(
+                configuration = DeviceConfiguration.DESKTOP,
+                color = MaterialTheme.colorScheme.extended.coralContainer,
+                screenColor = MaterialTheme.colorScheme.background,
+                pulseMillis = 4_000,
+                modifier = Modifier.size(200.dp)
+            )
+
+            NimbatText(
+                text = stringResource(Res.string.away),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center
+            )
+            NimbatText(
+                text = stringResource(Res.string.away_message),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -97,5 +94,7 @@ fun GuardCurtain(
 @Preview(widthDp = 1280, heightDp = 800)
 @Composable
 private fun GuardCurtainPreview() {
-    GuardCurtain(onLift = {})
+    NimbatTheme(darkTheme = true, pureBlack = true) {
+        GuardCurtain(onLift = {}, modifier = Modifier.background(MaterialTheme.colorScheme.background))
+    }
 }
