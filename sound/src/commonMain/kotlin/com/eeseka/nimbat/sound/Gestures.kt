@@ -36,6 +36,7 @@ enum class GestureDirection { TOWARD, AWAY }
 data class Gesture(val direction: GestureDirection, val speedMetersPerSecond: Double)
 
 sealed interface GestureReading {
+    /** Judged over the last second, so a click can't flash a warning. */
     val isToneClear: Boolean
 
     /** Learning the still room; [progress] runs from 0 to 1. */
@@ -60,6 +61,7 @@ sealed interface GestureReading {
  */
 class GestureDetector {
     private val room = StillRoom()
+    private val toneWatch = ToneWatch()
     private var roomBumpsDb = 0.0 // The biggest rise the room made by itself lately, fading
 
     private var stroke: GestureDirection? = null
@@ -75,10 +77,11 @@ class GestureDetector {
 
     fun read(motion: Motion): GestureReading {
         val isToneClear = motion.toneClarityDb >= TONE_CLEAR_DB
+        val isToneHeard = toneWatch.isHeardAfter(isToneClear)
         room.learn(motion, isToneClear)?.let { progress ->
-            return GestureReading.Calibrating(progress = progress, isToneClear = isToneClear)
+            return GestureReading.Calibrating(progress = progress, isToneClear = isToneHeard)
         }
-        if (!isToneClear) return toneLost()
+        if (!isToneClear) return toneLost(isToneHeard)
 
         val isClatter = room.isClatter(motion)
         val towardRiseDb = room.towardRiseDb(motion)
@@ -87,18 +90,18 @@ class GestureDetector {
             towardRiseDb = towardRiseDb.coerceAtLeast(0.0),
             awayRiseDb = awayRiseDb.coerceAtLeast(0.0),
             gesture = detect(motion, towardRiseDb, awayRiseDb, isClatter),
-            isToneClear = true,
+            isToneClear = isToneHeard,
         )
     }
 
     /** Losing the tone looks like a huge rise, so nothing fires or is learned until the room is quiet again. */
-    private fun toneLost(): GestureReading {
+    private fun toneLost(isToneHeard: Boolean): GestureReading {
         didLastStrokeFire = false
         isBlocked = true
         stroke = null
         strokeReadings = 0
         quietInARow = 0
-        return GestureReading.Sensing(towardRiseDb = 0.0, awayRiseDb = 0.0, gesture = null, isToneClear = false)
+        return GestureReading.Sensing(towardRiseDb = 0.0, awayRiseDb = 0.0, gesture = null, isToneClear = isToneHeard)
     }
 
     private fun detect(

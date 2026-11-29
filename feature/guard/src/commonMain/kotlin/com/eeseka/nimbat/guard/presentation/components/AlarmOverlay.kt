@@ -30,6 +30,7 @@ import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoo
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
 import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.design_system.theme.extended
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import kotlinx.coroutines.delay
@@ -37,6 +38,7 @@ import nimbat.feature.guard.generated.resources.Res
 import nimbat.feature.guard.generated.resources.something_moved
 import nimbat.feature.guard.generated.resources.turn_off
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val THROB_MILLIS = 450
 private const val BUZZ_GAP_MILLIS = 600L
@@ -62,7 +64,7 @@ fun AlarmOverlay(
     LaunchedEffect(Unit) {
         while (true) {
             hapticFeedback(AppHaptic.ImpactHeavy)
-            delay(BUZZ_GAP_MILLIS)
+            delay(BUZZ_GAP_MILLIS.milliseconds)
         }
     }
 
@@ -118,5 +120,11 @@ fun AlarmOverlay(
 @Preview(widthDp = 412, heightDp = 860)
 @Composable
 private fun AlarmOverlayPreview() {
-    AlarmOverlay(configuration = DeviceConfiguration.MOBILE_PORTRAIT, onTurnOffClick = {})
+    NimbatTheme(darkTheme = true, pureBlack = true) {
+        AlarmOverlay(
+            configuration = DeviceConfiguration.MOBILE_PORTRAIT,
+            onTurnOffClick = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.background)
+        )
+    }
 }

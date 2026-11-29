@@ -1,5 +1,6 @@
 package com.eeseka.nimbat.di
 
+import com.eeseka.nimbat.breathe.presentation.di.breathePresentationModule
 import com.eeseka.nimbat.core.data.di.coreDataModule
 import com.eeseka.nimbat.guard.presentation.di.guardPresentationModule
 import com.eeseka.nimbat.home.presentation.di.homePresentationModule
@@ -19,6 +20,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             homePresentationModule,
             wavePresentationModule,
             guardPresentationModule,
+            breathePresentationModule,
             settingsPresentationModule
         )
     }

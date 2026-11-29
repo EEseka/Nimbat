@@ -125,6 +125,7 @@ fun WaveStatus(
                         else Res.string.allow_microphone
                     ),
                     onClick = { onAction(WaveAction.OnAllowMicrophoneClick) },
+                    style = NimbatButtonStyle.CONTRAST_PRIMARY,
                     isLoading = state.isRequestingMicrophone,
                     modifier = buttonModifier
                 )

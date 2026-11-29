@@ -34,6 +34,7 @@ import com.mohamedrejeb.calf.ui.button.LiquidGlassButtonColors
 
 enum class NimbatButtonStyle {
     PRIMARY,
+    CONTRAST_PRIMARY,
     DESTRUCTIVE_PRIMARY,
     SECONDARY,
     DESTRUCTIVE_SECONDARY,
@@ -62,6 +63,13 @@ fun NimbatButton(
         NimbatButtonStyle.PRIMARY -> ButtonDefaults.buttonColors(
             containerColor = scheme.primaryContainer,
             contentColor = scheme.onPrimaryContainer,
+            disabledContainerColor = disabledContainer,
+            disabledContentColor = disabledContent
+        )
+
+        NimbatButtonStyle.CONTRAST_PRIMARY -> ButtonDefaults.buttonColors(
+            containerColor = scheme.inverseSurface,
+            contentColor = scheme.inverseOnSurface,
             disabledContainerColor = disabledContainer,
             disabledContentColor = disabledContent
         )
@@ -100,6 +108,13 @@ fun NimbatButton(
             tintColor = scheme.primaryContainer,
             surfaceColor = scheme.primaryContainer,
             contentColor = scheme.onPrimaryContainer,
+            disabledContentColor = disabledContent
+        )
+
+        NimbatButtonStyle.CONTRAST_PRIMARY -> LiquidGlassButtonColors(
+            tintColor = scheme.inverseSurface,
+            surfaceColor = scheme.inverseSurface,
+            contentColor = scheme.inverseOnSurface,
             disabledContentColor = disabledContent
         )
 

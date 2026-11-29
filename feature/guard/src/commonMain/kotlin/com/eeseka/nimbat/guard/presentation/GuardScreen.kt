@@ -21,6 +21,7 @@ import com.eeseka.nimbat.core.design_system.components.buttons.NimbatIconButton
 import com.eeseka.nimbat.core.design_system.components.layouts.NimbatScaffold
 import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.NimbatDialog
 import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.NimbatFlashType
+import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.NimbatFullScreenDialog
 import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.showFlashMessage
 import com.eeseka.nimbat.core.design_system.components.navigation.NimbatIosBarButtonItem
 import com.eeseka.nimbat.core.design_system.components.navigation.NimbatTopAppBar
@@ -133,104 +134,122 @@ fun GuardScreen(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        NimbatScaffold(
-            snackbarHostState = snackbarHostState,
-            topBar = {
-                if (isRunning) return@NimbatScaffold
-                val backLabel = stringResource(Res.string.back)
+    NimbatScaffold(
+        snackbarHostState = snackbarHostState.takeIf { !isRunning },
+        topBar = {
+            val backLabel = stringResource(Res.string.back)
 
-                NimbatTopAppBar(
-                    title = stringResource(Res.string.guard),
-                    navigationIcon = {
-                        NimbatIconButton(
-                            onClick = {
-                                hapticFeedback(AppHaptic.ImpactLight)
-                                navigateBack()
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Lucide.ChevronLeft,
-                                contentDescription = backLabel
-                            )
+            NimbatTopAppBar(
+                title = stringResource(Res.string.guard),
+                navigationIcon = {
+                    NimbatIconButton(
+                        onClick = {
+                            hapticFeedback(AppHaptic.ImpactLight)
+                            navigateBack()
                         }
-                    },
-                    iosLeadingItems = persistentListOf(
-                        NimbatIosBarButtonItem(
-                            sfSymbol = "chevron.left",
-                            onClick = {
-                                hapticFeedback(AppHaptic.ImpactLight)
-                                navigateBack()
-                            }
+                    ) {
+                        Icon(
+                            imageVector = Lucide.ChevronLeft,
+                            contentDescription = backLabel
                         )
+                    }
+                },
+                iosLeadingItems = persistentListOf(
+                    NimbatIosBarButtonItem(
+                        sfSymbol = "chevron.left",
+                        onClick = {
+                            hapticFeedback(AppHaptic.ImpactLight)
+                            navigateBack()
+                        }
                     )
                 )
-            }
-        ) { scaffoldPadding ->
-            val topInset = scaffoldPadding.calculateTopPadding() + 16.dp
-            val bottomInset = scaffoldPadding.calculateBottomPadding() + 16.dp
+            )
+        }
+    ) { scaffoldPadding ->
+        val topInset = scaffoldPadding.calculateTopPadding() + 16.dp
+        val bottomInset = scaffoldPadding.calculateBottomPadding() + 16.dp
 
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopCenter
-            ) {
-                when (config) {
-                    DeviceConfiguration.MOBILE_PORTRAIT,
-                    DeviceConfiguration.TABLET_PORTRAIT -> {
-                        SinglePaneGuard(
-                            state = state,
-                            configuration = config,
-                            canOpenAppSettings = canOpenAppSettings,
-                            isScreenUpright = isScreenUpright,
-                            isWeb = isWeb,
-                            topInset = topInset,
-                            bottomInset = bottomInset,
-                            onAction = onAction
-                        )
-                    }
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            when (config) {
+                DeviceConfiguration.MOBILE_PORTRAIT,
+                DeviceConfiguration.TABLET_PORTRAIT -> {
+                    SinglePaneGuard(
+                        state = state,
+                        configuration = config,
+                        canOpenAppSettings = canOpenAppSettings,
+                        isScreenUpright = isScreenUpright,
+                        isWeb = isWeb,
+                        topInset = topInset,
+                        bottomInset = bottomInset,
+                        onAction = onAction
+                    )
+                }
 
-                    DeviceConfiguration.MOBILE_LANDSCAPE,
-                    DeviceConfiguration.TABLET_LANDSCAPE,
-                    DeviceConfiguration.DESKTOP -> {
-                        TwoPaneGuard(
-                            state = state,
-                            configuration = config,
-                            canOpenAppSettings = canOpenAppSettings,
-                            isScreenUpright = isScreenUpright,
-                            isWeb = isWeb,
-                            topInset = topInset,
-                            bottomInset = bottomInset,
-                            onAction = onAction
-                        )
-                    }
+                DeviceConfiguration.MOBILE_LANDSCAPE,
+                DeviceConfiguration.TABLET_LANDSCAPE,
+                DeviceConfiguration.DESKTOP -> {
+                    TwoPaneGuard(
+                        state = state,
+                        configuration = config,
+                        canOpenAppSettings = canOpenAppSettings,
+                        isScreenUpright = isScreenUpright,
+                        isWeb = isWeb,
+                        topInset = topInset,
+                        bottomInset = bottomInset,
+                        onAction = onAction
+                    )
                 }
             }
         }
+    }
 
-        when (state.phase) {
-            GuardPhase.COUNTDOWN,
-            GuardPhase.CALIBRATING,
-            GuardPhase.WATCHING -> WatchingOverlay(
-                state = state,
-                configuration = config,
-                onStopClick = {
+    if (isRunning) {
+        NimbatFullScreenDialog(
+            onDismissRequest = {
+                if (state.phase == GuardPhase.CURTAIN) {
+                    onAction(GuardAction.OnCurtainLifted)
+                } else {
                     hapticFeedback(AppHaptic.ImpactLight)
                     onAction(GuardAction.OnStopClick)
                 }
-            )
+            }
+        ) {
+            NimbatTheme(darkTheme = true, pureBlack = true) {
+                // The dialog covers the screen's own scaffold, so this one only hosts the flashes
+                NimbatScaffold(
+                    snackbarHostState = snackbarHostState,
+                    applyHorizontalInsets = false
+                ) {
+                    when (state.phase) {
+                        GuardPhase.COUNTDOWN,
+                        GuardPhase.CALIBRATING,
+                        GuardPhase.WATCHING -> WatchingOverlay(
+                            state = state,
+                            configuration = config,
+                            onStopClick = {
+                                hapticFeedback(AppHaptic.ImpactLight)
+                                onAction(GuardAction.OnStopClick)
+                            }
+                        )
 
-            GuardPhase.RINGING -> AlarmOverlay(
-                configuration = config,
-                onTurnOffClick = {
-                    hapticFeedback(AppHaptic.ImpactMedium)
-                    onAction(GuardAction.OnStopClick)
+                        GuardPhase.RINGING -> AlarmOverlay(
+                            configuration = config,
+                            onTurnOffClick = {
+                                hapticFeedback(AppHaptic.ImpactMedium)
+                                onAction(GuardAction.OnStopClick)
+                            }
+                        )
+
+                        GuardPhase.CURTAIN -> GuardCurtain(onLift = { onAction(GuardAction.OnCurtainLifted) })
+
+                        GuardPhase.IDLE,
+                        GuardPhase.FAILED -> Unit
+                    }
                 }
-            )
-
-            GuardPhase.CURTAIN -> GuardCurtain(onLift = { onAction(GuardAction.OnCurtainLifted) })
-
-            GuardPhase.IDLE,
-            GuardPhase.FAILED -> Unit
+            }
         }
     }
 }

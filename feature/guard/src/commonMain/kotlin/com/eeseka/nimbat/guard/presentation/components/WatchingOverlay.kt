@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
+import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.design_system.theme.extended
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
 import com.eeseka.nimbat.core.domain.guard.model.GuardPhase
@@ -178,9 +179,12 @@ private fun WatchingMessage(state: GuardState) {
 @Preview(widthDp = 412, heightDp = 860)
 @Composable
 private fun WatchingOverlayPreview() {
-    WatchingOverlay(
-        state = GuardState(phase = GuardPhase.COUNTDOWN, countdownSeconds = 7),
-        configuration = DeviceConfiguration.MOBILE_PORTRAIT,
-        onStopClick = {}
-    )
+    NimbatTheme(darkTheme = true, pureBlack = true) {
+        WatchingOverlay(
+            state = GuardState(phase = GuardPhase.COUNTDOWN, countdownSeconds = 7),
+            configuration = DeviceConfiguration.MOBILE_PORTRAIT,
+            onStopClick = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.background)
+        )
+    }
 }

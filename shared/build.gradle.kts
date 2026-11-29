@@ -60,6 +60,7 @@ kotlin {
             implementation(projects.feature.settings)
             implementation(projects.feature.wave)
             implementation(projects.feature.guard)
+            implementation(projects.feature.breathe)
         }
 
         commonTest.dependencies {

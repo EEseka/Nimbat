@@ -45,7 +45,6 @@ kotlin {
             implementation(libs.icons.lucide.cmp)
 
             implementation(libs.kotlinx.collections.immutable)
-            implementation(libs.kotlinx.datetime)
 
             implementation(projects.core)
             implementation(projects.sound)

@@ -7,14 +7,15 @@ import androidx.lifecycle.viewModelScope
 import com.eeseka.nimbat.core.domain.audio.AudioEngine
 import com.eeseka.nimbat.core.domain.audio.SoundCheckProgress
 import com.eeseka.nimbat.core.domain.audio.SoundChecker
+import com.eeseka.nimbat.core.domain.breathe.BreatheStorage
 import com.eeseka.nimbat.core.domain.device.validation.DeviceNameValidationState
 import com.eeseka.nimbat.core.domain.device.validation.DeviceNameValidator
+import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.onboarding.OnboardingStorage
 import com.eeseka.nimbat.core.domain.settings.AppPreferences
 import com.eeseka.nimbat.core.domain.settings.AppTheme
 import com.eeseka.nimbat.core.domain.settings.MeasurementUnits
 import com.eeseka.nimbat.core.domain.util.PlatformUtils
-import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.wave.WaveStorage
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import com.eeseka.nimbat.core.presentation.device.mappers.toUiText
@@ -38,6 +39,7 @@ class SettingsViewModel(
     private val onboardingStorage: OnboardingStorage,
     private val waveStorage: WaveStorage,
     private val guardStorage: GuardStorage,
+    private val breatheStorage: BreatheStorage,
     private val audioEngine: AudioEngine,
     private val soundChecker: SoundChecker
 ) : ViewModel() {
@@ -282,6 +284,7 @@ class SettingsViewModel(
             onboardingStorage.clear()
             waveStorage.clear()
             guardStorage.clear()
+            breatheStorage.clear()
             _state.update { it.copy(isClearingData = false) }
             eventChannel.send(SettingsEvent.DataCleared)
         }
