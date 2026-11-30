@@ -11,6 +11,7 @@ import nimbat.feature.onboarding.generated.resources.Res
 import nimbat.feature.onboarding.generated.resources.allow_microphone
 import nimbat.feature.onboarding.generated.resources.asking
 import nimbat.feature.onboarding.generated.resources.get_started
+import nimbat.feature.onboarding.generated.resources.got_a_code
 import nimbat.feature.onboarding.generated.resources.listening
 import nimbat.feature.onboarding.generated.resources.next
 import nimbat.feature.onboarding.generated.resources.open_settings
@@ -29,7 +30,13 @@ fun OnboardingPage.getControlsUi(
 ): OnboardingControlsUi {
     val next = stringResource(Res.string.next)
     return when (this) {
-        OnboardingPage.SONAR, OnboardingPage.DISTANCE, OnboardingPage.MOTION -> OnboardingControlsUi(
+        OnboardingPage.SONAR -> OnboardingControlsUi(
+            primaryText = next,
+            onPrimaryClick = onNext,
+            secondaryText = stringResource(Res.string.got_a_code),
+            onSecondaryClick = { onAction(OnboardingAction.OnGotCodeClick) }
+        )
+        OnboardingPage.DISTANCE, OnboardingPage.MOTION -> OnboardingControlsUi(
             primaryText = next,
             onPrimaryClick = onNext
         )

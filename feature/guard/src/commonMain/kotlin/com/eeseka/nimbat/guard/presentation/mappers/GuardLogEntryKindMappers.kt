@@ -9,8 +9,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MicOff
 import com.eeseka.nimbat.core.domain.guard.model.GuardLogEntryKind
 import nimbat.feature.guard.generated.resources.Res
-import nimbat.feature.guard.generated.resources.alarm_went_off
 import nimbat.feature.guard.generated.resources.movement
+import nimbat.feature.guard.generated.resources.something_moved
 import nimbat.feature.guard.generated.resources.tone_lost
 import nimbat.feature.guard.generated.resources.walked_away
 import org.jetbrains.compose.resources.stringResource
@@ -19,7 +19,7 @@ import org.jetbrains.compose.resources.stringResource
 fun GuardLogEntryKind.getTitle(): String = stringResource(
     when (this) {
         GuardLogEntryKind.MOVEMENT -> Res.string.movement
-        GuardLogEntryKind.ALARM -> Res.string.alarm_went_off
+        GuardLogEntryKind.ALARM -> Res.string.something_moved
         GuardLogEntryKind.TONE_LOST -> Res.string.tone_lost
         GuardLogEntryKind.WALKED_AWAY -> Res.string.walked_away
     }

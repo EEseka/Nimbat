@@ -76,7 +76,7 @@ class GestureDetector {
     private var quietSinceLastStroke = 0
 
     fun read(motion: Motion): GestureReading {
-        val isToneClear = motion.toneClarityDb >= TONE_CLEAR_DB
+        val isToneClear = motion.toneClarityDb >= TONE_CLEAR_DB || room.isSettling
         val isToneHeard = toneWatch.isHeardAfter(isToneClear)
         room.learn(motion, isToneClear)?.let { progress ->
             return GestureReading.Calibrating(progress = progress, isToneClear = isToneHeard)

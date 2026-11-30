@@ -170,11 +170,25 @@ class OnboardingViewModelTest {
         viewModel.events.test {
             viewModel.onAction(OnboardingAction.OnGetStartedClick)
 
-            assertThat(awaitItem()).isEqualTo(OnboardingEvent.Success)
+            assertThat(awaitItem()).isEqualTo(OnboardingEvent.Success(openJoin = false))
         }
         assertThat(appPreferences.deviceName.first()).isEqualTo("Living room laptop")
         assertThat(onboardingStorage.hasSeenOnboarding.first()).isTrue()
         assertThat(viewModel.state.value.isSaving).isFalse()
+    }
+
+    @Test
+    fun `a code skips to the microphone and opens join at the end`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.state.value.deviceNameTextState.typeText("Emma's iPhone")
+
+        viewModel.events.test {
+            viewModel.onAction(OnboardingAction.OnGotCodeClick)
+            assertThat(awaitItem()).isEqualTo(OnboardingEvent.SkipToMicrophone)
+
+            viewModel.onAction(OnboardingAction.OnGetStartedClick)
+            assertThat(awaitItem()).isEqualTo(OnboardingEvent.Success(openJoin = true))
+        }
     }
 
     @Test

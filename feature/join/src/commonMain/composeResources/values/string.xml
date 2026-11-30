@@ -1,0 +1,25 @@
+<resources>
+    <string name="join">Join</string>
+    <string name="code">Code</string>
+    <string name="code_placeholder">0000</string>
+
+    <string name="entering_code">Type the 4-digit code showing on the other device.</string>
+    <string name="sending_code">Sending the code…</string>
+    <string name="sending_again">No answer yet. Sending it again…</string>
+    <string name="listening">Listening for an answer…</string>
+    <string name="connected_to">Connected to %1$s</string>
+
+    <string name="no_answer">No Answer</string>
+    <string name="no_answer_message">Check the code is still showing on the other device, bring the devices closer and turn the volume up. Close anything else using the mic, like dictation or a call.</string>
+    <string name="full">Already Full</string>
+    <string name="full_message">The other device already has everyone it needs.</string>
+    <string name="stopped_listening">Join Stopped Listening</string>
+    <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
+    <string name="try_again">Try Again</string>
+
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">The code travels by sound, so Join needs the microphone to hear the answer.</string>
+    <string name="microphone_blocked_browser_message">The code travels by sound, so Join needs the microphone. Allow it from the site settings next to the address bar, then come back.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+</resources>

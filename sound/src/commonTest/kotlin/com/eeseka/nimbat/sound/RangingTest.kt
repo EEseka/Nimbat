@@ -39,7 +39,8 @@ class RangingTest {
         val replier = checkNotNull(hear(recording(startsAt = 3_000, ownSelf = replierSelf, isStarter = false)))
         val zero = samplesToMeters((starterSelf + replierSelf) / 2.0)
 
-        assertThat(beepBeepMeters(starter, replier, zeroMeters = zero)).isCloseTo(samplesToMeters(trip.toDouble()), 1e-9)
+        assertThat(beepBeepMeters(starter, replier, zeroMeters = zero))
+            .isCloseTo(samplesToMeters(trip.toDouble()), 1e-9)
     }
 
     @Test
@@ -62,7 +63,12 @@ class RangingTest {
 
     @Test
     fun `a stuttering recording is rejected`() {
-        val stuttered = recording(startsAt = 0, ownSelf = starterSelf, isStarter = true, starterSpacing = PAIR_SPACING + 50)
+        val stuttered = recording(
+            startsAt = 0,
+            ownSelf = starterSelf,
+            isStarter = true,
+            starterSpacing = PAIR_SPACING + 50
+        )
 
         assertThat(hear(stuttered)).isNull()
     }

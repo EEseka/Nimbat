@@ -2,8 +2,10 @@ package com.eeseka.nimbat.di
 
 import com.eeseka.nimbat.breathe.presentation.di.breathePresentationModule
 import com.eeseka.nimbat.core.data.di.coreDataModule
+import com.eeseka.nimbat.core.presentation.di.corePresentationModule
 import com.eeseka.nimbat.guard.presentation.di.guardPresentationModule
 import com.eeseka.nimbat.home.presentation.di.homePresentationModule
+import com.eeseka.nimbat.join.presentation.di.joinPresentationModule
 import com.eeseka.nimbat.onboarding.presentation.di.onboardingPresentationModule
 import com.eeseka.nimbat.settings.presentation.di.settingsPresentationModule
 import com.eeseka.nimbat.wave.presentation.di.wavePresentationModule
@@ -16,11 +18,13 @@ fun initKoin(config: KoinAppDeclaration? = null) {
         modules(
             appModule,
             coreDataModule,
+            corePresentationModule,
             onboardingPresentationModule,
             homePresentationModule,
             wavePresentationModule,
             guardPresentationModule,
             breathePresentationModule,
+            joinPresentationModule,
             settingsPresentationModule
         )
     }

@@ -20,9 +20,10 @@ class FakeAudioEngine : AudioEngine {
     }
 
     var heard: List<FloatArray> = emptyList() // What the first recording hears before falling back to [background]
-    var background = FloatArray(SILENT_BLOCK_SIZE) // What every recording hears on repeat after that: silence unless set
+    var background = FloatArray(SILENT_BLOCK_SIZE) // What every recording hears on repeat after that, silent by default
     var stallingRecordings = 0 // How many of the next recordings go quiet for good, like a mic another app took
     var isSpeakerHeard = true
+    var nearbyDevices: List<FakeAudioEngine> = emptyList() // They hear everything this one plays, like across a table
     var microphoneError: AudioError? = null
     var playError: AudioError? = null
     var loopError: AudioError? = null
@@ -55,6 +56,7 @@ class FakeAudioEngine : AudioEngine {
         playError?.let { return Result.Failure(it) }
         lastPlayed = samples
         if (isSpeakerHeard) speaker.emit(samples)
+        nearbyDevices.forEach { it.speaker.emit(samples) }
         return Result.Success(Unit)
     }
 

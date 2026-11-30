@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -22,6 +25,7 @@ import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
 import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.device.components.DeviceNameField
+import com.eeseka.nimbat.core.presentation.util.FocusOnOpenEffect
 import com.eeseka.nimbat.core.presentation.util.clearFocusOnTap
 import nimbat.feature.settings.generated.resources.Res
 import nimbat.feature.settings.generated.resources.rename_device
@@ -59,6 +63,9 @@ private fun RenameDeviceSheetContent(
     modifier: Modifier = Modifier
 ) {
     val hapticFeedback = rememberAppHaptic()
+    val focusRequester = remember { FocusRequester() }
+
+    FocusOnOpenEffect(focusRequester)
 
     Column(
         modifier = modifier
@@ -85,7 +92,8 @@ private fun RenameDeviceSheetContent(
         DeviceNameField(
             state = nameState,
             deviceIcon = deviceIcon,
-            errorMessage = errorMessage
+            errorMessage = errorMessage,
+            modifier = Modifier.focusRequester(focusRequester)
         )
 
         Spacer(modifier = Modifier.height(24.dp))

@@ -104,6 +104,18 @@ class HomeViewModelTest {
         }
     }
 
+    @Test
+    fun `arriving with a code opens join only the first time`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.onAction(HomeAction.OnOpenedWithCode)
+        assertThat(viewModel.state.value.showJoinSheet).isTrue()
+        viewModel.onAction(HomeAction.OnJoinSheetDismissed)
+        viewModel.onAction(HomeAction.OnOpenedWithCode)
+
+        assertThat(viewModel.state.value.showJoinSheet).isFalse()
+    }
+
     private fun TestScope.createViewModel(): HomeViewModel {
         val viewModel = HomeViewModel(
             appPreferences = appPreferences,

@@ -114,7 +114,7 @@ fun HomeContent(
             SectionTitle(text = stringResource(Res.string.with_another_device))
 
             JoinCard(
-                onClick = { onFeatureClick(HomeFeature.JOIN) },
+                onClick = { onAction(HomeAction.OnJoinClick) },
                 playEntrance = playEntrance,
                 enterDelayMillis = soloFeatures.size * ENTER_STAGGER_MILLIS,
                 modifier = Modifier.fillMaxWidth()

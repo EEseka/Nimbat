@@ -6,7 +6,7 @@ import androidx.navigation.compose.navigation
 import com.eeseka.nimbat.onboarding.presentation.OnboardingRoot
 
 fun NavGraphBuilder.onboardingGraph(
-    onNavigateToMain: () -> Unit
+    onNavigateToMain: (openJoin: Boolean) -> Unit
 ) {
     navigation<OnboardingGraphRoutes.Graph>(
         startDestination = OnboardingGraphRoutes.Welcome

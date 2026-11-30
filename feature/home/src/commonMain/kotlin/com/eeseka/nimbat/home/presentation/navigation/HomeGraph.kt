@@ -9,13 +9,14 @@ import androidx.navigation.toRoute
 import com.eeseka.nimbat.breathe.presentation.BreatheRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
-import com.eeseka.nimbat.home.presentation.components.FeaturePlaceholder
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
+import com.eeseka.nimbat.home.presentation.placeholder.FeaturePlaceholderRoot
 import com.eeseka.nimbat.wave.presentation.WaveRoot
 
 fun NavGraphBuilder.homeGraph(
     navController: NavController,
-    mainShellPadding: PaddingValues
+    mainShellPadding: PaddingValues,
+    openJoin: Boolean
 ) {
     navigation<HomeGraphRoutes.Graph>(
         startDestination = HomeGraphRoutes.Home
@@ -23,6 +24,7 @@ fun NavGraphBuilder.homeGraph(
         composable<HomeGraphRoutes.Home> {
             HomeRoot(
                 mainShellPadding = mainShellPadding,
+                openJoin = openJoin,
                 navigateToFeature = { feature ->
                     when (feature) {
                         HomeFeature.WAVE -> navController.navigate(HomeGraphRoutes.Wave)
@@ -30,6 +32,11 @@ fun NavGraphBuilder.homeGraph(
                         HomeFeature.BREATHE -> navController.navigate(HomeGraphRoutes.Breathe)
                         else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
                     }
+                },
+                navigateToJoinedFeature = { feature, hostName ->
+                    navController.navigate(
+                        HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
+                    )
                 }
             )
         }
@@ -53,11 +60,12 @@ fun NavGraphBuilder.homeGraph(
         }
 
         composable<HomeGraphRoutes.FeaturePlaceholder> { backStackEntry ->
-            val route: HomeGraphRoutes.FeaturePlaceholder = backStackEntry.toRoute()
-            FeaturePlaceholder(
+            val route = backStackEntry.toRoute<HomeGraphRoutes.FeaturePlaceholder>()
+
+            FeaturePlaceholderRoot(
                 feature = HomeFeature.valueOf(route.featureName),
-                mainShellPadding = mainShellPadding,
-                onBackClick = { navController.navigateUp() }
+                hostName = route.hostName,
+                navigateBack = { navController.navigateUp() }
             )
         }
     }

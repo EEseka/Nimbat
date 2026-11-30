@@ -294,8 +294,8 @@ private fun SoundSection(
 
         SettingsRow(
             icon = Lucide.Ruler,
-            badgeColor = extended.goldContainer,
-            onBadgeColor = extended.onGoldContainer,
+            badgeColor = extended.yellowContainer,
+            onBadgeColor = extended.onYellowContainer,
             title = stringResource(Res.string.units),
             index = firstIndex + 4,
             count = count,

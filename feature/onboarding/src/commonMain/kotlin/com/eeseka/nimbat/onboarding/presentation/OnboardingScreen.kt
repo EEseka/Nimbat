@@ -59,7 +59,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun OnboardingRoot(
-    navigateToMain: () -> Unit,
+    navigateToMain: (openJoin: Boolean) -> Unit,
     viewModel: OnboardingViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,6 +68,7 @@ fun OnboardingRoot(
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
+            OnboardingEvent.SkipToMicrophone -> pagerState.animateScrollToPage(OnboardingPage.MICROPHONE.ordinal)
             OnboardingEvent.MicrophoneGranted -> {
                 haptic(AppHaptic.Success)
                 snapshotFlow { pagerState.pageCount }.first { it > OnboardingPage.SOUND_CHECK.ordinal }
@@ -77,7 +78,7 @@ fun OnboardingRoot(
             is OnboardingEvent.SoundCheckFinished -> {
                 haptic(if (event.isHeard) AppHaptic.Success else AppHaptic.Warning)
             }
-            OnboardingEvent.Success -> navigateToMain()
+            is OnboardingEvent.Success -> navigateToMain(event.openJoin)
         }
     }
 
