@@ -44,6 +44,7 @@ import com.eeseka.nimbat.settings.presentation.navigation.settingsGraph
 
 @Composable
 fun MainShellScreen(
+    openJoin: Boolean,
     navigateToOnboarding: () -> Unit
 ) {
     val innerNavController = rememberNavController()
@@ -121,6 +122,7 @@ fun MainShellScreen(
                 MainShellNavHost(
                     navController = innerNavController,
                     paddingValues = PaddingValues(0.dp),
+                    openJoin = openJoin,
                     navigateToOnboarding = navigateToOnboarding,
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
@@ -129,6 +131,7 @@ fun MainShellScreen(
             MainShellNavHost(
                 navController = innerNavController,
                 paddingValues = paddingValues,
+                openJoin = openJoin,
                 navigateToOnboarding = navigateToOnboarding,
                 modifier = Modifier.fillMaxSize()
             )
@@ -140,6 +143,7 @@ fun MainShellScreen(
 private fun MainShellNavHost(
     navController: NavHostController,
     paddingValues: PaddingValues,
+    openJoin: Boolean,
     navigateToOnboarding: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -161,7 +165,8 @@ private fun MainShellNavHost(
     ) {
         homeGraph(
             navController = navController,
-            mainShellPadding = paddingValues
+            mainShellPadding = paddingValues,
+            openJoin = openJoin
         )
         composable<PlaceholderRoutes.Lab> {
             PlaceholderDestination(item = NimbatNavigationItem.LAB, mainShellPadding = paddingValues)

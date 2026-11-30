@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Laptop
@@ -40,7 +41,8 @@ fun NimbatTextField(
     maxLines: Int = 5,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null
+    outputTransformation: OutputTransformation? = null,
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge
 ) {
     val isError = errorMessage != null
     val scheme = MaterialTheme.colorScheme
@@ -64,8 +66,12 @@ fun NimbatTextField(
         BasicTextField(
             state = state,
             enabled = enabled,
-            lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(
+            lineLimits = if (singleLine) {
+                TextFieldLineLimits.SingleLine
+            } else {
+                TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines)
+            },
+            textStyle = textStyle.copy(
                 color = if (enabled) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.5f)
             ),
             keyboardOptions = keyboardOptions,
@@ -92,7 +98,8 @@ fun NimbatTextField(
                             NimbatText(
                                 text = placeholder,
                                 color = scheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                style = MaterialTheme.typography.bodyLarge
+                                style = textStyle,
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                         innerBox()

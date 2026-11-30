@@ -56,6 +56,15 @@ class GesturesTest {
     }
 
     @Test
+    fun `a tone still fading in is not taken for a lost one`() {
+        val notYetPlaying = List(READINGS_PER_SECOND / 2) { still().copy(toneClarityDb = 5.0) }
+
+        val readings = GestureDetector().readAll(notYetPlaying, still(READINGS_PER_SECOND * 2))
+
+        assertThat(readings.all { it.isToneClear }).isTrue()
+    }
+
+    @Test
     fun `a hand coming closer fires toward once`() {
         val detector = calibratedDetector()
 

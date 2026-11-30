@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -23,7 +24,9 @@ import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.ObserveAsEvents
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
 import com.eeseka.nimbat.home.presentation.components.HomeContent
+import com.eeseka.nimbat.home.presentation.mappers.toHomeFeature
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
+import com.eeseka.nimbat.join.presentation.JoinRoot
 import nimbat.feature.home.generated.resources.Res
 import nimbat.feature.home.generated.resources.home
 import org.jetbrains.compose.resources.stringResource
@@ -32,12 +35,18 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun HomeRoot(
     mainShellPadding: PaddingValues,
+    openJoin: Boolean,
     navigateToFeature: (HomeFeature) -> Unit,
+    navigateToJoinedFeature: (feature: HomeFeature, hostName: String) -> Unit,
     viewModel: HomeViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val hapticFeedback = rememberAppHaptic()
+
+    LaunchedEffect(openJoin) {
+        if (openJoin) viewModel.onAction(HomeAction.OnOpenedWithCode)
+    }
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
@@ -60,6 +69,15 @@ fun HomeRoot(
         snackbarHostState = snackbarHostState,
         onFeatureClick = navigateToFeature,
         mainShellPadding = mainShellPadding
+    )
+
+    JoinRoot(
+        visible = state.showJoinSheet,
+        onDismiss = { viewModel.onAction(HomeAction.OnJoinSheetDismissed) },
+        navigateToFeature = { feature, hostName ->
+            viewModel.onAction(HomeAction.OnJoinSheetDismissed)
+            navigateToJoinedFeature(feature.toHomeFeature(), hostName)
+        }
     )
 }
 

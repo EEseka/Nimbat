@@ -58,9 +58,14 @@ class OnboardingViewModel(
 
     private var hasAttemptedSubmit = false // Errors stay quiet until the first press, then track every keystroke.
     private var hasCheckedMicrophone = false
+    private var hasCode = false
 
     fun onAction(action: OnboardingAction) {
         when (action) {
+            OnboardingAction.OnGotCodeClick -> {
+                hasCode = true
+                viewModelScope.launch { eventChannel.send(OnboardingEvent.SkipToMicrophone) }
+            }
             OnboardingAction.OnAllowMicrophoneClick -> _state.update { it.copy(isRequestingMicrophone = true) }
             is OnboardingAction.OnMicrophonePermissionChecked -> onMicrophonePermissionChecked(action.state)
             is OnboardingAction.OnMicrophonePermissionResolved -> onMicrophonePermissionResolved(action.state)
@@ -100,7 +105,8 @@ class OnboardingViewModel(
         hasCheckedMicrophone = true
 
         // On Android a quiet check reports a blocked mic as NOT_DETERMINED, so keep PERMANENTLY_DENIED until a check says GRANTED
-        val isStillBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED && permission != PermissionState.GRANTED
+        val isStillBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED &&
+            permission != PermissionState.GRANTED
         if (isStillBlocked) return
 
         _state.update { it.copy(microphonePermission = permission) }
@@ -162,7 +168,7 @@ class OnboardingViewModel(
             appPreferences.setDeviceName(name)
             onboardingStorage.setOnboardingCompleted()
             _state.update { it.copy(isSaving = false) }
-            eventChannel.send(OnboardingEvent.Success)
+            eventChannel.send(OnboardingEvent.Success(openJoin = hasCode))
         }
     }
 

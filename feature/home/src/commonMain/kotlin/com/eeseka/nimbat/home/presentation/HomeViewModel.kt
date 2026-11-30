@@ -26,6 +26,7 @@ class HomeViewModel(
     val events = eventChannel.receiveAsFlow()
 
     private var hasLoadedInitialData = false
+    private var hasOpenedJoin = false
 
     private val _state = MutableStateFlow(HomeState())
 
@@ -46,6 +47,9 @@ class HomeViewModel(
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.OnRunSoundCheckClick -> runSoundCheck()
+            HomeAction.OnOpenedWithCode -> openJoinOnce()
+            HomeAction.OnJoinClick -> _state.update { it.copy(showJoinSheet = true) }
+            HomeAction.OnJoinSheetDismissed -> _state.update { it.copy(showJoinSheet = false) }
         }
     }
 
@@ -78,5 +82,11 @@ class HomeViewModel(
         appPreferences.setSoundCheckPassed(isHeard)
         _state.update { it.copy(isRunningSoundCheck = false) }
         eventChannel.send(HomeEvent.SoundCheckFinished(isHeard))
+    }
+
+    private fun openJoinOnce() {
+        if (hasOpenedJoin) return
+        hasOpenedJoin = true
+        _state.update { it.copy(showJoinSheet = true) }
     }
 }

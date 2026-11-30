@@ -61,7 +61,7 @@ fun loopFadeOut(block: FloatArray): FloatArray {
     return FloatArray(fadeLength) { n -> block[n] * (1 - hannRise(n, fadeLength)) }
 }
 
-/** A copy of [samples] at [volume] (0 to 1): every sample scaled, so the sound is quieter but its pitch and timing don't change. */
+/** A copy of [samples] at [volume] (0 to 1): quieter, with its pitch and timing unchanged. */
 fun atVolume(samples: FloatArray, volume: Float): FloatArray = FloatArray(samples.size) { samples[it] * volume }
 
 private fun loopFadeLength(block: FloatArray) = sampleCountFor(LOOP_FADE_SECONDS).coerceAtMost(block.size)
@@ -71,7 +71,12 @@ private fun loopFadeLength(block: FloatArray) = sampleCountFor(LOOP_FADE_SECONDS
  * The Finder scores a recording against both, because together they trace the smooth outline of the score.
  */
 internal fun chirpTwin(startHz: Double, endHz: Double, durationSeconds: Double): FloatArray {
-    val samples = rawWave(startHz = startHz, endHz = endHz, sampleCount = sampleCountFor(durationSeconds), shape = ::cos)
+    val samples = rawWave(
+        startHz = startHz,
+        endHz = endHz,
+        sampleCount = sampleCountFor(durationSeconds),
+        shape = ::cos
+    )
     fadeEdges(samples = samples, fadeSamples = samples.size / 2)
     return samples
 }

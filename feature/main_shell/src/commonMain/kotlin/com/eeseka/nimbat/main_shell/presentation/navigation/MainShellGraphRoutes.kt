@@ -7,5 +7,5 @@ sealed interface MainShellGraphRoutes {
     data object Graph : MainShellGraphRoutes
 
     @Serializable
-    data object MainShell : MainShellGraphRoutes
+    data class MainShell(val openJoin: Boolean = false) : MainShellGraphRoutes
 }

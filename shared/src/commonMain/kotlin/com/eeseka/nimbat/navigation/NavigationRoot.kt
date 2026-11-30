@@ -18,8 +18,8 @@ fun NavigationRoot(
         startDestination = startDestination
     ) {
         onboardingGraph(
-            onNavigateToMain = {
-                navController.navigate(MainShellGraphRoutes.Graph) {
+            onNavigateToMain = { openJoin ->
+                navController.navigate(MainShellGraphRoutes.MainShell(openJoin = openJoin)) {
                     popUpTo(OnboardingGraphRoutes.Graph) { inclusive = true }
                 }
             }

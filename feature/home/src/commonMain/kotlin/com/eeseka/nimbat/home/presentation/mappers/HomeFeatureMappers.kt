@@ -16,6 +16,7 @@ import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Wind
 import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.domain.pairing.model.PartnerFeature
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
 import nimbat.feature.home.generated.resources.Res
 import nimbat.feature.home.generated.resources.beam
@@ -87,6 +88,25 @@ fun HomeFeature.getIcon(): ImageVector = when (this) {
 
 fun HomeFeature.getPulseMillis(): Int = 2_400 + ordinal * 180
 
+fun HomeFeature.toPartnerFeature(): PartnerFeature? = when (this) {
+    HomeFeature.WAVE, HomeFeature.GUARD, HomeFeature.BREATHE, HomeFeature.JOIN -> null
+    HomeFeature.HOW_FAR -> PartnerFeature.HOW_FAR
+    HomeFeature.FIND_IT -> PartnerFeature.FIND_IT
+    HomeFeature.MEASURE -> PartnerFeature.MEASURE
+    HomeFeature.BEAM -> PartnerFeature.BEAM
+    HomeFeature.ROOM_MAP -> PartnerFeature.ROOM_MAP
+    HomeFeature.TRIPWIRE -> PartnerFeature.TRIPWIRE
+}
+
+fun PartnerFeature.toHomeFeature(): HomeFeature = when (this) {
+    PartnerFeature.HOW_FAR -> HomeFeature.HOW_FAR
+    PartnerFeature.FIND_IT -> HomeFeature.FIND_IT
+    PartnerFeature.MEASURE -> HomeFeature.MEASURE
+    PartnerFeature.ROOM_MAP -> HomeFeature.ROOM_MAP
+    PartnerFeature.BEAM -> HomeFeature.BEAM
+    PartnerFeature.TRIPWIRE -> HomeFeature.TRIPWIRE
+}
+
 @Composable
 fun HomeFeature.getAccentColor(): Color {
     val scheme = MaterialTheme.colorScheme
@@ -98,7 +118,7 @@ fun HomeFeature.getAccentColor(): Color {
         HomeFeature.JOIN -> scheme.primaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.tealContainer
         HomeFeature.FIND_IT -> scheme.extended.amberContainer
-        HomeFeature.MEASURE -> scheme.extended.goldContainer
+        HomeFeature.MEASURE -> scheme.extended.yellowContainer
         HomeFeature.ROOM_MAP -> scheme.extended.indigoContainer
         HomeFeature.BEAM -> scheme.tertiaryContainer
         HomeFeature.TRIPWIRE -> scheme.extended.limeContainer
@@ -116,7 +136,7 @@ fun HomeFeature.getOnAccentColor(): Color {
         HomeFeature.JOIN -> scheme.onPrimaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.onTealContainer
         HomeFeature.FIND_IT -> scheme.extended.onAmberContainer
-        HomeFeature.MEASURE -> scheme.extended.onGoldContainer
+        HomeFeature.MEASURE -> scheme.extended.onYellowContainer
         HomeFeature.ROOM_MAP -> scheme.extended.onIndigoContainer
         HomeFeature.BEAM -> scheme.onTertiaryContainer
         HomeFeature.TRIPWIRE -> scheme.extended.onLimeContainer

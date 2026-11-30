@@ -29,4 +29,12 @@
     <string name="hearing_trouble_message">This device couldn't hear itself last time. Turn the device volume up, switch off voice isolation if your mic has it, close anything else using the mic, like dictation or a call, and try somewhere quieter.</string>
     <string name="check_again">Check Again</string>
     <string name="listening">Listening…</string>
+
+    <string name="back">Back</string>
+    <string name="coming_soon">Coming soon.</string>
+    <string name="connected_to">Connected to %1$s</string>
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">Other devices join by sound, so this needs the microphone.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
 </resources>

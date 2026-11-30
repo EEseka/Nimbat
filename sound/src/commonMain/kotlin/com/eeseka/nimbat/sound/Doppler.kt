@@ -12,7 +12,10 @@ const val DOPPLER_BLOCK_SIZE = 4_096
  */
 const val DOPPLER_HOP = DOPPLER_BLOCK_SIZE / 2
 
-/** The pass mark for [toneClarityDb]: half of the 40 dB a clean hearing scores, so quiet speakers still pass and hiss (under 10) can't. */
+/**
+ * The pass mark for [toneClarityDb]: half of the 40 dB a clean hearing scores, so quiet speakers still pass and
+ * hiss (under 10) can't.
+ */
 const val TONE_CLEAR_DB = 20.0
 
 /** The FFT slot the Doppler tone sits in. */
@@ -43,7 +46,8 @@ private const val SLOT_HZ = SAMPLE_RATE.toDouble() / DOPPLER_BLOCK_SIZE
  * What one block heard moving. [towardDb] and [awayDb] are how loud the echoes from things moving
  * toward and away from the device are, compared with the tone itself (−40 dB = 100× quieter).
  * [speedMetersPerSecond] is their average speed: positive toward, negative away.
- * [toneClarityDb] is how far the tone itself stands above the background hiss: when the tone isn't heard, the echo levels mean nothing.
+ * [toneClarityDb] is how far the tone itself stands above the background hiss: when the tone isn't heard, the echo
+ * levels mean nothing.
  */
 data class Motion(
     val towardDb: Double,

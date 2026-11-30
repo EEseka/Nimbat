@@ -61,6 +61,7 @@ kotlin {
             implementation(projects.feature.wave)
             implementation(projects.feature.guard)
             implementation(projects.feature.breathe)
+            implementation(projects.feature.join)
         }
 
         commonTest.dependencies {

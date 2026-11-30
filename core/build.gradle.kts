@@ -89,6 +89,10 @@ kotlin {
 
             implementation(projects.sound)
         }
+
+        commonTest.dependencies {
+            implementation(projects.testing)
+        }
     }
 }
 
