@@ -11,7 +11,6 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPinned
 import com.composables.icons.lucide.MonitorSmartphone
 import com.composables.icons.lucide.Radar
-import com.composables.icons.lucide.RulerDimensionLine
 import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Wind
@@ -31,8 +30,6 @@ import nimbat.feature.home.generated.resources.how_far
 import nimbat.feature.home.generated.resources.how_far_description
 import nimbat.feature.home.generated.resources.join
 import nimbat.feature.home.generated.resources.join_description
-import nimbat.feature.home.generated.resources.measure
-import nimbat.feature.home.generated.resources.measure_description
 import nimbat.feature.home.generated.resources.room_map
 import nimbat.feature.home.generated.resources.room_map_description
 import nimbat.feature.home.generated.resources.tripwire
@@ -50,7 +47,6 @@ fun HomeFeature.getTitle(): String = stringResource(
         HomeFeature.JOIN -> Res.string.join
         HomeFeature.HOW_FAR -> Res.string.how_far
         HomeFeature.FIND_IT -> Res.string.find_it
-        HomeFeature.MEASURE -> Res.string.measure
         HomeFeature.BEAM -> Res.string.beam
         HomeFeature.ROOM_MAP -> Res.string.room_map
         HomeFeature.TRIPWIRE -> Res.string.tripwire
@@ -66,7 +62,6 @@ fun HomeFeature.getDescription(): String = stringResource(
         HomeFeature.JOIN -> Res.string.join_description
         HomeFeature.HOW_FAR -> Res.string.how_far_description
         HomeFeature.FIND_IT -> Res.string.find_it_description
-        HomeFeature.MEASURE -> Res.string.measure_description
         HomeFeature.BEAM -> Res.string.beam_description
         HomeFeature.ROOM_MAP -> Res.string.room_map_description
         HomeFeature.TRIPWIRE -> Res.string.tripwire_description
@@ -80,7 +75,6 @@ fun HomeFeature.getIcon(): ImageVector = when (this) {
     HomeFeature.JOIN -> Lucide.MonitorSmartphone
     HomeFeature.HOW_FAR -> Lucide.ArrowLeftRight
     HomeFeature.FIND_IT -> Lucide.Radar
-    HomeFeature.MEASURE -> Lucide.RulerDimensionLine
     HomeFeature.BEAM -> Lucide.Send
     HomeFeature.ROOM_MAP -> Lucide.MapPinned
     HomeFeature.TRIPWIRE -> Lucide.DoorOpen
@@ -92,7 +86,6 @@ fun HomeFeature.toPartnerFeature(): PartnerFeature? = when (this) {
     HomeFeature.WAVE, HomeFeature.GUARD, HomeFeature.BREATHE, HomeFeature.JOIN -> null
     HomeFeature.HOW_FAR -> PartnerFeature.HOW_FAR
     HomeFeature.FIND_IT -> PartnerFeature.FIND_IT
-    HomeFeature.MEASURE -> PartnerFeature.MEASURE
     HomeFeature.BEAM -> PartnerFeature.BEAM
     HomeFeature.ROOM_MAP -> PartnerFeature.ROOM_MAP
     HomeFeature.TRIPWIRE -> PartnerFeature.TRIPWIRE
@@ -101,7 +94,6 @@ fun HomeFeature.toPartnerFeature(): PartnerFeature? = when (this) {
 fun PartnerFeature.toHomeFeature(): HomeFeature = when (this) {
     PartnerFeature.HOW_FAR -> HomeFeature.HOW_FAR
     PartnerFeature.FIND_IT -> HomeFeature.FIND_IT
-    PartnerFeature.MEASURE -> HomeFeature.MEASURE
     PartnerFeature.ROOM_MAP -> HomeFeature.ROOM_MAP
     PartnerFeature.BEAM -> HomeFeature.BEAM
     PartnerFeature.TRIPWIRE -> HomeFeature.TRIPWIRE
@@ -118,7 +110,6 @@ fun HomeFeature.getAccentColor(): Color {
         HomeFeature.JOIN -> scheme.primaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.tealContainer
         HomeFeature.FIND_IT -> scheme.extended.amberContainer
-        HomeFeature.MEASURE -> scheme.extended.yellowContainer
         HomeFeature.ROOM_MAP -> scheme.extended.indigoContainer
         HomeFeature.BEAM -> scheme.tertiaryContainer
         HomeFeature.TRIPWIRE -> scheme.extended.limeContainer
@@ -136,7 +127,6 @@ fun HomeFeature.getOnAccentColor(): Color {
         HomeFeature.JOIN -> scheme.onPrimaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.onTealContainer
         HomeFeature.FIND_IT -> scheme.extended.onAmberContainer
-        HomeFeature.MEASURE -> scheme.extended.onYellowContainer
         HomeFeature.ROOM_MAP -> scheme.extended.onIndigoContainer
         HomeFeature.BEAM -> scheme.onTertiaryContainer
         HomeFeature.TRIPWIRE -> scheme.extended.onLimeContainer

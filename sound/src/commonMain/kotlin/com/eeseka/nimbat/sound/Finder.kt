@@ -3,77 +3,75 @@ package com.eeseka.nimbat.sound
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-/**
- * How tall a spike must be, as a share of the biggest one, to count as an arrival.
- * Low enough to catch a direct sound weakened to a third of its echo, high enough to stay above noise bumps.
- */
+/** Catches a direct sound at a third of its echo. */
 const val ARRIVAL_BAR = 0.3f
 
-/** The chirp the Finder searches for, plus its twin: the same chirp a quarter cycle ahead. */
+/** [twin] is the same chirp a quarter cycle ahead. */
 class ChirpTemplate(startHz: Double, endHz: Double, durationSeconds: Double) {
     internal val wave = chirp(startHz, endHz, durationSeconds)
     internal val twin = chirpTwin(startHz, endHz, durationSeconds)
+
+    /** A live search asks for the same size every step. */
+    private var tones: Pair<Spectrum, Spectrum>? = null
+
+    internal fun tonesAt(n: Int): Pair<Spectrum, Spectrum> =
+        tones?.takeIf { it.first.n == n } ?: (Spectrum(wave, n) to Spectrum(twin, n)).also { tones = it }
 }
 
-/**
- * One chirp found in a recording: [sample] is where it starts, and [clarityDb] is how far its spike
- * stands above the typical score (higher means heard more clearly).
- */
+/** [clarityDb] is how far the spike stands above the typical score. */
 data class Hit(val sample: Int, val clarityDb: Double)
 
-/**
- * Searches one recording for one chirp. The scores for every position are worked out once, up front,
- * so [find] can be called again, e.g. to look for a second chirp further along.
- */
-class Finder(recording: FloatArray, template: ChirpTemplate) {
+/** Scores every position once, so [find] can be called again further on. */
+class Finder internal constructor(recording: Spectrum, template: ChirpTemplate) {
 
-    /** Slide-multiply-add scores against the chirp. They wiggle + and − at the chirp's own frequency. */
-    private val raw = crossCorrelate(recording, template.wave)
+    constructor(recording: FloatArray, template: ChirpTemplate) : this(Spectrum(recording), template)
 
-    /** The smooth outline of [raw]: raw and twin scores combined as √(raw² + twin²), so the wiggle is gone. */
-    private val outline: FloatArray = crossCorrelate(recording, template.twin).let { twin ->
+    private val tones = template.tonesAt(recording.n)
+
+    /** Wiggles + and − at the chirp's frequency. */
+    private val raw = crossCorrelate(recording, tones.first)
+
+    /** √(raw² + twin²): [raw] without the wiggle. */
+    private val outline: FloatArray = crossCorrelate(recording, tones.second).let { twin ->
         FloatArray(raw.size) { sqrt(raw[it] * raw[it] + twin[it] * twin[it]) }
     }
 
-    /**
-     * The first chirp at or after sample [from] whose spike reaches [bar] × the biggest spike,
-     * or null when there's nothing to find.
-     */
-    fun find(from: Int = 0, bar: Float = ARRIVAL_BAR): Hit? {
+    /** The first spike reaching [bar] × the biggest; clarity is judged against every score from [from] on. */
+    fun find(from: Int = 0, bar: Float = ARRIVAL_BAR, until: Int = Int.MAX_VALUE): Hit? {
         require(bar > 0f && bar <= 1f) { "bar must be between 0 and 1, was $bar" }
-        val start = from.coerceAtLeast(0)
-        val top = firstSpikeTop(start, bar) ?: return null
-        return Hit(sample = pinToWiggle(top), clarityDb = clarityDb(top, start))
+        val range = positions(from, until)
+        val top = firstSpikeTop(range, bar) ?: return null
+        return Hit(sample = pinToWiggle(top), clarityDb = clarityDb(top, range.first))
     }
 
-    /** Walks right to the first outline score over the bar, then climbs that spike to its top. */
-    private fun firstSpikeTop(start: Int, bar: Float): Int? {
-        if (start >= outline.size) return null
-        val biggest = (start until outline.size).maxOf { outline[it] }
+    internal fun peakBetween(from: Int, until: Int): Int? = positions(from, until).maxByOrNull { outline[it] }
+
+    internal fun heightBetween(from: Int, until: Int): Float =
+        positions(from, until).maxOfOrNull { outline[it] } ?: 0f
+
+    private fun positions(from: Int, until: Int): IntRange =
+        from.coerceAtLeast(0) until until.coerceAtMost(outline.size)
+
+    private fun firstSpikeTop(range: IntRange, bar: Float): Int? {
+        if (range.isEmpty()) return null
+        val biggest = range.maxOf { outline[it] }
         if (biggest == 0f) return null
         val threshold = bar * biggest
 
-        var i = (start until outline.size).first { outline[it] >= threshold }
+        var i = range.first { outline[it] >= threshold }
         var top = i
-        while (i < outline.size && outline[i] >= threshold) {
+        while (i <= range.last && outline[i] >= threshold) {
             if (outline[i] > outline[top]) top = i
             i++
         }
         return top
     }
 
-    /**
-     * The outline finds the right neighbourhood; the raw wiggle pins the exact sample. At perfect alignment
-     * every product is positive, so the raw score is tallest there. A wiggle repeats about every 2.5 samples
-     * (48,000 ÷ ~19,000 Hz), so ±2 samples always holds one. abs() because a mic can flip the wave upside down.
-     */
+    /** A wiggle repeats about every 2.5 samples, so ±2 holds one; abs() as a mic can flip the wave. */
     private fun pinToWiggle(top: Int): Int =
         (maxOf(0, top - 2)..minOf(raw.lastIndex, top + 2)).maxBy { abs(raw[it]) }
 
-    /**
-     * The spike's height over the median outline score, in [decibels]: 20 dB means the spike is 10× taller
-     * than a typical score. A perfectly silent background (typical score 0) is infinitely clear.
-     */
+    /** Over the median score; infinite over silence. */
     private fun clarityDb(top: Int, start: Int): Double {
         val sorted = outline.copyOfRange(start, outline.size).apply { sort() }
         val typical = sorted[sorted.size / 2]

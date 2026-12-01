@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CodeXml
 import com.composables.icons.lucide.Contrast
-import com.composables.icons.lucide.Crosshair
 import com.composables.icons.lucide.Ear
 import com.composables.icons.lucide.EarOff
 import com.composables.icons.lucide.ExternalLink
@@ -52,7 +51,6 @@ import com.eeseka.nimbat.settings.presentation.SettingsAction
 import com.eeseka.nimbat.settings.presentation.SettingsState
 import com.eeseka.nimbat.settings.presentation.mappers.getIcon
 import com.eeseka.nimbat.settings.presentation.mappers.getTitle
-import com.eeseka.nimbat.settings.presentation.util.formatDistanceOffset
 import com.eeseka.nimbat.settings.presentation.util.formatPercent
 import com.eeseka.nimbat.settings.presentation.util.formatTemperature
 import com.eeseka.nimbat.settings.presentation.util.speedInUnits
@@ -62,8 +60,6 @@ import nimbat.feature.settings.generated.resources.Res
 import nimbat.feature.settings.generated.resources.about
 import nimbat.feature.settings.generated.resources.allow
 import nimbat.feature.settings.generated.resources.appearance
-import nimbat.feature.settings.generated.resources.distance_offset
-import nimbat.feature.settings.generated.resources.distance_offset_message
 import nimbat.feature.settings.generated.resources.feel
 import nimbat.feature.settings.generated.resources.haptics
 import nimbat.feature.settings.generated.resources.haptics_message
@@ -132,7 +128,7 @@ private fun SoundSection(
     val unitItems = MeasurementUnits.entries.map { NimbatSegmentedItem(title = it.getTitle()) }.toImmutableList()
     val isMicrophoneBlocked = state.microphonePermission != PermissionState.GRANTED
     val firstIndex = if (isMicrophoneBlocked) 1 else 0
-    val count = firstIndex + 5
+    val count = firstIndex + 4
 
     val soundCheckAction = when {
         state.isRunningSoundCheck -> SoundCheckAction.LISTENING
@@ -282,22 +278,11 @@ private fun SoundSection(
         )
 
         SettingsRow(
-            icon = Lucide.Crosshair,
-            badgeColor = extended.tealContainer,
-            onBadgeColor = extended.onTealContainer,
-            title = stringResource(Res.string.distance_offset),
-            subtitle = stringResource(Res.string.distance_offset_message),
-            index = firstIndex + 3,
-            count = count,
-            trailing = { SettingsValue(text = formatDistanceOffset(state.distanceOffsetMeters, units)) }
-        )
-
-        SettingsRow(
             icon = Lucide.Ruler,
             badgeColor = extended.yellowContainer,
             onBadgeColor = extended.onYellowContainer,
             title = stringResource(Res.string.units),
-            index = firstIndex + 4,
+            index = firstIndex + 3,
             count = count,
             control = {
                 NimbatSegmentedControl(

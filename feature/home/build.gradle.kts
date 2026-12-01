@@ -54,6 +54,7 @@ kotlin {
             implementation(projects.feature.guard)
             implementation(projects.feature.breathe)
             implementation(projects.feature.join)
+            implementation(projects.feature.howFar)
         }
 
         commonTest.dependencies {

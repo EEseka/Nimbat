@@ -11,6 +11,7 @@ import com.eeseka.nimbat.core.data.guard.NativeComputerLock
 import com.eeseka.nimbat.core.data.guard.RoomGuardStorage
 import com.eeseka.nimbat.core.data.onboarding.DataStoreOnboardingStorage
 import com.eeseka.nimbat.core.data.pairing.AudioPairingTransport
+import com.eeseka.nimbat.core.data.ranging.AudioRangingTransport
 import com.eeseka.nimbat.core.data.settings.DataStoreAppPreferences
 import com.eeseka.nimbat.core.data.wave.DataStoreWaveStorage
 import com.eeseka.nimbat.core.domain.audio.BreathSensor
@@ -23,6 +24,7 @@ import com.eeseka.nimbat.core.domain.guard.GuardMonitor
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.onboarding.OnboardingStorage
 import com.eeseka.nimbat.core.domain.pairing.PairingTransport
+import com.eeseka.nimbat.core.domain.ranging.RangingTransport
 import com.eeseka.nimbat.core.domain.settings.AppPreferences
 import com.eeseka.nimbat.core.domain.wave.WaveStorage
 import org.koin.core.module.Module
@@ -42,6 +44,7 @@ val coreDataModule = module {
     single<MovementSensor> { AudioMovementSensor(audioEngine = get(), appPreferences = get()) }
     single<BreathSensor> { AudioBreathSensor(audioEngine = get(), appPreferences = get()) }
     single<PairingTransport> { AudioPairingTransport(audioEngine = get()) }
+    single<RangingTransport> { AudioRangingTransport(audioEngine = get(), appPreferences = get()) }
     single {
         get<DatabaseFactory>()
             .create()

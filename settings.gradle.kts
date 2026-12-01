@@ -36,6 +36,7 @@ plugins {
 include(":feature:breathe")
 include(":feature:guard")
 include(":core")
+include(":feature:how_far")
 include(":feature:home")
 include(":feature:join")
 include(":androidApp")

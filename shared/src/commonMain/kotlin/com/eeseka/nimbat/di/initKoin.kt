@@ -5,6 +5,7 @@ import com.eeseka.nimbat.core.data.di.coreDataModule
 import com.eeseka.nimbat.core.presentation.di.corePresentationModule
 import com.eeseka.nimbat.guard.presentation.di.guardPresentationModule
 import com.eeseka.nimbat.home.presentation.di.homePresentationModule
+import com.eeseka.nimbat.how_far.presentation.di.howFarPresentationModule
 import com.eeseka.nimbat.join.presentation.di.joinPresentationModule
 import com.eeseka.nimbat.onboarding.presentation.di.onboardingPresentationModule
 import com.eeseka.nimbat.settings.presentation.di.settingsPresentationModule
@@ -25,6 +26,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             guardPresentationModule,
             breathePresentationModule,
             joinPresentationModule,
+            howFarPresentationModule,
             settingsPresentationModule
         )
     }

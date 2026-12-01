@@ -16,8 +16,6 @@
     <string name="how_far_description">See the distance between two devices, live.</string>
     <string name="find_it">Find It</string>
     <string name="find_it_description">Get warmer or colder as you hunt a device down.</string>
-    <string name="measure">Measure</string>
-    <string name="measure_description">Measure and save lengths to within 3 cm.</string>
     <string name="beam">Beam</string>
     <string name="beam_description">Send a note or link through the air.</string>
     <string name="room_map">Room Map</string>

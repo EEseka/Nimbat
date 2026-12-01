@@ -1,5 +1,6 @@
 package com.eeseka.nimbat.join.presentation
 
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -130,6 +131,9 @@ class JoinViewModel(
                     eventChannel.send(JoinEvent.Connected)
                     delay(CONNECTED_PAUSE)
                     eventChannel.send(JoinEvent.NavigateToFeature(progress.feature, progress.hostName))
+                    // The sheet can outlive the trip to the feature, so a later open starts fresh
+                    _state.update { it.copy(status = JoinStatus.ENTERING_CODE, attempt = 1, hostName = "") }
+                    _state.value.codeState.clearText()
                 }
             }
 

@@ -24,8 +24,6 @@
     <string name="room_temperature_message_imperial">Sound moves at %1$d ft/s at this temperature.</string>
     <string name="volume">Volume</string>
     <string name="volume_message">Dogs and cats can hear Nimbat. Turn it down if yours mind.</string>
-    <string name="distance_offset">Distance Offset</string>
-    <string name="distance_offset_message">Set in How Far, to allow for where your speakers sit.</string>
     <string name="units">Units</string>
     <string name="units_metric">Metric</string>
     <string name="units_imperial">Imperial</string>
