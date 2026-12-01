@@ -1,68 +1,50 @@
 package com.eeseka.nimbat.sound
 
-/**
- * Samples per symbol: 2,048 ≈ 43 ms. Each symbol is one tone carrying 4 bits, so a byte takes two symbols
- * and the modem sends about 11.7 bytes a second.
- */
-const val SYMBOL_SIZE = 2_048
+const val SYMBOL_SIZE = 2_048 // ≈ 43 ms, one tone carrying 4 bits
 
-/**
- * Check bytes added to every message: they repair up to 8 wrong bytes. Phone-to-laptop messages at 1 m measured
- * up to 7 wrong bytes after the echo is taken out.
- */
-private const val CHECK_BYTES = 16
+private const val CHECK_BYTES = 16 // Repairs up to 8 wrong bytes
 
-/** The most bytes one message can carry: a Reed–Solomon codeword holds 255, less the 2 CRC and the check bytes. */
+/** A Reed–Solomon codeword's 255 bytes, less the 2 CRC and the check bytes. */
 const val MAX_MESSAGE_BYTES = 255 - 2 - CHECK_BYTES
 
-/**
- * The chirp that announces a message. Four times longer and a third as steep as the ranging chirps, so the two
- * are never confused, and long enough to stand out when it arrives faint.
- */
+/** Few, since every byte adds 85 ms to each ranging round. */
+internal const val TAIL_BYTES = 2
+
+private const val TAIL_CHECK_BYTES = 6 // Repairs up to 3 wrong bytes
+
+internal const val TAIL_SIZE = (TAIL_BYTES + TAIL_CHECK_BYTES) * 2 * SYMBOL_SIZE
+
+/** Longer and shallower than the ranging chirps, so the two are never confused. */
 val MESSAGE_START = ChirpTemplate(17_500.0, 19_500.0, 0.2)
 
-/**
- * A laptop's chirp reached a phone 1 m away at 16–21 dB and noise alone reaches 14, so the bar sits low:
- * a false start that passes still fails the sync bytes.
- */
+/** Low, since a false start that passes still fails the sync. */
 const val MIN_START_CLARITY_DB = 12.0
 
-/** Silence between the start chirp and the first symbol, so the chirp's echoes die down first. */
+/** Lets the start chirp's echoes die down. */
 private const val GAP_SIZE = SYMBOL_SIZE
 
 private const val TONES_PER_BANK = 16
 
-/**
- * The lowest tone's FFT slot: 750 × 23.4 Hz ≈ 17,578 Hz, above hearing. Tones sit exactly on slots, so each fits
- * whole cycles in a symbol and the FFT sees one clean tone.
- */
+/** ≈ 17,578 Hz. Tones sit on FFT slots, so each fits whole cycles in a symbol. */
 private const val FIRST_SLOT = 750
 
-/**
- * Slots between neighbouring tones: 2 ≈ 47 Hz, so all 32 tones fit in 17.6–19.0 kHz. Phones and laptops play and
- * hear that range well; measured at 1 m, they lose 10–25 dB above 19 kHz.
- */
-private const val SLOT_STEP = 2
+private const val SLOT_STEP = 2 // ≈ 47 Hz, so 32 tones fit in 17.6–19.0 kHz
 
-/** Each symbol fades in and out over 240 samples (5 ms); a sudden jump to the next tone ticks audibly. */
+/** 5 ms, so tone changes don't tick. */
 private const val SYMBOL_FADE_SIZE = 240
 
-/** Two fixed bytes right after the gap. A chirp not followed by them is a false start, skipped at once. */
+/** A chirp not followed by these is a false start. */
 private val SYNC = byteArrayOf(0x5A, 0xC3.toByte())
 
-/** Sync nibbles that must match out of 4: one may be misheard, while noise passes only about once in 1,000. */
+/** Out of 4: one may be misheard, while noise passes about once in 1,000. */
 private const val SYNC_NIBBLES_NEEDED = 3
 
-/** The length is sent 3 times and each half is decided by majority, so one misheard copy can't lose the message. */
+/** Each half is decided by majority, so one misheard copy can't lose the message. */
 private const val LENGTH_COPIES = 3
 
-/** Symbols before the protected part: 2 sync bytes and the length copies, 2 symbols each. */
 private const val HEADER_SYMBOLS = (2 + LENGTH_COPIES) * 2
 
-/**
- * What a recording held after a start chirp: a [Message] that came through (repaired if needed), or something
- * [Garbled] beyond repair. [endsAt] is the sample just after it, where to look next.
- */
+/** [endsAt] is the sample just after it, where to look next. */
 sealed interface Reception {
     val endsAt: Int
 
@@ -71,45 +53,56 @@ sealed interface Reception {
     data class Garbled(override val endsAt: Int) : Reception
 }
 
-/**
- * The start chirp, a gap, then two tones per byte of sync, length × 3, bytes, CRC and check bytes. Banks alternate
- * per symbol, so a short echo lands where the listener isn't looking; [readNibbles] takes out longer ones.
- */
+/** The start chirp, a gap, then two tones per byte of sync, length × 3, bytes, CRC and check bytes. */
 fun transmit(bytes: ByteArray): FloatArray {
     require(bytes.size <= MAX_MESSAGE_BYTES) { "at most $MAX_MESSAGE_BYTES bytes, was ${bytes.size}" }
-    val nibbles = frame(bytes).toNibbles()
     val chirp = MESSAGE_START.wave
-    val dataStart = chirp.size + GAP_SIZE
-    val samples = FloatArray(dataStart + nibbles.size * SYMBOL_SIZE)
+    val tones = tones(frame(bytes).toNibbles())
+    val samples = FloatArray(chirp.size + GAP_SIZE + tones.size)
     chirp.copyInto(samples)
+    tones.copyInto(samples, destinationOffset = chirp.size + GAP_SIZE)
+    return samples
+}
 
+/** No start chirp, sync or length: a chirp pair marks where it starts. */
+internal fun tail(bytes: ByteArray): FloatArray {
+    require(bytes.size == TAIL_BYTES) { "a tail carries $TAIL_BYTES bytes, was ${bytes.size}" }
+    return tones(reedSolomonEncode(bytes, TAIL_CHECK_BYTES).toNibbles())
+}
+
+internal fun readTail(recording: FloatArray, start: Int): ByteArray? {
+    require(start >= 0 && start + TAIL_SIZE <= recording.size) { "the tail must lie inside the recording" }
+    val heard = readNibbles(recording, start, TAIL_SIZE / SYMBOL_SIZE)
+        .toBytes(fromSymbol = 0, count = TAIL_BYTES + TAIL_CHECK_BYTES)
+    return reedSolomonDecode(heard, TAIL_CHECK_BYTES)?.copyOfRange(0, TAIL_BYTES)
+}
+
+/** Banks alternate, so a short echo lands in the bank not being read. */
+private fun tones(nibbles: List<Int>): FloatArray {
+    val samples = FloatArray(nibbles.size * SYMBOL_SIZE)
     nibbles.forEachIndexed { symbol, nibble ->
         val tone = loopingTone(cycles = slotFor(symbol, nibble), sampleCount = SYMBOL_SIZE)
         fadeEdges(samples = tone, fadeSamples = SYMBOL_FADE_SIZE)
-        tone.copyInto(samples, destinationOffset = dataStart + symbol * SYMBOL_SIZE)
+        tone.copyInto(samples, destinationOffset = symbol * SYMBOL_SIZE)
     }
     return samples
 }
 
-/**
- * Hears messages in a live mic stream, searching each sample once and keeping only the audio still needed.
- * Positions in what it returns count samples since it started listening.
- */
+/** Positions count samples since it started listening. */
 class MessageListener {
     private companion object {
-        /** New audio searched for a start chirp at a time: 1 s, plus a chirp's length shared with the last window. */
+        /** 1 s, plus a chirp shared with the last window. */
         val WINDOW = SAMPLE_RATE + MESSAGE_START.wave.size
     }
 
     private var samples = FloatArray(4 * SAMPLE_RATE)
     private var size = 0
 
-    /** How many samples were dropped from the front of [samples] so far. */
+    /** Samples dropped from the front of [samples] so far. */
     private var dropped = 0
     private var searchFrom = 0
     private val candidates = ArrayDeque<Int>()
 
-    /** A start chirp was heard and the rest of its message is still coming in. */
     val isHearingMessage: Boolean
         get() = candidates.isNotEmpty()
 
@@ -140,7 +133,7 @@ class MessageListener {
         return heard
     }
 
-    /** Searches full windows until one holds a clear chirp, queuing where it may start; false when out of audio. */
+    /** False when out of audio. */
     private fun findInWindow(): Boolean {
         while (searchFrom - dropped + WINDOW <= size) {
             val from = searchFrom - dropped
@@ -169,18 +162,13 @@ class MessageListener {
     }
 }
 
-/** How far decoding a message from one start chirp got. */
 private sealed interface Attempt {
-    /** The recording ends before the message does. */
     data object NeedsMore : Attempt
-
-    /** The chirp isn't followed by the sync bytes. */
     data object FalseStart : Attempt
-
     data class Done(val reception: Reception) : Attempt
 }
 
-/** Decodes the message whose start chirp begins at [start], reading only the first [available] samples. */
+/** Reads only the first [available] samples. */
 private fun decodeFrom(recording: FloatArray, available: Int, start: Int): Attempt {
     val dataStart = start + MESSAGE_START.wave.size + GAP_SIZE
     fun symbolEnd(symbols: Int) = dataStart + symbols * SYMBOL_SIZE
@@ -195,11 +183,8 @@ private fun decodeFrom(recording: FloatArray, available: Int, start: Int): Attem
     val endsAt = symbolEnd(HEADER_SYMBOLS + protectedSize * 2)
     if (endsAt > available) return Attempt.NeedsMore
 
-    val nibbles = readNibbles(recording, dataStart, HEADER_SYMBOLS + protectedSize * 2)
-    val heard = ByteArray(protectedSize) {
-        val symbol = HEADER_SYMBOLS + 2 * it
-        ((nibbles[symbol] shl 4) or nibbles[symbol + 1]).toByte()
-    }
+    val heard = readNibbles(recording, dataStart, HEADER_SYMBOLS + protectedSize * 2)
+        .toBytes(fromSymbol = HEADER_SYMBOLS, count = protectedSize)
     val repaired = reedSolomonDecode(heard, CHECK_BYTES) ?: return Attempt.Done(Reception.Garbled(endsAt))
     val message = repaired.copyOfRange(0, length)
     val sentCheck = ((repaired[length].toInt() and 0xFF) shl 8) or (repaired[length + 1].toInt() and 0xFF)
@@ -211,7 +196,7 @@ private fun decodeFrom(recording: FloatArray, available: Int, start: Int): Attem
     return Attempt.Done(reception)
 }
 
-/** CRC-16/CCITT of [bytes]; confirms a Reed–Solomon repair found the message that was sent. */
+/** CRC-16/CCITT: confirms a Reed–Solomon repair found the message that was sent. */
 fun crc16(bytes: ByteArray): Int {
     var crc = 0xFFFF
     for (byte in bytes) {
@@ -224,7 +209,7 @@ fun crc16(bytes: ByteArray): Int {
     return crc
 }
 
-/** The bytes sent after the gap for [bytes]: sync, length copies, then the protected part. */
+/** Sync, length copies, then the protected part. */
 internal fun frame(bytes: ByteArray): ByteArray {
     val length = bytes.size.toByte()
     val check = crc16(byteArrayOf(length) + bytes)
@@ -232,16 +217,13 @@ internal fun frame(bytes: ByteArray): ByteArray {
     return SYNC + ByteArray(LENGTH_COPIES) { length } + protected
 }
 
-/** The FFT slot of the tone for [nibble] in symbol number [symbol]: lower bank for even symbols, upper for odd. */
+/** Lower bank for even symbols, upper for odd. */
 internal fun slotFor(symbol: Int, nibble: Int): Int {
     val bank = symbol % 2
     return FIRST_SLOT + (bank * TONES_PER_BANK + nibble) * SLOT_STEP
 }
 
-/**
- * Where a clear chirp in [window] may start: the first arrival, then the strongest. An echo can outweigh the
- * direct sound, and the sync bytes tell which one the symbols line up with.
- */
+/** First arrival and strongest, as an echo can outweigh the direct sound; the sync tells which. */
 private fun startsIn(window: FloatArray): List<Int> {
     val finder = Finder(window, MESSAGE_START)
     val strongest = finder.find(bar = 1f) ?: return emptyList()
@@ -257,7 +239,6 @@ private fun hasSync(recording: FloatArray, dataStart: Int): Boolean {
     return matches >= SYNC_NIBBLES_NEEDED
 }
 
-/** The length the copies agree on, half by half, or null when all three disagree. */
 private fun readLength(recording: FloatArray, dataStart: Int): Int? {
     val firstCopy = SYNC.size * 2
     fun majority(half: Int): Int? = List(LENGTH_COPIES) { copy ->
@@ -269,10 +250,7 @@ private fun readLength(recording: FloatArray, dataStart: Int): Int? {
     return (high shl 4) or low
 }
 
-/**
- * The first [count] symbols' nibbles. A room echoes each tone back two symbols later, into the same bank, so this
- * measures that echo's typical share and subtracts it from the tone decided two back before picking the loudest.
- */
+/** Takes out the room's echo, which lands two symbols later in the same bank. */
 private fun readNibbles(recording: FloatArray, dataStart: Int, count: Int): IntArray {
     val powers = Array(count) { tonePowers(recording, dataStart, it) }
     val plain = IntArray(count) { symbol -> powers[symbol].indices.maxBy { powers[symbol][it] } }
@@ -293,19 +271,21 @@ private fun readNibbles(recording: FloatArray, dataStart: Int, count: Int): IntA
     return decided
 }
 
-/** Splits each byte into two 4-bit values (nibbles), high first: 0x4B → 4, 11. */
 private fun ByteArray.toNibbles(): List<Int> = flatMap { byte ->
     val value = byte.toInt() and 0xFF
     listOf(value shr 4, value and 0xF)
 }
 
-/** Which of its bank's 16 tones is loudest in symbol number [symbol]. */
+private fun IntArray.toBytes(fromSymbol: Int, count: Int): ByteArray = ByteArray(count) {
+    val symbol = fromSymbol + 2 * it
+    ((this[symbol] shl 4) or this[symbol + 1]).toByte()
+}
+
 private fun readNibble(recording: FloatArray, dataStart: Int, symbol: Int): Int {
     val powers = tonePowers(recording, dataStart, symbol)
     return powers.indices.maxBy { powers[it] }
 }
 
-/** Unmixes symbol number [symbol] and returns the power of each of its bank's 16 tones. */
 private fun tonePowers(recording: FloatArray, dataStart: Int, symbol: Int): DoubleArray {
     val offset = dataStart + symbol * SYMBOL_SIZE
     val re = DoubleArray(SYMBOL_SIZE) { recording[offset + it].toDouble() }

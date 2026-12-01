@@ -7,7 +7,6 @@ enum class HomeFeature {
     JOIN,
     HOW_FAR,
     FIND_IT,
-    MEASURE,
     BEAM,
     ROOM_MAP,
     TRIPWIRE

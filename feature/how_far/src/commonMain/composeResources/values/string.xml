@@ -1,0 +1,20 @@
+<resources>
+    <string name="how_far">How Far</string>
+    <string name="back">Back</string>
+    <string name="connected_to">Connected to %1$s</string>
+    <string name="first_reading">Measuring…</string>
+    <string name="placement_hint">Lay the devices down with their speakers pointing at each other.\nReadings are good to about 10&#160;cm. A laptop's speakers point up, so its readings can jump.</string>
+    <string name="contact_lost">Lost Contact</string>
+    <string name="contact_lost_message">Keep the devices within a few metres, speakers pointing at each other.</string>
+    <string name="host_gone_message">%1$s stopped measuring. Go back to Join and enter its code.</string>
+    <string name="recent_readings">Recent Readings</string>
+    <string name="readings_empty">Each reading lands here, about every 2 seconds.</string>
+    <string name="stopped_listening">Stopped Listening</string>
+    <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
+    <string name="try_again">Try Again</string>
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">Distance is measured by sound, so this needs the microphone.</string>
+    <string name="microphone_blocked_browser_message">Distance is measured by sound. Allow the microphone from the site settings next to the address bar, then come back.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+</resources>

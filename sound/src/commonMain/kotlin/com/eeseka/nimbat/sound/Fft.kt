@@ -4,46 +4,43 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/**
- * Slide, multiply, add at every position where the template fits, done with the FFT:
- * `score[i] = recording[i] × template[0] + recording[i + 1] × template[1] + …`
- *
- * Unmix both into tones, multiply tone by tone, then turn the result back into scores.
- * Same answer as sliding position by position, with far less work.
- */
+/** Slide-multiply-add at every position, done with the FFT: the same answer as sliding, far less work. */
 internal fun crossCorrelate(recording: FloatArray, template: FloatArray): FloatArray {
-    val positions = recording.size - template.size + 1
-    if (positions <= 0 || template.isEmpty()) return FloatArray(0)
-
-    // The FFT treats its input as a loop: sliding off the end comes back in at the start.
-    // A size of at least the recording keeps every position we keep clear of that wrap.
-    val n = nextPowerOfTwo(recording.size)
-    val recordingRe = DoubleArray(n) { if (it < recording.size) recording[it].toDouble() else 0.0 }
-    val recordingIm = DoubleArray(n)
-    val templateRe = DoubleArray(n) { if (it < template.size) template[it].toDouble() else 0.0 }
-    val templateIm = DoubleArray(n)
-
-    fft(recordingRe, recordingIm)
-    fft(templateRe, templateIm)
-
-    // Tone by tone: recording × template, with the template's imaginary part flipped (its shift reversed).
-    // Without the flip, the template would be slid across backwards, last sample first.
-    for (k in 0 until n) {
-        val re = recordingRe[k] * templateRe[k] + recordingIm[k] * templateIm[k]
-        val im = recordingIm[k] * templateRe[k] - recordingRe[k] * templateIm[k]
-        recordingRe[k] = re
-        recordingIm[k] = im
-    }
-
-    fft(recordingRe, recordingIm, inverse = true)
-    return FloatArray(positions) { (recordingRe[it] / n).toFloat() }
+    if (template.isEmpty() || recording.size < template.size) return FloatArray(0)
+    val spectrum = Spectrum(recording)
+    return crossCorrelate(spectrum, Spectrum(template, n = spectrum.n))
 }
 
-/**
- * Fast Fourier Transform, in place: turns n samples into n tones, or n tones back into samples with [inverse].
- * Tone k is k × (sample rate ÷ n) Hz; [re] and [im] hold its amount and shift as a complex number.
- * The inverse leaves every value n times too big, so callers divide by n.
- */
+/** The FFT treats samples as a loop; [n] of at least the recording keeps scores clear of the wrap. */
+internal class Spectrum(samples: FloatArray, val n: Int = nextPowerOfTwo(samples.size)) {
+    val sampleCount = samples.size
+    val re = DoubleArray(n) { if (it < samples.size) samples[it].toDouble() else 0.0 }
+    val im = DoubleArray(n)
+
+    init {
+        fft(re, im)
+    }
+}
+
+internal fun crossCorrelate(recording: Spectrum, template: Spectrum): FloatArray {
+    require(recording.n == template.n) { "both must be unmixed at the same size" }
+    val positions = recording.sampleCount - template.sampleCount + 1
+    if (positions <= 0) return FloatArray(0)
+    val n = recording.n
+    val re = DoubleArray(n)
+    val im = DoubleArray(n)
+
+    // Flipped, or the template would slide backwards
+    for (k in 0 until n) {
+        re[k] = recording.re[k] * template.re[k] + recording.im[k] * template.im[k]
+        im[k] = recording.im[k] * template.re[k] - recording.re[k] * template.im[k]
+    }
+
+    fft(re, im, inverse = true)
+    return FloatArray(positions) { (re[it] / n).toFloat() }
+}
+
+/** In place; [inverse] leaves every value n times too big. */
 internal fun fft(re: DoubleArray, im: DoubleArray, inverse: Boolean = false) {
     val n = re.size
     require(im.size == n) { "re and im must be the same size" }
@@ -52,7 +49,6 @@ internal fun fft(re: DoubleArray, im: DoubleArray, inverse: Boolean = false) {
 
     reorderByReversedBits(re, im)
 
-    // Combine pairs of 1-sample answers into 2-sample answers, those into 4-sample answers, and so on up to n.
     var size = 2
     while (size <= n) {
         val half = size / 2
@@ -63,7 +59,6 @@ internal fun fft(re: DoubleArray, im: DoubleArray, inverse: Boolean = false) {
             for (k in 0 until half) {
                 val a = start + k
                 val b = a + half
-                // Turn b's value by the angle for tone k, then add it to a (top) and subtract it from a (bottom)
                 val turnedRe = re[b] * cosTable[k] - im[b] * sinTable[k]
                 val turnedIm = re[b] * sinTable[k] + im[b] * cosTable[k]
                 re[b] = re[a] - turnedRe
@@ -76,10 +71,7 @@ internal fun fft(re: DoubleArray, im: DoubleArray, inverse: Boolean = false) {
     }
 }
 
-/**
- * Puts each value at the index whose binary digits are its own index reversed, e.g. with 8 values,
- * index 1 (001) swaps with index 4 (100). This lines up the even and odd samples the FFT combines.
- */
+/** 001 ↔ 100: lines up what the FFT combines. */
 private fun reorderByReversedBits(re: DoubleArray, im: DoubleArray) {
     val bits = re.size.countTrailingZeroBits()
     for (i in re.indices) {
@@ -91,7 +83,6 @@ private fun reorderByReversedBits(re: DoubleArray, im: DoubleArray) {
     }
 }
 
-/** Reads the lowest [bits] binary digits of [value] backwards, e.g. 001 → 100. */
 private fun reverseBits(value: Int, bits: Int): Int {
     var remaining = value
     var reversed = 0
@@ -102,7 +93,7 @@ private fun reverseBits(value: Int, bits: Int): Int {
     return reversed
 }
 
-private fun nextPowerOfTwo(atLeast: Int): Int {
+internal fun nextPowerOfTwo(atLeast: Int): Int {
     var n = 1
     while (n < atLeast) n *= 2
     return n

@@ -128,14 +128,12 @@ class SettingsViewModel(
         combine(
             appPreferences.roomTemperatureCelsius,
             appPreferences.volume,
-            appPreferences.distanceOffsetMeters,
             appPreferences.measurementUnits
-        ) { roomTemperatureCelsius, volume, distanceOffsetMeters, measurementUnits ->
+        ) { roomTemperatureCelsius, volume, measurementUnits ->
             _state.update {
                 it.copy(
                     roomTemperatureCelsius = roomTemperatureCelsius,
                     volume = volume,
-                    distanceOffsetMeters = distanceOffsetMeters,
                     measurementUnits = measurementUnits
                 )
             }

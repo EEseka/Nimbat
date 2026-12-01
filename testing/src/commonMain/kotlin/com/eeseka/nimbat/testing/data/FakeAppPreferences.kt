@@ -14,7 +14,6 @@ class FakeAppPreferences : AppPreferences {
     private val deviceNameFlow = MutableStateFlow<String?>(null)
     private val roomTemperatureCelsiusFlow = MutableStateFlow(DEFAULT_TEMPERATURE_C)
     private val volumeFlow = MutableStateFlow(1f)
-    private val distanceOffsetMetersFlow = MutableStateFlow(0.0)
     private val measurementUnitsFlow = MutableStateFlow(MeasurementUnits.METRIC)
     private val isSoundCheckPassedFlow = MutableStateFlow<Boolean?>(null)
 
@@ -24,7 +23,6 @@ class FakeAppPreferences : AppPreferences {
     override val deviceName: Flow<String?> = deviceNameFlow
     override val roomTemperatureCelsius: Flow<Double> = roomTemperatureCelsiusFlow
     override val volume: Flow<Float> = volumeFlow
-    override val distanceOffsetMeters: Flow<Double> = distanceOffsetMetersFlow
     override val measurementUnits: Flow<MeasurementUnits> = measurementUnitsFlow
     override val isSoundCheckPassed: Flow<Boolean?> = isSoundCheckPassedFlow
 
@@ -52,10 +50,6 @@ class FakeAppPreferences : AppPreferences {
         volumeFlow.value = volume
     }
 
-    override suspend fun setDistanceOffsetMeters(meters: Double) {
-        distanceOffsetMetersFlow.value = meters
-    }
-
     override suspend fun setMeasurementUnits(units: MeasurementUnits) {
         measurementUnitsFlow.value = units
     }
@@ -71,7 +65,6 @@ class FakeAppPreferences : AppPreferences {
         deviceNameFlow.value = null
         roomTemperatureCelsiusFlow.value = DEFAULT_TEMPERATURE_C
         volumeFlow.value = 1f
-        distanceOffsetMetersFlow.value = 0.0
         measurementUnitsFlow.value = MeasurementUnits.METRIC
         isSoundCheckPassedFlow.value = null
     }

@@ -23,7 +23,6 @@ data class SettingsState(
 
     val roomTemperatureCelsius: Double = DEFAULT_TEMPERATURE_C,
     val volume: Float = 1f,
-    val distanceOffsetMeters: Double = 0.0,
     val measurementUnits: MeasurementUnits = MeasurementUnits.METRIC,
 
     val appTheme: AppTheme = AppTheme.SYSTEM,

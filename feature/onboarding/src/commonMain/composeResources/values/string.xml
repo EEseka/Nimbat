@@ -8,8 +8,8 @@
     <string name="sonar_description">Your phone, tablet and laptop sense each other and your hand, using sound too high for you to hear. No internet, no Bluetooth, no account.</string>
 
     <string name="distance_title">Timing tells distance</string>
-    <string name="distance_description">Sound travels about 343 metres a second. Two devices trade beeps and time the trip, so they know how far apart they are, to within a few centimetres.</string>
-    <string name="distance_example">3.43 m</string>
+    <string name="distance_description">Sound travels about 343 metres a second. Two devices trade beeps and time the trip, so they know how far apart they are, to within about 10&#160;cm.</string>
+    <string name="distance_example">3.4 m</string>
 
     <string name="motion_title">Echoes tell movement</string>
     <string name="motion_description">A hand moving closer makes its echo a little higher, and moving away makes it lower. Beep patterns even carry messages between devices.</string>

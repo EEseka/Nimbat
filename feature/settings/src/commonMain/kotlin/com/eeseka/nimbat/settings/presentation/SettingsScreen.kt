@@ -182,8 +182,7 @@ private fun SettingsScreenPreview() {
                 deviceName = "Emmanuel's iPhone",
                 deviceNameTextState = TextFieldState("Emmanuel's iPhone"),
                 roomTemperatureCelsius = 24.0,
-                volume = 0.8f,
-                distanceOffsetMeters = 0.07
+                volume = 0.8f
             ),
             onAction = {},
             snackbarHostState = remember { SnackbarHostState() },

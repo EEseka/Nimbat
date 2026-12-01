@@ -25,7 +25,6 @@ class DataStoreAppPreferences(
         val DEVICE_NAME_KEY = stringPreferencesKey("KEY_DEVICE_NAME")
         val ROOM_TEMPERATURE_CELSIUS_KEY = doublePreferencesKey("KEY_ROOM_TEMPERATURE_CELSIUS")
         val VOLUME_KEY = floatPreferencesKey("KEY_VOLUME")
-        val DISTANCE_OFFSET_METERS_KEY = doublePreferencesKey("KEY_DISTANCE_OFFSET_METERS")
         val MEASUREMENT_UNITS_KEY = stringPreferencesKey("KEY_MEASUREMENT_UNITS")
         val SOUND_CHECK_PASSED_KEY = booleanPreferencesKey("KEY_SOUND_CHECK_PASSED")
     }
@@ -57,10 +56,6 @@ class DataStoreAppPreferences(
 
     override val volume: Flow<Float> = dataStore.data.map { preferences ->
         preferences[VOLUME_KEY] ?: 1f
-    }
-
-    override val distanceOffsetMeters: Flow<Double> = dataStore.data.map { preferences ->
-        preferences[DISTANCE_OFFSET_METERS_KEY] ?: 0.0
     }
 
     override val measurementUnits: Flow<MeasurementUnits> = dataStore.data.map { preferences ->
@@ -112,12 +107,6 @@ class DataStoreAppPreferences(
         }
     }
 
-    override suspend fun setDistanceOffsetMeters(meters: Double) {
-        dataStore.edit { preferences ->
-            preferences[DISTANCE_OFFSET_METERS_KEY] = meters
-        }
-    }
-
     override suspend fun setMeasurementUnits(units: MeasurementUnits) {
         dataStore.edit { preferences ->
             preferences[MEASUREMENT_UNITS_KEY] = units.name
@@ -138,7 +127,6 @@ class DataStoreAppPreferences(
             preferences -= DEVICE_NAME_KEY
             preferences -= ROOM_TEMPERATURE_CELSIUS_KEY
             preferences -= VOLUME_KEY
-            preferences -= DISTANCE_OFFSET_METERS_KEY
             preferences -= MEASUREMENT_UNITS_KEY
             preferences -= SOUND_CHECK_PASSED_KEY
         }

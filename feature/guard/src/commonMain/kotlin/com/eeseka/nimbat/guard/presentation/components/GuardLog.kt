@@ -125,9 +125,12 @@ fun GuardSessionCard(
     modifier: Modifier = Modifier
 ) {
     val startLabel = session.startedAtMillis.toShortDateTimeLabel()
-    val timeLabel = session.endedAtMillis?.let {
-        stringResource(Res.string.session_time_range, startLabel, it.toTimeLabel())
-    } ?: stringResource(Res.string.session_running, startLabel)
+    val endedAtMillis = session.endedAtMillis
+    val timeLabel = when {
+        endedAtMillis == null -> stringResource(Res.string.session_running, startLabel)
+        endedAtMillis / 60_000 == session.startedAtMillis / 60_000 -> startLabel
+        else -> stringResource(Res.string.session_time_range, startLabel, endedAtMillis.toTimeLabel())
+    }
 
     NimbatCard(modifier = modifier.fillMaxWidth()) {
         Column(

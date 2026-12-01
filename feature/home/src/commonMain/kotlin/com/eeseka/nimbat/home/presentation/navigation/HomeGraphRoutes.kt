@@ -19,5 +19,8 @@ sealed interface HomeGraphRoutes {
     data object Breathe : HomeGraphRoutes
 
     @Serializable
+    data class HowFar(val hostName: String? = null) : HomeGraphRoutes
+
+    @Serializable
     data class FeaturePlaceholder(val featureName: String, val hostName: String? = null) : HomeGraphRoutes
 }

@@ -11,6 +11,7 @@ import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
 import com.eeseka.nimbat.home.presentation.placeholder.FeaturePlaceholderRoot
+import com.eeseka.nimbat.how_far.presentation.HowFarRoot
 import com.eeseka.nimbat.wave.presentation.WaveRoot
 
 fun NavGraphBuilder.homeGraph(
@@ -30,13 +31,17 @@ fun NavGraphBuilder.homeGraph(
                         HomeFeature.WAVE -> navController.navigate(HomeGraphRoutes.Wave)
                         HomeFeature.GUARD -> navController.navigate(HomeGraphRoutes.Guard)
                         HomeFeature.BREATHE -> navController.navigate(HomeGraphRoutes.Breathe)
+                        HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar())
                         else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
                     }
                 },
                 navigateToJoinedFeature = { feature, hostName ->
-                    navController.navigate(
-                        HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
-                    )
+                    when (feature) {
+                        HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar(hostName = hostName))
+                        else -> navController.navigate(
+                            HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
+                        )
+                    }
                 }
             )
         }
@@ -55,6 +60,15 @@ fun NavGraphBuilder.homeGraph(
 
         composable<HomeGraphRoutes.Breathe> {
             BreatheRoot(
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable<HomeGraphRoutes.HowFar> { backStackEntry ->
+            val route = backStackEntry.toRoute<HomeGraphRoutes.HowFar>()
+
+            HowFarRoot(
+                hostName = route.hostName,
                 navigateBack = { navController.navigateUp() }
             )
         }

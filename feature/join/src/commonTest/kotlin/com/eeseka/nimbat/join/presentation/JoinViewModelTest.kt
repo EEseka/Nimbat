@@ -153,7 +153,25 @@ class JoinViewModelTest {
             assertThat(awaitItem()).isEqualTo(JoinEvent.NavigateToFeature(PartnerFeature.HOW_FAR, "Kitchen MacBook"))
         }
         assertThat(pairingTransport.joinedCodes).containsExactly(4821)
-        assertThat(viewModel.state.value.status).isEqualTo(JoinStatus.CONNECTED)
+    }
+
+    @Test
+    fun `after the feature opens the sheet starts fresh`() = joinTest { viewModel ->
+        pairingTransport.joinProgress = listOf(
+            JoinProgress.Sending(attempt = 1),
+            JoinProgress.Connected(hostName = "Kitchen MacBook", feature = PartnerFeature.HOW_FAR)
+        )
+        viewModel.open()
+
+        viewModel.events.test {
+            viewModel.typeCode("4821")
+            assertThat(awaitItem()).isEqualTo(JoinEvent.Connected)
+            assertThat(awaitItem()).isEqualTo(JoinEvent.NavigateToFeature(PartnerFeature.HOW_FAR, "Kitchen MacBook"))
+        }
+
+        assertThat(viewModel.state.value.status).isEqualTo(JoinStatus.ENTERING_CODE)
+        assertThat(viewModel.state.value.codeState.text.toString()).isEqualTo("")
+        assertThat(pairingTransport.joinedCodes).containsExactly(4821)
     }
 
     @Test

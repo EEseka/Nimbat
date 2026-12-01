@@ -27,6 +27,28 @@ class ModemTest {
     }
 
     @Test
+    fun `a tail takes 16 symbols and reads back its bytes`() {
+        val bytes = byteArrayOf(-2, 127)
+        val sound = tail(bytes)
+
+        assertThat(sound.size).isEqualTo(16 * SYMBOL_SIZE)
+        assertThat(readTail(sound, start = 0)?.toList()).isEqualTo(bytes.toList())
+    }
+
+    @Test
+    fun `a tail with three misheard bytes is repaired`() {
+        val bytes = byteArrayOf(10, 20)
+        val sound = tail(bytes)
+        // Swap three symbols in different bytes for another tone in the same bank
+        for (symbol in listOf(0, 7, 14)) {
+            val wrong = loopingTone(cycles = slotFor(symbol, (symbol + 5) % 16), sampleCount = SYMBOL_SIZE)
+            wrong.copyInto(sound, destinationOffset = symbol * SYMBOL_SIZE)
+        }
+
+        assertThat(readTail(sound, start = 0)?.toList()).isEqualTo(bytes.toList())
+    }
+
+    @Test
     fun `every tone is above hearing and below where speakers fade`() {
         val lowestHz = slotFor(0, 0).toDouble() * SAMPLE_RATE / SYMBOL_SIZE
         val highestHz = slotFor(1, 15).toDouble() * SAMPLE_RATE / SYMBOL_SIZE
