@@ -1,0 +1,35 @@
+<resources>
+    <string name="find_it">Find It</string>
+    <string name="back">Back</string>
+    <string name="turn_beep_on">Turn beep on</string>
+    <string name="turn_beep_off">Turn beep off</string>
+    <string name="hide_this_device">Hide This Device</string>
+    <string name="hide_this_device_message">Hide it nearby and keep this screen open. %1$s will hunt for it.</string>
+    <string name="hider_hint">Hide it out of sight, but keep its speaker uncovered. Behind a chair or a curtain works. Under a pillow or in a drawer, it can't be heard.</string>
+    <string name="hide_it_first">Hide It First</string>
+    <string name="hide_it_first_message">Hide %1$s somewhere nearby, then tap Start.</string>
+    <string name="cant_hear_it">Can't Hear It</string>
+    <string name="cant_hear_it_ready_message">Bring this phone closer to %1$s and keep Find It open on it.</string>
+    <string name="cant_hear_it_hunting_message">Head back the way you came, and check Find It is still open on the hidden device.</string>
+    <string name="cold">Cold</string>
+    <string name="cool">Cool</string>
+    <string name="warm">Warm</string>
+    <string name="hot">Hot</string>
+    <string name="very_hot">Very Hot</string>
+    <string name="step_hint_beep">Walk slowly. The beeps speed up as you get warmer.</string>
+    <string name="step_hint">Walk slowly and watch the colour.</string>
+    <string name="spotted">There It Is!</string>
+    <string name="spotted_message">Found in %1$s.</string>
+    <string name="start">Start</string>
+    <string name="got_it">Got It</string>
+    <string name="give_up">Give Up</string>
+    <string name="done">Done</string>
+    <string name="stopped_listening">Stopped Listening</string>
+    <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
+    <string name="try_again">Try Again</string>
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">Find It hunts by sound, so this needs the microphone.</string>
+    <string name="microphone_blocked_browser_message">Find It hunts by sound. Allow the microphone from the site settings next to the address bar, then come back.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+</resources>

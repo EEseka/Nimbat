@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -52,6 +51,7 @@ import com.eeseka.nimbat.breathe.presentation.model.BreathePhase
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
 import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
+import com.eeseka.nimbat.core.design_system.components.layouts.safeArea
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.design_system.theme.extended
@@ -96,7 +96,7 @@ fun MeasuringOverlay(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .windowInsetsPadding(WindowInsets.safeArea)
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {

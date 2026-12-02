@@ -39,6 +39,9 @@ private const val CARRIER_SLOT_COUNT = 3
 private const val BACKGROUND_NEAREST_SLOT = 40
 private const val BACKGROUND_FARTHEST_SLOT = 120
 
+/** Digital silence would read as minus infinity dB. */
+private const val SILENT_POWER = 1e-12
+
 /** The width of one FFT slot: 48,000 ÷ 4,096 ≈ 11.7 Hz. */
 private const val SLOT_HZ = SAMPLE_RATE.toDouble() / DOPPLER_BLOCK_SIZE
 
@@ -61,6 +64,8 @@ data class Motion(
  * keep it steady; something creeping closer by half a wavelength (≈ 9 mm) turns it a full circle.
  */
 data class ToneEcho(val real: Double, val imaginary: Double)
+
+data class ToneLevel(val levelDb: Double, val clarityDb: Double)
 
 /** What the device plays on repeat while sensing: one block of the Doppler tone. */
 fun dopplerTone(): FloatArray = loopingTone(cycles = CARRIER_SLOT, sampleCount = DOPPLER_BLOCK_SIZE)
@@ -111,6 +116,13 @@ fun motion(block: FloatArray, temperatureC: Double = DEFAULT_TEMPERATURE_C): Mot
 
 /** How far [dopplerTone] stands above the background hiss around it, in dB. */
 fun toneClarityDb(block: FloatArray): Double = clarityDb(slotPowers(block))
+
+/** How loud another device's [dopplerTone] arrives in [block], and how far it stands above the hiss. */
+fun toneLevel(block: FloatArray): ToneLevel {
+    val power = slotPowers(block)
+    val carrier = carrierPower(power).coerceAtLeast(SILENT_POWER)
+    return ToneLevel(levelDb = decibels(sqrt(carrier)), clarityDb = clarityDb(power))
+}
 
 /** The tone's own slot of [block]. A breathing chest moves too slowly to shift the pitch, so it turns this instead. */
 fun toneEcho(block: FloatArray): ToneEcho {

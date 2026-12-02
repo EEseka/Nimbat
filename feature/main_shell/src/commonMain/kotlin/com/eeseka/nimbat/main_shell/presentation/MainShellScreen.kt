@@ -61,6 +61,7 @@ fun MainShellScreen(
                 it.hasRoute(HomeGraphRoutes.Guard::class) ||
                 it.hasRoute(HomeGraphRoutes.Breathe::class) ||
                 it.hasRoute(HomeGraphRoutes.HowFar::class) ||
+                it.hasRoute(HomeGraphRoutes.FindIt::class) ||
                 it.hasRoute(HomeGraphRoutes.FeaturePlaceholder::class)
         } ?: true
     }

@@ -191,6 +191,21 @@ class JoinViewModelTest {
     }
 
     @Test
+    fun `try again leaves the problem at once before the sound starts`() = joinTest { viewModel ->
+        pairingTransport.joinProgress = listOf(JoinProgress.Sending(attempt = 1), JoinProgress.NoAnswer)
+        viewModel.open()
+        viewModel.events.test {
+            viewModel.typeCode("4821")
+            assertThat(awaitItem()).isEqualTo(JoinEvent.NotConnected)
+        }
+        pairingTransport.joinProgress = emptyList()
+
+        viewModel.onAction(JoinAction.OnTryAgainClick)
+
+        assertThat(viewModel.state.value.status).isEqualTo(JoinStatus.SENDING)
+    }
+
+    @Test
     fun `a full host says so`() = joinTest { viewModel ->
         pairingTransport.joinProgress = listOf(JoinProgress.Sending(attempt = 1), JoinProgress.Full)
         viewModel.open()

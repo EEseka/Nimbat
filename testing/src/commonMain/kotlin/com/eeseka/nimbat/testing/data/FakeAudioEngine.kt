@@ -31,6 +31,8 @@ class FakeAudioEngine : AudioEngine {
         private set
     var lastPlayed: FloatArray? = null
         private set
+    var playCount = 0
+        private set
     var lastLooped: FloatArray? = null
         private set
 
@@ -55,6 +57,7 @@ class FakeAudioEngine : AudioEngine {
     override suspend fun play(samples: FloatArray): EmptyResult<AudioError> {
         playError?.let { return Result.Failure(it) }
         lastPlayed = samples
+        playCount++
         if (isSpeakerHeard) speaker.emit(samples)
         nearbyDevices.forEach { it.speaker.emit(samples) }
         return Result.Success(Unit)
