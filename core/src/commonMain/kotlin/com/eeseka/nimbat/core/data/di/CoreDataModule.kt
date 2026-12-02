@@ -10,6 +10,7 @@ import com.eeseka.nimbat.core.data.database.DatabaseFactory
 import com.eeseka.nimbat.core.data.guard.AudioGuardMonitor
 import com.eeseka.nimbat.core.data.guard.NativeComputerLock
 import com.eeseka.nimbat.core.data.guard.RoomGuardStorage
+import com.eeseka.nimbat.core.data.note.AudioNoteTransport
 import com.eeseka.nimbat.core.data.onboarding.DataStoreOnboardingStorage
 import com.eeseka.nimbat.core.data.pairing.AudioPairingTransport
 import com.eeseka.nimbat.core.data.ranging.AudioRangingTransport
@@ -24,6 +25,7 @@ import com.eeseka.nimbat.core.domain.breathe.BreatheStorage
 import com.eeseka.nimbat.core.domain.guard.ComputerLock
 import com.eeseka.nimbat.core.domain.guard.GuardMonitor
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
+import com.eeseka.nimbat.core.domain.note.NoteTransport
 import com.eeseka.nimbat.core.domain.onboarding.OnboardingStorage
 import com.eeseka.nimbat.core.domain.pairing.PairingTransport
 import com.eeseka.nimbat.core.domain.ranging.RangingTransport
@@ -47,6 +49,7 @@ val coreDataModule = module {
     single<BreathSensor> { AudioBreathSensor(audioEngine = get(), appPreferences = get()) }
     single<LoudnessSensor> { AudioLoudnessSensor(audioEngine = get()) }
     single<PairingTransport> { AudioPairingTransport(audioEngine = get()) }
+    single<NoteTransport> { AudioNoteTransport(audioEngine = get()) }
     single<RangingTransport> { AudioRangingTransport(audioEngine = get(), appPreferences = get()) }
     single {
         get<DatabaseFactory>()

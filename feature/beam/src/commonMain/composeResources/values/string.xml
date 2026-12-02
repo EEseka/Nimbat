@@ -1,0 +1,24 @@
+<resources>
+    <string name="beam">Beam</string>
+    <string name="back">Back</string>
+    <string name="write_a_note">Write a Note</string>
+    <string name="write_a_note_message">Type or paste a note or link for %1$s, hold the devices close and tap Send.</string>
+    <string name="note_placeholder">Say something</string>
+    <string name="note_helper">About %1$d s to send</string>
+    <string name="note_helper_full">Full · about %1$d s to send</string>
+    <string name="note_helper_empty">Links and short notes work best.</string>
+    <string name="send">Send</string>
+    <string name="status_sending">Sending</string>
+    <string name="status_retrying">Trying again</string>
+    <string name="status_delivered">Delivered</string>
+    <string name="status_no_answer">Didn't reach it</string>
+    <string name="try_again">Try Again</string>
+    <string name="partner_may_have_left">Notes aren't reaching %1$s. Check Beam is still open there.</string>
+    <string name="stopped_listening">Stopped Listening</string>
+    <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="microphone_blocked_message">Beam sends and receives by sound, so this needs the microphone.</string>
+    <string name="microphone_blocked_browser_message">Beam sends and receives by sound. Allow the microphone from the site settings next to the address bar, then come back.</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+</resources>

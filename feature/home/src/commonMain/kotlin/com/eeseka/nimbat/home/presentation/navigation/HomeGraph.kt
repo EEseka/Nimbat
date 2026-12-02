@@ -6,6 +6,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
+import com.eeseka.nimbat.beam.presentation.BeamRoot
 import com.eeseka.nimbat.breathe.presentation.BreatheRoot
 import com.eeseka.nimbat.find_it.presentation.FindItRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
@@ -34,6 +35,7 @@ fun NavGraphBuilder.homeGraph(
                         HomeFeature.BREATHE -> navController.navigate(HomeGraphRoutes.Breathe)
                         HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar())
                         HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt())
+                        HomeFeature.BEAM -> navController.navigate(HomeGraphRoutes.Beam())
                         else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
                     }
                 },
@@ -41,6 +43,7 @@ fun NavGraphBuilder.homeGraph(
                     when (feature) {
                         HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar(hostName = hostName))
                         HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt(hostName = hostName))
+                        HomeFeature.BEAM -> navController.navigate(HomeGraphRoutes.Beam(hostName = hostName))
                         else -> navController.navigate(
                             HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
                         )
@@ -80,6 +83,15 @@ fun NavGraphBuilder.homeGraph(
             val route = backStackEntry.toRoute<HomeGraphRoutes.FindIt>()
 
             FindItRoot(
+                hostName = route.hostName,
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable<HomeGraphRoutes.Beam> { backStackEntry ->
+            val route = backStackEntry.toRoute<HomeGraphRoutes.Beam>()
+
+            BeamRoot(
                 hostName = route.hostName,
                 navigateBack = { navController.navigateUp() }
             )

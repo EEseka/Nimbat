@@ -1,5 +1,6 @@
 package com.eeseka.nimbat.di
 
+import com.eeseka.nimbat.beam.presentation.di.beamPresentationModule
 import com.eeseka.nimbat.breathe.presentation.di.breathePresentationModule
 import com.eeseka.nimbat.core.data.di.coreDataModule
 import com.eeseka.nimbat.core.presentation.di.corePresentationModule
@@ -29,6 +30,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             joinPresentationModule,
             howFarPresentationModule,
             findItPresentationModule,
+            beamPresentationModule,
             settingsPresentationModule
         )
     }

@@ -56,6 +56,7 @@ kotlin {
             implementation(projects.feature.join)
             implementation(projects.feature.howFar)
             implementation(projects.feature.findIt)
+            implementation(projects.feature.beam)
         }
 
         commonTest.dependencies {
