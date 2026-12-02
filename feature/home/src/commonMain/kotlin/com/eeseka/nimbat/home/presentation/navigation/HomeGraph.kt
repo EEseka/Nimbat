@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
 import com.eeseka.nimbat.breathe.presentation.BreatheRoot
+import com.eeseka.nimbat.find_it.presentation.FindItRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
@@ -32,12 +33,14 @@ fun NavGraphBuilder.homeGraph(
                         HomeFeature.GUARD -> navController.navigate(HomeGraphRoutes.Guard)
                         HomeFeature.BREATHE -> navController.navigate(HomeGraphRoutes.Breathe)
                         HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar())
+                        HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt())
                         else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
                     }
                 },
                 navigateToJoinedFeature = { feature, hostName ->
                     when (feature) {
                         HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar(hostName = hostName))
+                        HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt(hostName = hostName))
                         else -> navController.navigate(
                             HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
                         )
@@ -68,6 +71,15 @@ fun NavGraphBuilder.homeGraph(
             val route = backStackEntry.toRoute<HomeGraphRoutes.HowFar>()
 
             HowFarRoot(
+                hostName = route.hostName,
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable<HomeGraphRoutes.FindIt> { backStackEntry ->
+            val route = backStackEntry.toRoute<HomeGraphRoutes.FindIt>()
+
+            FindItRoot(
                 hostName = route.hostName,
                 navigateBack = { navController.navigateUp() }
             )

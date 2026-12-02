@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -26,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eeseka.nimbat.core.design_system.components.layouts.safeArea
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 
@@ -46,7 +46,7 @@ fun NimbatBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier.windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top)),
         sheetState = sheetState,
-        contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
+        contentWindowInsets = { WindowInsets.safeArea.only(WindowInsetsSides.Bottom) },
         sheetGesturesEnabled = isDismissibleByGesture,
         containerColor = scheme.surfaceContainerLow,
         contentColor = scheme.onSurface,

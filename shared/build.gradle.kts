@@ -63,6 +63,7 @@ kotlin {
             implementation(projects.feature.breathe)
             implementation(projects.feature.join)
             implementation(projects.feature.howFar)
+            implementation(projects.feature.findIt)
         }
 
         commonTest.dependencies {

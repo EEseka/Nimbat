@@ -81,7 +81,10 @@ class JoinViewModel(
                 it.copy(microphonePermission = action.state, isRequestingMicrophone = false)
             }
 
-            JoinAction.OnTryAgainClick -> joinAttempt.update { it + 1 }
+            JoinAction.OnTryAgainClick -> {
+                _state.update { it.copy(status = JoinStatus.SENDING, attempt = 1) }
+                joinAttempt.update { it + 1 }
+            }
         }
     }
 
