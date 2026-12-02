@@ -36,13 +36,8 @@ fun DrawScope.drawPhone(center: Offset, height: Float, body: Color, screen: Colo
     val width = height * 0.52f
     val topLeft = Offset(center.x - width / 2, center.y - height / 2)
     drawRoundRect(body, topLeft, Size(width, height), CornerRadius(width * 0.24f))
-    val inset = width * 0.1f
-    drawRoundRect(
-        color = screen,
-        topLeft = topLeft + Offset(inset, inset * 1.8f),
-        size = Size(width - 2 * inset, height - inset * 3.6f),
-        cornerRadius = CornerRadius(width * 0.14f)
-    )
+    val screenRect = phoneScreen(center, height)
+    drawRoundRect(screen, screenRect.topLeft, screenRect.size, CornerRadius(width * 0.14f))
 }
 
 fun DrawScope.drawLaptop(center: Offset, width: Float, body: Color, screen: Color) {
@@ -50,13 +45,8 @@ fun DrawScope.drawLaptop(center: Offset, width: Float, body: Color, screen: Colo
     val lidHeight = width * 0.56f
     val lidTopLeft = Offset(center.x - lidWidth / 2, center.y - lidHeight * 0.6f)
     drawRoundRect(body, lidTopLeft, Size(lidWidth, lidHeight), CornerRadius(width * 0.06f))
-    val inset = width * 0.05f
-    drawRoundRect(
-        color = screen,
-        topLeft = lidTopLeft + Offset(inset, inset),
-        size = Size(lidWidth - 2 * inset, lidHeight - 2 * inset),
-        cornerRadius = CornerRadius(width * 0.03f)
-    )
+    val screenRect = laptopScreen(center, width)
+    drawRoundRect(screen, screenRect.topLeft, screenRect.size, CornerRadius(width * 0.03f))
     drawRoundRect(
         color = body,
         topLeft = Offset(center.x - width / 2, lidTopLeft.y + lidHeight),
@@ -69,13 +59,8 @@ fun DrawScope.drawTablet(center: Offset, height: Float, body: Color, screen: Col
     val width = height * 0.76f
     val topLeft = Offset(center.x - width / 2, center.y - height / 2)
     drawRoundRect(body, topLeft, Size(width, height), CornerRadius(width * 0.14f))
-    val inset = width * 0.08f
-    drawRoundRect(
-        color = screen,
-        topLeft = topLeft + Offset(inset, inset),
-        size = Size(width - 2 * inset, height - 2 * inset),
-        cornerRadius = CornerRadius(width * 0.07f)
-    )
+    val screenRect = tabletScreen(center, height)
+    drawRoundRect(screen, screenRect.topLeft, screenRect.size, CornerRadius(width * 0.07f))
 }
 
 fun DrawScope.drawDevice(
@@ -88,6 +73,34 @@ fun DrawScope.drawDevice(
     PlatformUtils.isComputer() -> drawLaptop(center, height * 1.2f, body, screen)
     configuration.isMobile -> drawPhone(center, height, body, screen)
     else -> drawTablet(center, height, body, screen)
+}
+
+fun deviceScreen(configuration: DeviceConfiguration, center: Offset, height: Float): Rect = when {
+    PlatformUtils.isComputer() -> laptopScreen(center, height * 1.2f)
+    configuration.isMobile -> phoneScreen(center, height)
+    else -> tabletScreen(center, height)
+}
+
+private fun phoneScreen(center: Offset, height: Float): Rect {
+    val width = height * 0.52f
+    val inset = width * 0.1f
+    val topLeft = Offset(center.x - width / 2 + inset, center.y - height / 2 + inset * 1.8f)
+    return Rect(topLeft, Size(width - 2 * inset, height - inset * 3.6f))
+}
+
+private fun laptopScreen(center: Offset, width: Float): Rect {
+    val lidWidth = width * 0.84f
+    val lidHeight = width * 0.56f
+    val inset = width * 0.05f
+    val topLeft = Offset(center.x - lidWidth / 2 + inset, center.y - lidHeight * 0.6f + inset)
+    return Rect(topLeft, Size(lidWidth - 2 * inset, lidHeight - 2 * inset))
+}
+
+private fun tabletScreen(center: Offset, height: Float): Rect {
+    val width = height * 0.76f
+    val inset = width * 0.08f
+    val topLeft = Offset(center.x - width / 2 + inset, center.y - height / 2 + inset)
+    return Rect(topLeft, Size(width - 2 * inset, height - 2 * inset))
 }
 
 fun DrawScope.drawHand(center: Offset, height: Float, color: Color) {

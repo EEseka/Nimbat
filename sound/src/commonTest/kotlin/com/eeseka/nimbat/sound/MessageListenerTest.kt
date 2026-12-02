@@ -92,6 +92,35 @@ class MessageListenerTest {
     }
 
     @Test
+    fun `it is receiving a message until the message comes through`() {
+        val message = transmit(ping)
+        val listener = MessageListener()
+
+        listener.hear(silence(0.5) + message.copyOf(message.size - SYMBOL_SIZE))
+        val isReceivingNearEnd = listener.isReceivingMessage
+        listener.hear(message.copyOfRange(message.size - SYMBOL_SIZE, message.size) + silence(1.5))
+
+        assertThat(isReceivingNearEnd).isTrue()
+        assertThat(listener.isReceivingMessage).isFalse()
+    }
+
+    @Test
+    fun `a click is never taken for a message coming in`() {
+        val random = Random(8)
+        val listener = MessageListener()
+        var wasReceiving = false
+
+        repeat(20) {
+            val click = FloatArray(SYMBOL_SIZE) { (random.nextFloat() * 2 - 1) * if (it < 200) 0.9f else 0.02f }
+            listener.hear(silence(0.3) + click)
+            wasReceiving = wasReceiving || listener.isReceivingMessage
+        }
+        listener.hear(silence(1.5))
+
+        assertThat(wasReceiving).isFalse()
+    }
+
+    @Test
     fun `a minute of noise is heard as nothing`() {
         val random = Random(6)
         val noise = FloatArray(60 * SAMPLE_RATE) { (random.nextFloat() * 2 - 1) * 0.2f }

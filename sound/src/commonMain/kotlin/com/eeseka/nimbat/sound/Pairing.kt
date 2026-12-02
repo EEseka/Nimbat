@@ -101,15 +101,19 @@ fun pairingMessageOf(bytes: ByteArray): PairingMessage? {
     }
 }
 
-/** The name as UTF-8, cut to [MAX_NAME_BYTES] without splitting a code point (a flag or skin tone may lose a part). */
-private fun String.toNameBytes(): ByteArray {
+private fun String.toNameBytes(): ByteArray = cutToBytes(MAX_NAME_BYTES).encodeToByteArray()
+
+/** The longest start that fits [maxBytes] of UTF-8 without splitting a code point (a flag may lose a part). */
+fun String.cutToBytes(maxBytes: Int): String {
     var end = 0
+    var bytes = 0
     while (end < length) {
         val next = if (this[end].isHighSurrogate() && end + 1 < length) end + 2 else end + 1
-        if (substring(0, next).encodeToByteArray().size > MAX_NAME_BYTES) break
+        bytes += substring(end, next).encodeToByteArray().size
+        if (bytes > maxBytes) break
         end = next
     }
-    return substring(0, end).encodeToByteArray()
+    return substring(0, end)
 }
 
 private fun ByteArray.nameFrom(start: Int): String? =

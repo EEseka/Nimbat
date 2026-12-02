@@ -64,6 +64,11 @@ fun transmit(bytes: ByteArray): FloatArray {
     return samples
 }
 
+fun messageSamples(byteCount: Int): Int {
+    val framedBytes = SYNC.size + LENGTH_COPIES + byteCount + 2 + CHECK_BYTES
+    return MESSAGE_START.wave.size + GAP_SIZE + framedBytes * 2 * SYMBOL_SIZE
+}
+
 /** No start chirp, sync or length: a chirp pair marks where it starts. */
 internal fun tail(bytes: ByteArray): FloatArray {
     require(bytes.size == TAIL_BYTES) { "a tail carries $TAIL_BYTES bytes, was ${bytes.size}" }
@@ -106,13 +111,21 @@ class MessageListener {
     val isHearingMessage: Boolean
         get() = candidates.isNotEmpty()
 
+    /** Past the sync and length: a rustle or a hand moving near the mic can pass for a start chirp, never this. */
+    var isReceivingMessage = false
+        private set
+
     fun hear(block: FloatArray): List<Reception> {
         append(block)
         val heard = mutableListOf<Reception>()
+        isReceivingMessage = false
         while (candidates.isNotEmpty() || findInWindow()) {
             val start = candidates.first()
             when (val attempt = decodeFrom(samples, size, start - dropped)) {
-                Attempt.NeedsMore -> break
+                is Attempt.NeedsMore -> {
+                    isReceivingMessage = attempt.isHeaderHeard
+                    break
+                }
                 Attempt.FalseStart -> {
                     candidates.removeFirst()
                     if (candidates.isEmpty()) searchFrom = start + SYMBOL_SIZE
@@ -163,7 +176,7 @@ class MessageListener {
 }
 
 private sealed interface Attempt {
-    data object NeedsMore : Attempt
+    data class NeedsMore(val isHeaderHeard: Boolean) : Attempt
     data object FalseStart : Attempt
     data class Done(val reception: Reception) : Attempt
 }
@@ -173,7 +186,7 @@ private fun decodeFrom(recording: FloatArray, available: Int, start: Int): Attem
     val dataStart = start + MESSAGE_START.wave.size + GAP_SIZE
     fun symbolEnd(symbols: Int) = dataStart + symbols * SYMBOL_SIZE
 
-    if (symbolEnd(HEADER_SYMBOLS) > available) return Attempt.NeedsMore
+    if (symbolEnd(HEADER_SYMBOLS) > available) return Attempt.NeedsMore(isHeaderHeard = false)
     if (!hasSync(recording, dataStart)) return Attempt.FalseStart
     val headerEnd = symbolEnd(HEADER_SYMBOLS)
     val length = readLength(recording, dataStart) ?: return Attempt.Done(Reception.Garbled(headerEnd))
@@ -181,7 +194,7 @@ private fun decodeFrom(recording: FloatArray, available: Int, start: Int): Attem
 
     val protectedSize = length + 2 + CHECK_BYTES
     val endsAt = symbolEnd(HEADER_SYMBOLS + protectedSize * 2)
-    if (endsAt > available) return Attempt.NeedsMore
+    if (endsAt > available) return Attempt.NeedsMore(isHeaderHeard = true)
 
     val heard = readNibbles(recording, dataStart, HEADER_SYMBOLS + protectedSize * 2)
         .toBytes(fromSymbol = HEADER_SYMBOLS, count = protectedSize)
