@@ -38,9 +38,7 @@ data class ExtendedColors(
     val tealContainer: Color,
     val onTealContainer: Color,
     val indigoContainer: Color,
-    val onIndigoContainer: Color,
-    val limeContainer: Color,
-    val onLimeContainer: Color
+    val onIndigoContainer: Color
 )
 
 val LightExtendedColors = ExtendedColors(
@@ -64,9 +62,7 @@ val LightExtendedColors = ExtendedColors(
     tealContainer = tealContainerLight,
     onTealContainer = onTealContainerLight,
     indigoContainer = indigoContainerLight,
-    onIndigoContainer = onIndigoContainerLight,
-    limeContainer = limeContainerLight,
-    onLimeContainer = onLimeContainerLight
+    onIndigoContainer = onIndigoContainerLight
 )
 
 val DarkExtendedColors = ExtendedColors(
@@ -90,9 +86,7 @@ val DarkExtendedColors = ExtendedColors(
     tealContainer = tealContainerDark,
     onTealContainer = onTealContainerDark,
     indigoContainer = indigoContainerDark,
-    onIndigoContainer = onIndigoContainerDark,
-    limeContainer = limeContainerDark,
-    onLimeContainer = onLimeContainerDark
+    onIndigoContainer = onIndigoContainerDark
 )
 
 val LightScheme = lightColorScheme(

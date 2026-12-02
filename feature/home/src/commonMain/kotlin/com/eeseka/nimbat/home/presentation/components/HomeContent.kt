@@ -51,9 +51,8 @@ private val soloFeatures = persistentListOf(
 private val partnerFeatures = persistentListOf(
     HomeFeature.HOW_FAR,
     HomeFeature.FIND_IT,
-    HomeFeature.ROOM_MAP,
     HomeFeature.BEAM,
-    HomeFeature.TRIPWIRE
+    HomeFeature.ROOM_MAP
 )
 
 @Composable

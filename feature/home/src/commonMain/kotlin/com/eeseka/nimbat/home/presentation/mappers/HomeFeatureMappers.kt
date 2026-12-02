@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.composables.icons.lucide.ArrowLeftRight
-import com.composables.icons.lucide.DoorOpen
 import com.composables.icons.lucide.Hand
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPinned
@@ -32,8 +31,6 @@ import nimbat.feature.home.generated.resources.join
 import nimbat.feature.home.generated.resources.join_description
 import nimbat.feature.home.generated.resources.room_map
 import nimbat.feature.home.generated.resources.room_map_description
-import nimbat.feature.home.generated.resources.tripwire
-import nimbat.feature.home.generated.resources.tripwire_description
 import nimbat.feature.home.generated.resources.wave
 import nimbat.feature.home.generated.resources.wave_description
 import org.jetbrains.compose.resources.stringResource
@@ -49,7 +46,6 @@ fun HomeFeature.getTitle(): String = stringResource(
         HomeFeature.FIND_IT -> Res.string.find_it
         HomeFeature.BEAM -> Res.string.beam
         HomeFeature.ROOM_MAP -> Res.string.room_map
-        HomeFeature.TRIPWIRE -> Res.string.tripwire
     }
 )
 
@@ -64,7 +60,6 @@ fun HomeFeature.getDescription(): String = stringResource(
         HomeFeature.FIND_IT -> Res.string.find_it_description
         HomeFeature.BEAM -> Res.string.beam_description
         HomeFeature.ROOM_MAP -> Res.string.room_map_description
-        HomeFeature.TRIPWIRE -> Res.string.tripwire_description
     }
 )
 
@@ -77,7 +72,6 @@ fun HomeFeature.getIcon(): ImageVector = when (this) {
     HomeFeature.FIND_IT -> Lucide.Radar
     HomeFeature.BEAM -> Lucide.Send
     HomeFeature.ROOM_MAP -> Lucide.MapPinned
-    HomeFeature.TRIPWIRE -> Lucide.DoorOpen
 }
 
 fun HomeFeature.getPulseMillis(): Int = 2_400 + ordinal * 180
@@ -88,15 +82,13 @@ fun HomeFeature.toPartnerFeature(): PartnerFeature? = when (this) {
     HomeFeature.FIND_IT -> PartnerFeature.FIND_IT
     HomeFeature.BEAM -> PartnerFeature.BEAM
     HomeFeature.ROOM_MAP -> PartnerFeature.ROOM_MAP
-    HomeFeature.TRIPWIRE -> PartnerFeature.TRIPWIRE
 }
 
 fun PartnerFeature.toHomeFeature(): HomeFeature = when (this) {
     PartnerFeature.HOW_FAR -> HomeFeature.HOW_FAR
     PartnerFeature.FIND_IT -> HomeFeature.FIND_IT
-    PartnerFeature.ROOM_MAP -> HomeFeature.ROOM_MAP
     PartnerFeature.BEAM -> HomeFeature.BEAM
-    PartnerFeature.TRIPWIRE -> HomeFeature.TRIPWIRE
+    PartnerFeature.ROOM_MAP -> HomeFeature.ROOM_MAP
 }
 
 @Composable
@@ -110,9 +102,8 @@ fun HomeFeature.getAccentColor(): Color {
         HomeFeature.JOIN -> scheme.primaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.tealContainer
         HomeFeature.FIND_IT -> scheme.extended.amberContainer
-        HomeFeature.ROOM_MAP -> scheme.extended.indigoContainer
         HomeFeature.BEAM -> scheme.tertiaryContainer
-        HomeFeature.TRIPWIRE -> scheme.extended.limeContainer
+        HomeFeature.ROOM_MAP -> scheme.extended.indigoContainer
     }
 }
 
@@ -127,8 +118,7 @@ fun HomeFeature.getOnAccentColor(): Color {
         HomeFeature.JOIN -> scheme.onPrimaryContainer
         HomeFeature.HOW_FAR -> scheme.extended.onTealContainer
         HomeFeature.FIND_IT -> scheme.extended.onAmberContainer
-        HomeFeature.ROOM_MAP -> scheme.extended.onIndigoContainer
         HomeFeature.BEAM -> scheme.onTertiaryContainer
-        HomeFeature.TRIPWIRE -> scheme.extended.onLimeContainer
+        HomeFeature.ROOM_MAP -> scheme.extended.onIndigoContainer
     }
 }

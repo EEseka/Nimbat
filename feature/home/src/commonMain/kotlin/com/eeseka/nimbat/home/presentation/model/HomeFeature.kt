@@ -8,6 +8,5 @@ enum class HomeFeature {
     HOW_FAR,
     FIND_IT,
     BEAM,
-    ROOM_MAP,
-    TRIPWIRE
+    ROOM_MAP
 }
