@@ -12,6 +12,7 @@ import assertk.assertions.isTrue
 import com.eeseka.nimbat.core.data.audio.AudioSoundChecker
 import com.eeseka.nimbat.core.domain.audio.AudioError
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
+import com.eeseka.nimbat.core.domain.lab.model.HearingResult
 import com.eeseka.nimbat.core.domain.settings.AppTheme
 import com.eeseka.nimbat.core.domain.settings.MeasurementUnits
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
@@ -24,6 +25,7 @@ import com.eeseka.nimbat.testing.data.FakeAppPreferences
 import com.eeseka.nimbat.testing.data.FakeAudioEngine
 import com.eeseka.nimbat.testing.data.FakeBreatheStorage
 import com.eeseka.nimbat.testing.data.FakeGuardStorage
+import com.eeseka.nimbat.testing.data.FakeHearingTestStorage
 import com.eeseka.nimbat.testing.data.FakeOnboardingStorage
 import com.eeseka.nimbat.testing.data.FakeWaveStorage
 import com.eeseka.nimbat.testing.typeText
@@ -50,6 +52,7 @@ class SettingsViewModelTest {
     private lateinit var waveStorage: FakeWaveStorage
     private lateinit var guardStorage: FakeGuardStorage
     private lateinit var breatheStorage: FakeBreatheStorage
+    private lateinit var hearingTestStorage: FakeHearingTestStorage
     private lateinit var audioEngine: FakeAudioEngine
 
     @BeforeTest
@@ -61,6 +64,7 @@ class SettingsViewModelTest {
         waveStorage = FakeWaveStorage()
         guardStorage = FakeGuardStorage()
         breatheStorage = FakeBreatheStorage()
+        hearingTestStorage = FakeHearingTestStorage()
         audioEngine = FakeAudioEngine()
     }
 
@@ -239,6 +243,7 @@ class SettingsViewModelTest {
         waveStorage.setBestBatDashScore(12)
         guardStorage.startSession(GuardMode.ALARM, startedAtMillis = 0L)
         breatheStorage.addMeasure(measuredAtMillis = 0L, durationMillis = 60_000L, breathsPerMinute = 14)
+        hearingTestStorage.saveResult(HearingResult(highestHeardHz = 16_000.0, testedAtMillis = 0L))
         val viewModel = createViewModel()
 
         viewModel.events.test {
@@ -256,6 +261,7 @@ class SettingsViewModelTest {
             assertThat(waveStorage.bestBatDashScore.first()).isEqualTo(0)
             assertThat(guardStorage.sessions.first()).isEmpty()
             assertThat(breatheStorage.measures.first()).isEmpty()
+            assertThat(hearingTestStorage.lastResult.first()).isNull()
         }
     }
 
@@ -289,6 +295,7 @@ class SettingsViewModelTest {
             waveStorage = waveStorage,
             guardStorage = guardStorage,
             breatheStorage = breatheStorage,
+            hearingTestStorage = hearingTestStorage,
             audioEngine = audioEngine,
             soundChecker = AudioSoundChecker(audioEngine = audioEngine, soundDispatcher = testDispatcher)
         )

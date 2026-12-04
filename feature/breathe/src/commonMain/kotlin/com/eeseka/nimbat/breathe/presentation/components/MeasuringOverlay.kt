@@ -64,7 +64,6 @@ import nimbat.feature.breathe.generated.resources.cant_find_breathing
 import nimbat.feature.breathe.generated.resources.cant_find_breathing_message
 import nimbat.feature.breathe.generated.resources.cant_hear_tone
 import nimbat.feature.breathe.generated.resources.cant_hear_tone_message
-import nimbat.feature.breathe.generated.resources.experimental
 import nimbat.feature.breathe.generated.resources.finding_rhythm
 import nimbat.feature.breathe.generated.resources.finding_rhythm_message
 import nimbat.feature.breathe.generated.resources.hold_still
@@ -73,6 +72,7 @@ import nimbat.feature.breathe.generated.resources.measuring
 import nimbat.feature.breathe.generated.resources.measuring_message
 import nimbat.feature.breathe.generated.resources.moving
 import nimbat.feature.breathe.generated.resources.moving_message
+import nimbat.feature.breathe.generated.resources.not_a_medical_device
 import nimbat.feature.breathe.generated.resources.stop
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
@@ -125,7 +125,7 @@ fun MeasuringOverlay(
                         modifier = Modifier.fillMaxWidth().height(64.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    ExperimentalNote()
+                    MedicalNote()
                     Spacer(modifier = Modifier.height(12.dp))
                     StopButton(onClick = onStopClick)
                 }
@@ -149,7 +149,7 @@ fun MeasuringOverlay(
                         modifier = Modifier.fillMaxWidth().height(96.dp)
                     )
                     Spacer(modifier = Modifier.weight(1f))
-                    ExperimentalNote()
+                    MedicalNote()
                     Spacer(modifier = Modifier.height(12.dp))
                     StopButton(onClick = onStopClick)
                 }
@@ -208,6 +208,7 @@ private fun BreathBadge(state: BreatheState, badgeSize: Dp) {
                         val stroke = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
 
                         onDrawBehind {
+                            if (calibration <= 0f) return@onDrawBehind
                             traced.reset()
                             edgeMeasure.getSegment(0f, edgeMeasure.length * calibration, traced)
                             drawPath(traced, color = green, style = stroke)
@@ -280,9 +281,9 @@ private fun MeasuringMessage(state: BreatheState) {
 }
 
 @Composable
-private fun ExperimentalNote() {
+private fun MedicalNote() {
     NimbatText(
-        text = stringResource(Res.string.experimental),
+        text = stringResource(Res.string.not_a_medical_device),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center

@@ -21,10 +21,10 @@ import com.eeseka.nimbat.core.design_system.components.navigation.NimbatTopAppBa
 import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
 import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.domain.pairing.model.PartnerFeature
 import com.eeseka.nimbat.core.presentation.util.ObserveAsEvents
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
 import com.eeseka.nimbat.home.presentation.components.HomeContent
-import com.eeseka.nimbat.home.presentation.mappers.toHomeFeature
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
 import com.eeseka.nimbat.join.presentation.JoinRoot
 import nimbat.feature.home.generated.resources.Res
@@ -37,7 +37,7 @@ fun HomeRoot(
     mainShellPadding: PaddingValues,
     openJoin: Boolean,
     navigateToFeature: (HomeFeature) -> Unit,
-    navigateToJoinedFeature: (feature: HomeFeature, hostName: String) -> Unit,
+    navigateToJoinedFeature: (feature: PartnerFeature, hostName: String) -> Unit,
     viewModel: HomeViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -76,7 +76,7 @@ fun HomeRoot(
         onDismiss = { viewModel.onAction(HomeAction.OnJoinSheetDismissed) },
         navigateToFeature = { feature, hostName ->
             viewModel.onAction(HomeAction.OnJoinSheetDismissed)
-            navigateToJoinedFeature(feature.toHomeFeature(), hostName)
+            navigateToJoinedFeature(feature, hostName)
         }
     )
 }

@@ -15,7 +15,7 @@ private const val TAIL_CHECK_BYTES = 6 // Repairs up to 3 wrong bytes
 internal const val TAIL_SIZE = (TAIL_BYTES + TAIL_CHECK_BYTES) * 2 * SYMBOL_SIZE
 
 /** Longer and shallower than the ranging chirps, so the two are never confused. */
-val MESSAGE_START = ChirpTemplate(17_500.0, 19_500.0, 0.2)
+val MESSAGE_START = ChirpTemplate(NIMBAT_BAND_LOW_HZ, NIMBAT_BAND_HIGH_HZ, 0.2)
 
 /** Low, since a false start that passes still fails the sync. */
 const val MIN_START_CLARITY_DB = 12.0
@@ -25,10 +25,10 @@ private const val GAP_SIZE = SYMBOL_SIZE
 
 private const val TONES_PER_BANK = 16
 
-/** ≈ 17,578 Hz. Tones sit on FFT slots, so each fits whole cycles in a symbol. */
-private const val FIRST_SLOT = 750
+/** ≈ 17,508 Hz, the first slot above 17.5 kHz. Tones sit on FFT slots, so each fits whole cycles in a symbol. */
+private const val FIRST_SLOT = 747
 
-private const val SLOT_STEP = 2 // ≈ 47 Hz, so 32 tones fit in 17.6–19.0 kHz
+private const val SLOT_STEP = 2 // ≈ 47 Hz, so 32 tones fit in 17.5–19.0 kHz
 
 /** 5 ms, so tone changes don't tick. */
 private const val SYMBOL_FADE_SIZE = 240

@@ -89,7 +89,7 @@ class AudioPairingTransport(
     }
 
     override fun host(code: Int, feature: PartnerFeature, name: String): Flow<String> = channelFlow {
-        val host = PairingHost(code, feature.wireId, name, feature.maxGuests)
+        val host = PairingHost(code, feature.wireId, name)
         val replies = Channel<PairingMessage>(Channel.UNLIMITED)
 
         launch {

@@ -1,0 +1,132 @@
+<resources>
+    <string name="lab">Lab</string>
+    <string name="back">Back</string>
+    <string name="tools">Tools</string>
+    <string name="lessons">Lessons</string>
+
+    <string name="spectrogram">Spectrogram</string>
+    <string name="spectrogram_description">See every pitch around you, even the ones you can't hear.</string>
+    <string name="hearing_test">Hearing Test</string>
+    <string name="hearing_test_description">Find the highest pitch your ears can catch.</string>
+
+    <string name="play_the_tone">Play the Tone</string>
+    <string name="stop_the_tone">Stop the Tone</string>
+    <string name="spectrogram_hint">Talk, whistle or clap and watch the pitches light up. Low sounds sit at the bottom, high ones at the top.</string>
+    <string name="spectrogram_tone_hint">The bright line near 19&#160;kHz is a tone this device is playing right now, too high to hear. Push your hand toward the screen and the line smears: that's its echo changing pitch.</string>
+    <string name="loudest_pitch">Loudest Pitch</string>
+    <string name="nothing_stands_out">Nothing stands out</string>
+    <string name="nimbat_band">Nimbat's sounds</string>
+    <string name="spectrogram_stopped">Spectrogram Stopped Listening</string>
+    <string name="spectrogram_stopped_message">Something interrupted the microphone. Give it another go.</string>
+    <string name="spectrogram_microphone_message">The Spectrogram draws what the microphone hears, so it needs it.</string>
+    <string name="spectrogram_microphone_browser_message">The Spectrogram draws what the microphone hears. Allow the microphone from the site settings next to the address bar, then come back.</string>
+
+    <string name="hearing_test_hero_title">How High Can You Hear?</string>
+    <string name="hearing_test_hero_body">Find a quiet spot and turn the volume up high. Each round hides a beep in one of three slots. Pick right and it climbs higher; pick wrong and it's over.</string>
+    <string name="hearing_test_caption">Some speakers can't play the highest pitches, so a beep you miss might be the speaker, not your ears. Not a medical test.</string>
+    <string name="last_result">Last Result</string>
+    <string name="last_result_empty">Your result shows up here, and stays until you test again.</string>
+    <string name="highest_heard">kHz, the highest you heard</string>
+    <string name="none_heard">Couldn't hear 8&#160;kHz</string>
+    <string name="clear">Clear</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear_result_title">Clear Your Result?</string>
+    <string name="clear_result_message">Your last hearing result will be deleted.</string>
+    <string name="listen">Listen…</string>
+    <string name="listen_message">One of the three slots holds a beep.</string>
+    <string name="which_one">Which One Was It?</string>
+    <string name="which_one_message">Tap the slot you heard the beep in. One wrong tap ends the test.</string>
+    <string name="slot">Slot %1$d</string>
+    <string name="replay">Replay</string>
+    <string name="heard_nothing">Heard Nothing</string>
+    <string name="you_hear_up_to">You Hear Up to %1$s</string>
+    <string name="result_young_message">That's higher than most adults hear. Nimbat's sounds start at 17.5&#160;kHz, so you might catch a faint hiss from them.</string>
+    <string name="result_typical_message">That's typical for adult ears. Nimbat's sounds start at 17.5&#160;kHz, just above your edge.</string>
+    <string name="result_low_message">That's plenty for speech and music, which sit well below 8&#160;kHz. Nimbat's sounds start at 17.5&#160;kHz, far above your edge.</string>
+    <string name="result_none_title">Couldn't Hear 8&#160;kHz</string>
+    <string name="result_none_message">Turn the device volume up a little, check nothing covers the speaker and try somewhere quieter.</string>
+
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="done">Done</string>
+    <string name="try_again">Try Again</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="next_lesson">Next: %1$s</string>
+    <string name="slide_count">%1$d of %2$d</string>
+    <string name="microphone_blocked">Microphone Blocked</string>
+    <string name="allow_microphone">Allow Microphone</string>
+    <string name="open_settings">Open Settings</string>
+
+    <string name="lesson_too_high">Too High to Hear</string>
+    <string name="lesson_too_high_summary">Why you can't hear anything Nimbat senses with.</string>
+    <string name="lesson_too_high_1_heading">Pushes and Pulls</string>
+    <string name="lesson_too_high_1_body">Clap and your hands squash the air between them. That air pushes on the air next to it, which pushes on the next, so the push passes along like a shove through a crowd, at about 343 metres a second. The air only jiggles in place; the push is what travels. A speaker hums by moving back and forth: forward squeezes the air together (a push), backward leaves it spread thin (a pull). One push and one pull make a cycle, and how many cycles reach your ear each second is the pitch, in hertz (Hz).</string>
+    <string name="lesson_too_high_2_heading">Where Hearing Stops</string>
+    <string name="lesson_too_high_2_body">Young ears catch everything from about 20&#160;Hz to 20,000&#160;Hz (20&#160;kHz). The top slips away with birthdays and loud music, so most grown-ups miss everything above about 17&#160;kHz. Curious where your own edge is? The Hearing Test finds it.</string>
+    <string name="lesson_too_high_3_heading">Nimbat's Quiet Band</string>
+    <string name="lesson_too_high_3_body">Everything Nimbat plays lives between 17.5 and 19&#160;kHz: above most grown-up ears, yet low enough for phone and laptop speakers. Voices, fans and TVs are loudest below 10&#160;kHz and only leave a faint trace up there, so Nimbat's sounds stand out clearly.</string>
+
+    <string name="lesson_seeing_sound">Seeing Sound</string>
+    <string name="lesson_seeing_sound_summary">How a device splits sound into pitches.</string>
+    <string name="lesson_seeing_sound_1_heading">48,000 Snapshots</string>
+    <string name="lesson_seeing_sound_1_body">A microphone checks the air 48,000 times a second and writes each check down as a number from −1 to +1: above 0 while the air is squeezed together, below 0 while it's spread thin. Catching a pitch takes at least one check on the push and one on the pull of every cycle, so that rate holds pitches up to half of it, 24&#160;kHz, and Nimbat's band fits with room to spare.</string>
+    <string name="lesson_seeing_sound_2_heading">Sorting Into Pitches</string>
+    <string name="lesson_seeing_sound_2_body">The microphone's numbers hold every sound in the room tangled together. A maths trick called a Fourier transform takes a slice of them and sorts it into slots, each holding a small range of pitches, then says how loud each slot is. Nimbat's slices are 4,096 numbers, about 85&#160;ms of sound, so each slot covers about 11.7&#160;Hz.</string>
+    <string name="lesson_seeing_sound_3_heading">A Picture of Sound</string>
+    <string name="lesson_seeing_sound_3_body">Line the slices up and you get a spectrogram: time runs across, pitch climbs up and loudness glows. Open the Spectrogram, play the tone and a bright line appears near 19&#160;kHz, loud and clear on screen yet silent to you.</string>
+
+    <string name="lesson_echoes">Echoes Change Pitch</string>
+    <string name="lesson_echoes_summary">How Wave feels your hand move.</string>
+    <string name="lesson_echoes_1_heading">A Tone and Its Echo</string>
+    <string name="lesson_echoes_1_body">Wave hums a steady 19&#160;kHz tone. In one second the sound travels 343 metres and 19,000 cycles leave the speaker, so each cycle stretches 343 ÷ 19,000, about 1.8&#160;cm: small enough to bounce off your hand. Hold your hand still and the echo comes back at exactly the pitch it left.</string>
+    <string name="lesson_echoes_2_heading">Moving Shifts the Pitch</string>
+    <string name="lesson_echoes_2_body">Move your hand closer and it meets each push a little early, so the echo comes back squeezed and higher. Pull away and it stretches lower. That's the Doppler effect, the reason a siren sounds higher as it comes toward you and drops as it passes.</string>
+    <string name="lesson_echoes_3_heading">Counting the Shift</string>
+    <string name="lesson_echoes_3_body">The shift is about 2 × hand speed × pitch ÷ speed of sound, so a hand moving at 1&#160;m/s shifts 19&#160;kHz by about 110&#160;Hz. Wave watches the echoes just above and just below the tone, and whichever side jumps first wins.</string>
+
+    <string name="lesson_watching">Watching a Room</string>
+    <string name="lesson_watching_summary">How Guard notices movement, and why it watches echoes.</string>
+    <string name="lesson_watching_1_heading">Learning the Still Room</string>
+    <string name="lesson_watching_1_body">Guard plays the same tone and first just listens to the room holding still. Every moment after is checked against that, so anything already there, like a spinning fan, counts as normal and only a change stands out.</string>
+    <string name="lesson_watching_2_heading">Echoes Fade Fast</string>
+    <string name="lesson_watching_2_body">The tone spreads out on its way to you, so twice as far gets a quarter of the power, and the echo spreads out again on its way back, leaving a quarter of that. A quarter of a quarter is 16 times weaker, which keeps Guard to the space around it, not next door.</string>
+    <string name="lesson_watching_3_heading">Sound Fills In</string>
+    <string name="lesson_watching_3_body">Most of what a microphone hears has bounced off walls, floor and ceiling first. Standing between the device and a wall barely dims what it hears, which is why Guard watches for moving echoes, not a blocked path.</string>
+
+    <string name="lesson_breath">Feeling a Breath</string>
+    <string name="lesson_breath_summary">How Breathe follows a chest that moves millimetres.</string>
+    <string name="lesson_breath_1_heading">Too Slow to Shift</string>
+    <string name="lesson_breath_1_body">A breathing chest moves a few millimetres a second. That shifts the echo by less than 1&#160;Hz, far too little for Wave's trick to notice. Breathe needs a sharper eye.</string>
+    <string name="lesson_breath_2_heading">Watching the Arrow</string>
+    <string name="lesson_breath_2_body">An echo comes back partway through a cycle: at a push, a pull or somewhere between. That's its phase, and you can picture it as an arrow on a clock face. Move your chest 9&#160;mm closer and the echo's trip there and back shrinks by 18&#160;mm, one whole cycle, so the arrow turns all the way round. Each breath swings it back and forth.</string>
+    <string name="lesson_breath_3_heading">Finding the Rhythm</string>
+    <string name="lesson_breath_3_body">Breathe ignores swings slower than any breath, like a slow drift, and faster ones, like hiss. What's left is sorted the way Seeing Sound sorts pitches: rates from 8 to 90 breaths a minute, a quarter-breath apart, scored across the last minute. The strongest wins, if it clearly stands out. Move your arms or talk and it waits for you to settle first.</string>
+
+    <string name="lesson_timing">Timing Is Distance</string>
+    <string name="lesson_timing_summary">How two devices measure the gap between them.</string>
+    <string name="lesson_timing_1_heading">Two Chirps</string>
+    <string name="lesson_timing_1_body">One device plays a chirp, a short sound that sweeps up or down in pitch. The other hears it and answers with a chirp of its own. Each device records both, its own and the other's, and times the gap between them on its own clock.</string>
+    <string name="lesson_timing_2_heading">No Shared Clock</string>
+    <string name="lesson_timing_2_body">Say the first device counts 106&#160;ms from its chirp to the answer, and the second counts 100&#160;ms from hearing that chirp to answering. Those 100&#160;ms sit inside both counts, so the extra 6&#160;ms is the sound going there and back: 3&#160;ms each way, and sound covers about 1&#160;m in 3&#160;ms. Each device only counts on its own clock, so the clocks never need to agree. It's good to about 10&#160;cm, since speakers and mics sit anywhere inside each device.</string>
+    <string name="lesson_timing_3_heading">Warm Air Is Faster</string>
+    <string name="lesson_timing_3_body">Sound speeds up about 0.6&#160;m/s for every degree warmer: 343&#160;m/s at 20&#160;°C. That's why Settings asks for your room temperature, though a few degrees off barely moves a reading.</string>
+
+    <string name="lesson_following">Following a Sound</string>
+    <string name="lesson_following_summary">How Find It turns loudness into warmer and colder.</string>
+    <string name="lesson_following_1_heading">One Way Only</string>
+    <string name="lesson_following_1_body">The hidden device plays the tone and the seeker just listens. The sound spreads out once along the way, so twice as far means a quarter of the power, not the sixteenth an echo is left with. That's why Find It reaches across a room while Guard keeps close.</string>
+    <string name="lesson_following_2_heading">Measuring Loudness</string>
+    <string name="lesson_following_2_body">A decibel (dB) compares two powers: 10 times the power is 10&#160;dB louder, 100 times is 20&#160;dB. Each halving is about 3&#160;dB, so a quarter of the power, twice as far, is about 6&#160;dB quieter. Find It counts how many decibels louder the tone is now than at the quietest spot of your hunt: the more, the warmer.</string>
+    <string name="lesson_following_3_heading">Walls and Corners</string>
+    <string name="lesson_following_3_body">The tone's 1.8&#160;cm cycles barely spread round corners, unlike a deep bass note, so going round one makes it about 16&#160;dB quieter. That's why the hider keeps the speaker uncovered, and why you tap Got It yourself: a sudden jump in loudness can mean you passed a corner, not that you found it.</string>
+
+    <string name="lesson_data">Sending Data by Sound</string>
+    <string name="lesson_data_summary">How Join and Beam pass words through the air.</string>
+    <string name="lesson_data_1_heading">Tones as Letters</string>
+    <string name="lesson_data_1_body">Join and Beam spell each letter as two short tones, 43&#160;ms each, picked from 16 pitches. Two picks from 16 give 16 × 16 = 256 choices, enough for every letter, digit and symbol on a keyboard. That's about 12 letters a second, faster than most people type.</string>
+    <string name="lesson_data_2_heading">Where a Message Starts</string>
+    <string name="lesson_data_2_body">Every message starts with a rising chirp, longer and slower than How Far's, so the listener knows one is coming. Next come a set pattern of tones only Nimbat plays and the message's length, so a random noise can't be mistaken for a message and the listener knows when it ends.</string>
+    <string name="lesson_data_3_heading">Fixing Mistakes</string>
+    <string name="lesson_data_3_body">Every message carries 16 extra check letters, worked out from the real ones. Every two of them can repair one misheard letter anywhere in the message, so up to 8 can be fixed. It's the same trick that keeps a scratched CD playing and a smudged QR code scanning.</string>
+</resources>

@@ -2,9 +2,9 @@ package com.eeseka.nimbat.wave.presentation.model
 
 enum class WaveSlide {
     HELLO,
-    NOTE,
-    ECHO,
-    SIREN,
-    BEND,
-    BATS
+    GUARD,
+    BREATHE,
+    HOW_FAR,
+    FIND_IT,
+    BEAM
 }

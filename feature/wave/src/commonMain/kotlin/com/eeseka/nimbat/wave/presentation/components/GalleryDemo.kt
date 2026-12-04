@@ -23,12 +23,12 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
+import com.eeseka.nimbat.core.design_system.components.util.pageDepth
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.wave.presentation.mappers.getCaption
 import com.eeseka.nimbat.wave.presentation.mappers.getName
 import com.eeseka.nimbat.wave.presentation.mappers.getPhoto
 import com.eeseka.nimbat.wave.presentation.model.GalleryAnimal
-import com.eeseka.nimbat.wave.presentation.util.pageDepth
 import com.eeseka.nimbat.wave.presentation.util.rememberSyncedPagerState
 import org.jetbrains.compose.resources.painterResource
 

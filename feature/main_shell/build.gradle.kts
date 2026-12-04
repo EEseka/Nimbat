@@ -46,6 +46,7 @@ kotlin {
 
             implementation(projects.core)
             implementation(projects.feature.home)
+            implementation(projects.feature.lab)
             implementation(projects.feature.settings)
         }
     }

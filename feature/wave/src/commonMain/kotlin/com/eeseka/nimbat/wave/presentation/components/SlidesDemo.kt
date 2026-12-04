@@ -39,13 +39,13 @@ import com.eeseka.nimbat.core.design_system.components.illustrations.drawWave
 import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
 import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
+import com.eeseka.nimbat.core.design_system.components.util.pageDepth
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.design_system.theme.extended
 import com.eeseka.nimbat.wave.presentation.mappers.getBody
 import com.eeseka.nimbat.wave.presentation.mappers.getIcon
 import com.eeseka.nimbat.wave.presentation.mappers.getTitle
 import com.eeseka.nimbat.wave.presentation.model.WaveSlide
-import com.eeseka.nimbat.wave.presentation.util.pageDepth
 import com.eeseka.nimbat.wave.presentation.util.rememberSyncedPagerState
 import nimbat.feature.wave.generated.resources.Res
 import nimbat.feature.wave.generated.resources.slide_count

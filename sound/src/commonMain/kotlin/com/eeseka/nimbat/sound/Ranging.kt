@@ -13,8 +13,8 @@ const val NEWS_PAIR_SPACING = 12_000
 /** Recordings can skip or repeat samples, so a pair's spacing may stray this far. */
 const val PAIR_TOLERANCE = 16
 
-val UP_CHIRP = ChirpTemplate(17_500.0, 19_000.0, RANGING_CHIRP_SECONDS)
-val DOWN_CHIRP = ChirpTemplate(19_000.0, 17_500.0, RANGING_CHIRP_SECONDS)
+val UP_CHIRP = ChirpTemplate(NIMBAT_BAND_LOW_HZ, NIMBAT_BAND_HIGH_HZ, RANGING_CHIRP_SECONDS)
+val DOWN_CHIRP = ChirpTemplate(NIMBAT_BAND_HIGH_HZ, NIMBAT_BAND_LOW_HZ, RANGING_CHIRP_SECONDS)
 
 const val MIN_CHIRP_CLARITY_DB = 12.0
 

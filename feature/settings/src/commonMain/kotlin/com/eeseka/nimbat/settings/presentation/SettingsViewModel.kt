@@ -11,6 +11,7 @@ import com.eeseka.nimbat.core.domain.breathe.BreatheStorage
 import com.eeseka.nimbat.core.domain.device.validation.DeviceNameValidationState
 import com.eeseka.nimbat.core.domain.device.validation.DeviceNameValidator
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
+import com.eeseka.nimbat.core.domain.lab.HearingTestStorage
 import com.eeseka.nimbat.core.domain.onboarding.OnboardingStorage
 import com.eeseka.nimbat.core.domain.settings.AppPreferences
 import com.eeseka.nimbat.core.domain.settings.AppTheme
@@ -40,6 +41,7 @@ class SettingsViewModel(
     private val waveStorage: WaveStorage,
     private val guardStorage: GuardStorage,
     private val breatheStorage: BreatheStorage,
+    private val hearingTestStorage: HearingTestStorage,
     private val audioEngine: AudioEngine,
     private val soundChecker: SoundChecker
 ) : ViewModel() {
@@ -283,6 +285,7 @@ class SettingsViewModel(
             waveStorage.clear()
             guardStorage.clear()
             breatheStorage.clear()
+            hearingTestStorage.clear()
             _state.update { it.copy(isClearingData = false) }
             eventChannel.send(SettingsEvent.DataCleared)
         }

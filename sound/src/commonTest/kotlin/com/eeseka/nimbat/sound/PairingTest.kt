@@ -106,7 +106,7 @@ class PairingTest {
 
     @Test
     fun `a host welcomes a guest with its code`() {
-        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook", maxGuests = 1)
+        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook")
 
         val answer = host.answer(PairingMessage.Join(code = 4821, nonce = 77, name = "Emma's iPhone"))
 
@@ -120,14 +120,14 @@ class PairingTest {
 
     @Test
     fun `a host stays silent to a wrong code`() {
-        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook", maxGuests = 1)
+        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook")
 
         assertThat(host.answer(PairingMessage.Join(code = 4822, nonce = 77, name = "Emma's iPhone"))).isNull()
     }
 
     @Test
     fun `a host stays silent to its own replies heard back`() {
-        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook", maxGuests = 1)
+        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook")
 
         assertThat(host.answer(PairingMessage.Welcome(4821, 77, feature = 1, name = "Kitchen MacBook"))).isNull()
         assertThat(host.answer(PairingMessage.Full(4821, 78))).isNull()
@@ -135,7 +135,7 @@ class PairingTest {
 
     @Test
     fun `a guest asking again is welcomed again but not let in twice`() {
-        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook", maxGuests = 1)
+        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook")
         val join = PairingMessage.Join(code = 4821, nonce = 77, name = "Emma's iPhone")
         host.answer(join)
 
@@ -146,26 +146,13 @@ class PairingTest {
     }
 
     @Test
-    fun `a host with all its guests tells the next one it is full`() {
-        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook", maxGuests = 1)
+    fun `a host with its guest tells the next one it is full`() {
+        val host = PairingHost(code = 4821, feature = 1, name = "Kitchen MacBook")
         host.answer(PairingMessage.Join(code = 4821, nonce = 77, name = "Emma's iPhone"))
 
         val answer = host.answer(PairingMessage.Join(code = 4821, nonce = 78, name = "Dad's Phone"))
 
         assertThat(answer).isEqualTo(HostAnswer(reply = PairingMessage.Full(4821, 78), newGuestName = null))
-    }
-
-    @Test
-    fun `a host with room for three lets three guests in and tells the fourth it is full`() {
-        val host = PairingHost(code = 4821, feature = 4, name = "Kitchen MacBook", maxGuests = 3)
-
-        val guestNames = (1..3).mapNotNull { nonce ->
-            host.answer(PairingMessage.Join(code = 4821, nonce = nonce, name = "Phone $nonce"))?.newGuestName
-        }
-        val fourth = host.answer(PairingMessage.Join(code = 4821, nonce = 4, name = "Phone 4"))
-
-        assertThat(guestNames).isEqualTo(listOf("Phone 1", "Phone 2", "Phone 3"))
-        assertThat(fourth?.reply).isEqualTo(PairingMessage.Full(4821, 4))
     }
 
     @Test

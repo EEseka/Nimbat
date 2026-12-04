@@ -30,6 +30,8 @@ import com.eeseka.nimbat.core.design_system.components.illustrations.drawWave
 import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
 import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
+import com.eeseka.nimbat.core.design_system.components.util.cardEntrance
+import com.eeseka.nimbat.core.design_system.components.util.rememberCardEntrance
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.home.presentation.mappers.getAccentColor
 import com.eeseka.nimbat.home.presentation.mappers.getDescription
@@ -38,8 +40,6 @@ import com.eeseka.nimbat.home.presentation.mappers.getOnAccentColor
 import com.eeseka.nimbat.home.presentation.mappers.getPulseMillis
 import com.eeseka.nimbat.home.presentation.mappers.getTitle
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
-import com.eeseka.nimbat.home.presentation.util.cardEntrance
-import com.eeseka.nimbat.home.presentation.util.rememberCardEntrance
 
 private const val WAVE_COUNT = 2
 

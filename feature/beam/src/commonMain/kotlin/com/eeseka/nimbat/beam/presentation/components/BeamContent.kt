@@ -84,10 +84,12 @@ fun BeamConnected(
         }
     }
 
-    if (configuration == DeviceConfiguration.MOBILE_LANDSCAPE) {
+    if (configuration.isBeamTwoPane()) {
+        val edgePadding = if (configuration.isMobile) 16.dp else 24.dp
+
         Row(
             modifier = modifier.fillMaxSize(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+            horizontalArrangement = Arrangement.spacedBy(edgePadding)
         ) {
             BeamHero(
                 state = state,
@@ -95,12 +97,12 @@ fun BeamConnected(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .padding(start = 16.dp, top = topInset, bottom = bottomInset)
+                    .padding(start = edgePadding, top = topInset, bottom = bottomInset)
             )
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 16.dp, bottom = bottomInset),
+                    .padding(end = edgePadding, bottom = bottomInset),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 LazyColumn(
@@ -139,6 +141,8 @@ fun BeamConnected(
         }
     }
 }
+
+fun DeviceConfiguration.isBeamTwoPane(): Boolean = this == DeviceConfiguration.MOBILE_LANDSCAPE || isWideScreen
 
 @Composable
 fun BeamBottomBar(
