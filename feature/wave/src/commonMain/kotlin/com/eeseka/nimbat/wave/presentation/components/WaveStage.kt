@@ -105,6 +105,7 @@ fun WaveStage(
                         val stroke = Stroke(width = size.minDimension * 0.016f, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
                         onDrawBehind {
+                            if (calibration <= 0f) return@onDrawBehind
                             traced.reset()
                             edgeMeasure.getSegment(0f, edgeMeasure.length * calibration, traced)
                             drawPath(traced, color = sky, style = stroke)

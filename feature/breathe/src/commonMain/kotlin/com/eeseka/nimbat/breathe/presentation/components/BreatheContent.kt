@@ -30,7 +30,7 @@ import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import nimbat.feature.breathe.generated.resources.Res
-import nimbat.feature.breathe.generated.resources.experimental
+import nimbat.feature.breathe.generated.resources.not_a_medical_device
 import nimbat.feature.breathe.generated.resources.start
 import nimbat.feature.breathe.generated.resources.try_again
 import org.jetbrains.compose.resources.stringResource
@@ -132,7 +132,7 @@ private fun BreatheControls(
     }
 
     NimbatText(
-        text = stringResource(Res.string.experimental),
+        text = stringResource(Res.string.not_a_medical_device),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

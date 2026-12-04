@@ -40,10 +40,10 @@ private const val BACKGROUND_NEAREST_SLOT = 40
 private const val BACKGROUND_FARTHEST_SLOT = 120
 
 /** Digital silence would read as minus infinity dB. */
-private const val SILENT_POWER = 1e-12
+internal const val SILENT_POWER = 1e-12
 
 /** The width of one FFT slot: 48,000 ÷ 4,096 ≈ 11.7 Hz. */
-private const val SLOT_HZ = SAMPLE_RATE.toDouble() / DOPPLER_BLOCK_SIZE
+internal const val SLOT_HZ = SAMPLE_RATE.toDouble() / DOPPLER_BLOCK_SIZE
 
 /**
  * What one block heard moving. [towardDb] and [awayDb] are how loud the echoes from things moving
@@ -151,7 +151,7 @@ private fun slotPowers(block: FloatArray): DoubleArray {
 }
 
 /** The FFT of a Hann-faded [block], so a loud tone doesn't spill into its neighbours. */
-private fun hannSpectrum(block: FloatArray): Pair<DoubleArray, DoubleArray> {
+internal fun hannSpectrum(block: FloatArray): Pair<DoubleArray, DoubleArray> {
     require(block.size == DOPPLER_BLOCK_SIZE) { "block must be $DOPPLER_BLOCK_SIZE samples, was ${block.size}" }
 
     val windowed = block.copyOf().also { fadeEdges(samples = it, fadeSamples = it.size / 2) }

@@ -29,6 +29,7 @@ import com.composables.icons.lucide.Lucide
 import com.eeseka.nimbat.beam.presentation.components.BeamBottomBar
 import com.eeseka.nimbat.beam.presentation.components.BeamConnected
 import com.eeseka.nimbat.beam.presentation.components.BeamHosting
+import com.eeseka.nimbat.beam.presentation.components.isBeamTwoPane
 import com.eeseka.nimbat.beam.presentation.model.NoteStatus
 import com.eeseka.nimbat.beam.presentation.model.NoteUi
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatIconButton
@@ -45,7 +46,6 @@ import com.eeseka.nimbat.core.presentation.permissions.MicrophonePermissionEffec
 import com.eeseka.nimbat.core.presentation.permissions.MicrophonePermissionResumeEffect
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.core.presentation.permissions.rememberPermissionController
-import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import com.eeseka.nimbat.core.presentation.util.KeepScreenOnEffect
 import com.eeseka.nimbat.core.presentation.util.ObserveAsEvents
 import com.eeseka.nimbat.core.presentation.util.clearFocusOnTap
@@ -164,7 +164,7 @@ fun BeamScreen(
             )
         },
         bottomBar = {
-            if (state.partnerName != null && config != DeviceConfiguration.MOBILE_LANDSCAPE) {
+            if (state.partnerName != null && !config.isBeamTwoPane()) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()

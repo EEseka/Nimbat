@@ -37,24 +37,23 @@ sealed interface PairingMessage {
 data class HostAnswer(val reply: PairingMessage, val newGuestName: String?)
 
 /**
- * Answers joins with [code]: a repeated join (a missed welcome) is welcomed again, past [maxGuests] the rest hear
- * Full, and anything else gets no answer.
+ * Answers joins with [code]: the first guest is let in and welcomed again if it repeats its join (a missed welcome),
+ * any other guest hears Full, and anything else gets no answer.
  */
 class PairingHost(
     private val code: Int,
     private val feature: Int,
-    private val name: String,
-    private val maxGuests: Int
+    private val name: String
 ) {
-    private val guestNonces = mutableSetOf<Int>()
+    private var guestNonce: Int? = null
 
     fun answer(message: PairingMessage): HostAnswer? {
         if (message !is PairingMessage.Join || message.code != code) return null
-        val isKnown = message.nonce in guestNonces
-        if (!isKnown && guestNonces.size >= maxGuests) {
+        val isKnown = message.nonce == guestNonce
+        if (!isKnown && guestNonce != null) {
             return HostAnswer(reply = PairingMessage.Full(code, message.nonce), newGuestName = null)
         }
-        guestNonces += message.nonce
+        guestNonce = message.nonce
         return HostAnswer(
             reply = PairingMessage.Welcome(code, message.nonce, feature, name),
             newGuestName = message.name.takeIf { !isKnown }

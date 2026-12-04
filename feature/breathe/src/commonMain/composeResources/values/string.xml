@@ -3,9 +3,9 @@
     <string name="back">Back</string>
 
     <string name="hero_title">See Your Breathing</string>
-    <string name="hero_body">Set your device on a desk or table in front of you, within arm's reach. Tap Start, rest your hands in your lap and sit still. Your chest's rise and fall shows up live, with how many breaths you take a minute.</string>
-    <string name="hero_body_upright">Sit facing your computer, within arm's reach. Click Start, rest your hands in your lap and keep still. Your chest's rise and fall shows up live, with how many breaths you take a minute.</string>
-    <string name="experimental">Experimental. Not a medical device.</string>
+    <string name="hero_body">Set your device on a desk within arm's reach, speaker toward you. Tap Start and sit still, hands in your lap, to see your breaths a minute live.</string>
+    <string name="hero_body_upright">Sit facing your computer within arm's reach, click Start and keep still, hands in your lap. Your breathing shows up live, with your breaths a minute.</string>
+    <string name="not_a_medical_device">Not a medical device.</string>
 
     <string name="start">Start</string>
     <string name="stop">Stop</string>

@@ -8,6 +8,10 @@ import kotlin.math.sin
 /** Samples per second, the standard rate on Android, iOS, desktop and web. */
 const val SAMPLE_RATE = 48_000
 
+/** Where every sensing and data sound Nimbat plays sits: above most adult hearing. */
+const val NIMBAT_BAND_LOW_HZ = 17_500.0
+const val NIMBAT_BAND_HIGH_HZ = 19_000.0
+
 /** How long a tone takes to fade in and out, so the speaker doesn't click. */
 const val TONE_FADE_SECONDS = 0.01
 

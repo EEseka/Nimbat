@@ -8,11 +8,11 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
 import com.eeseka.nimbat.beam.presentation.BeamRoot
 import com.eeseka.nimbat.breathe.presentation.BreatheRoot
+import com.eeseka.nimbat.core.domain.pairing.model.PartnerFeature
 import com.eeseka.nimbat.find_it.presentation.FindItRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
-import com.eeseka.nimbat.home.presentation.placeholder.FeaturePlaceholderRoot
 import com.eeseka.nimbat.how_far.presentation.HowFarRoot
 import com.eeseka.nimbat.wave.presentation.WaveRoot
 
@@ -36,17 +36,14 @@ fun NavGraphBuilder.homeGraph(
                         HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar())
                         HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt())
                         HomeFeature.BEAM -> navController.navigate(HomeGraphRoutes.Beam())
-                        else -> navController.navigate(HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name))
+                        HomeFeature.JOIN -> Unit // Join opens as a sheet on Home
                     }
                 },
                 navigateToJoinedFeature = { feature, hostName ->
                     when (feature) {
-                        HomeFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar(hostName = hostName))
-                        HomeFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt(hostName = hostName))
-                        HomeFeature.BEAM -> navController.navigate(HomeGraphRoutes.Beam(hostName = hostName))
-                        else -> navController.navigate(
-                            HomeGraphRoutes.FeaturePlaceholder(featureName = feature.name, hostName = hostName)
-                        )
+                        PartnerFeature.HOW_FAR -> navController.navigate(HomeGraphRoutes.HowFar(hostName = hostName))
+                        PartnerFeature.FIND_IT -> navController.navigate(HomeGraphRoutes.FindIt(hostName = hostName))
+                        PartnerFeature.BEAM -> navController.navigate(HomeGraphRoutes.Beam(hostName = hostName))
                     }
                 }
             )
@@ -92,16 +89,6 @@ fun NavGraphBuilder.homeGraph(
             val route = backStackEntry.toRoute<HomeGraphRoutes.Beam>()
 
             BeamRoot(
-                hostName = route.hostName,
-                navigateBack = { navController.navigateUp() }
-            )
-        }
-
-        composable<HomeGraphRoutes.FeaturePlaceholder> { backStackEntry ->
-            val route = backStackEntry.toRoute<HomeGraphRoutes.FeaturePlaceholder>()
-
-            FeaturePlaceholderRoot(
-                feature = HomeFeature.valueOf(route.featureName),
                 hostName = route.hostName,
                 navigateBack = { navController.navigateUp() }
             )

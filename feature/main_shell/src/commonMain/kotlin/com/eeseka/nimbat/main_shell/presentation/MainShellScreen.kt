@@ -35,11 +35,11 @@ import com.eeseka.nimbat.core.domain.util.PlatformUtils.isIOS
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
 import com.eeseka.nimbat.home.presentation.navigation.HomeGraphRoutes
 import com.eeseka.nimbat.home.presentation.navigation.homeGraph
+import com.eeseka.nimbat.lab.presentation.navigation.LabGraphRoutes
+import com.eeseka.nimbat.lab.presentation.navigation.labGraph
 import com.eeseka.nimbat.main_shell.presentation.components.NimbatBottomBar
 import com.eeseka.nimbat.main_shell.presentation.components.NimbatNavigationRail
-import com.eeseka.nimbat.main_shell.presentation.components.PlaceholderDestination
 import com.eeseka.nimbat.main_shell.presentation.model.NimbatNavigationItem
-import com.eeseka.nimbat.main_shell.presentation.navigation.PlaceholderRoutes
 import com.eeseka.nimbat.settings.presentation.navigation.settingsGraph
 
 @Composable
@@ -63,7 +63,9 @@ fun MainShellScreen(
                 it.hasRoute(HomeGraphRoutes.HowFar::class) ||
                 it.hasRoute(HomeGraphRoutes.FindIt::class) ||
                 it.hasRoute(HomeGraphRoutes.Beam::class) ||
-                it.hasRoute(HomeGraphRoutes.FeaturePlaceholder::class)
+                it.hasRoute(LabGraphRoutes.Spectrogram::class) ||
+                it.hasRoute(LabGraphRoutes.HearingTest::class) ||
+                it.hasRoute(LabGraphRoutes.Lesson::class)
         } ?: true
     }
 
@@ -171,9 +173,10 @@ private fun MainShellNavHost(
             mainShellPadding = paddingValues,
             openJoin = openJoin
         )
-        composable<PlaceholderRoutes.Lab> {
-            PlaceholderDestination(item = NimbatNavigationItem.LAB, mainShellPadding = paddingValues)
-        }
+        labGraph(
+            navController = navController,
+            mainShellPadding = paddingValues
+        )
         settingsGraph(
             mainShellPadding = paddingValues,
             onNavigateToOnboarding = navigateToOnboarding

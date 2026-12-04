@@ -39,17 +39,17 @@
     <string name="bat_dash_fly_down">Fly down</string>
 
     <string name="slide_hello_title">Your Hand Is the Remote</string>
-    <string name="slide_hello_body">Your device is humming a note right now. You can't hear it, but your hand is bouncing it straight back, and that echo is what turns these pages. So what's this secret note?</string>
-    <string name="slide_note_title">A Note Your Dog Hears</string>
-    <string name="slide_note_body">It buzzes 19,000 times a second. Kids can just about catch it, most grown-ups lost it years ago, and your dog hears it loud and clear. Silent to you, it flies out, hits everything in the room and comes back.</string>
-    <string name="slide_echo_title">Everything Echoes</string>
-    <string name="slide_echo_body">Walls, the table, your coffee mug: they all send the note back exactly as it left. Pretty boring, because they sit still. Your hand doesn't, and that's where the siren trick comes in.</string>
-    <string name="slide_siren_title">The Siren Trick</string>
-    <string name="slide_siren_body">Move your hand closer and its echo comes back a touch higher. Pull away and it drops. It's the same trick that bends an ambulance siren as it races past. Higher means toward, lower means away. The bend is tiny, though.</string>
-    <string name="slide_bend_title">Small Bend, Sharp Ears</string>
-    <string name="slide_bend_body">A quick flick of your hand bends the note by about half a percent, far too little for you to notice. Your device checks 23 times a second and only cares which way it bent: up means next, down means back. Clever, but hardly new.</string>
-    <string name="slide_bats_title">Bats Got There First</string>
-    <string name="slide_bats_body">Bats hunt in the dark this way, shouting and reading the echoes. Your device just learned the trick, with no camera, no internet and nothing saved, on the same Kotlin code for phones, laptops and browsers.</string>
+    <string name="slide_hello_body">Your device is humming a note too high for you to hear, and your hand is bouncing it straight back. That echo is turning these pages. But turning pages is the least of what that note can do.</string>
+    <string name="slide_guard_title">It Keeps Watch</string>
+    <string name="slide_guard_body">Leave it on a desk and walk away. Guard fills the room with that same note, and the moment anyone moves nearby, the echoes give them away. It's so sharp it can even feel something you do about 15 times a minute.</string>
+    <string name="slide_breathe_title">It Feels You Breathe</string>
+    <string name="slide_breathe_body">Sit within arm's reach and Breathe counts your breaths a minute from a chest moving just millimetres. No strap, no camera, nothing touching you. Now bring in a second device, and things get stranger.</string>
+    <string name="slide_how_far_title">It Knows How Far</string>
+    <string name="slide_how_far_body">Two devices take turns making a quick sound and work out the gap between them, good to about 10&#160;cm, with no internet and no GPS. That's How Far. So what if you hid one of them?</string>
+    <string name="slide_find_it_title">It Plays Hide and Seek</string>
+    <string name="slide_find_it_body">Hide one device, take the other and go hunting. Find It tells you warmer or colder as the hidden one's sound grows louder. And once you've found it, why not say something?</string>
+    <string name="slide_beam_title">It Talks Through the Air</string>
+    <string name="slide_beam_body">Beam sends notes and links from one device to another, carried by sound alone. No internet, no accounts, all on the same Kotlin code for phones, laptops and browsers. Now head back Home and pick one to try.</string>
 
     <string name="animal_bat">Bat</string>
     <string name="animal_bat_caption">A bat finds its way by shouting and listening for the echo. As it closes in on a moth, the shouts speed up to 200 a second. Some are louder than a rock concert, but far too high for us to hear.</string>
