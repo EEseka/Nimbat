@@ -30,9 +30,9 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Ear
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Waves
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawIcon
-import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawIcon
+import com.eeseka.nimbat.core.designSystem.components.illustrations.rememberLoopProgress
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.onboarding.presentation.model.SoundCheckStatus
 import kotlinx.coroutines.delay
 import kotlin.math.PI

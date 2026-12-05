@@ -13,7 +13,7 @@ import com.composables.icons.lucide.Radar
 import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Wind
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.theme.extended
 import com.eeseka.nimbat.core.presentation.util.UiText
 import com.eeseka.nimbat.lab.presentation.model.Lesson
 import com.eeseka.nimbat.lab.presentation.model.LessonSection

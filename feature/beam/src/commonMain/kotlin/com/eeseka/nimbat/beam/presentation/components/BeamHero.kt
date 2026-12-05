@@ -25,9 +25,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.beam.presentation.BeamState
 import com.eeseka.nimbat.beam.presentation.model.BeamPhase
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import nimbat.feature.beam.generated.resources.Res
 import nimbat.feature.beam.generated.resources.note_coming_in

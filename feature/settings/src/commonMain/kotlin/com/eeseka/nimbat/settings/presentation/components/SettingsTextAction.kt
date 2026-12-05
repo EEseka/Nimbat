@@ -21,10 +21,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 
 @Composable
 fun SettingsTextAction(

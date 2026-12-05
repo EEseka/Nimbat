@@ -16,8 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.join.presentation.model.JoinStatus
 import nimbat.feature.join.generated.resources.Res
 import nimbat.feature.join.generated.resources.connected_to

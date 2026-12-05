@@ -24,8 +24,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.lab.presentation.util.formatPitch
 import com.eeseka.nimbat.lab.presentation.util.spectrogramColor
 import com.eeseka.nimbat.sound.HIGHEST_PITCH_HZ

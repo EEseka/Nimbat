@@ -15,10 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButtonStyle
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.lab.presentation.spectrogram.SpectrogramAction
 import com.eeseka.nimbat.lab.presentation.spectrogram.SpectrogramState

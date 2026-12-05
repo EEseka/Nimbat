@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButtonStyle
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import com.eeseka.nimbat.settings.presentation.SettingsAction
 import com.eeseka.nimbat.settings.presentation.SettingsState

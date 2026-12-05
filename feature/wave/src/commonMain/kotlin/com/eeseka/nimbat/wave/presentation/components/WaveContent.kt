@@ -25,11 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedControl
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedItem
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedStyle
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedControl
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedItem
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedStyle
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import com.eeseka.nimbat.wave.presentation.WaveAction

@@ -6,7 +6,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
-import com.eeseka.nimbat.lab.presentation.hearing_test.HearingTestRoot
+import com.eeseka.nimbat.lab.presentation.hearingTest.HearingTestRoot
 import com.eeseka.nimbat.lab.presentation.lab.LabScreen
 import com.eeseka.nimbat.lab.presentation.lesson.LessonScreen
 import com.eeseka.nimbat.lab.presentation.model.LabTool

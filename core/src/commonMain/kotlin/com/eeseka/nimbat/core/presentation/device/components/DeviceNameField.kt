@@ -13,8 +13,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Smartphone
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatTextField
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatTextField
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import nimbat.core.generated.resources.Res
 import nimbat.core.generated.resources.device_name
 import nimbat.core.generated.resources.device_name_placeholder

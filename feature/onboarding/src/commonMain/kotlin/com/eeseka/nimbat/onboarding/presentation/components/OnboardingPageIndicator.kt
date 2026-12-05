@@ -15,7 +15,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import kotlin.math.abs
 import nimbat.feature.onboarding.generated.resources.Res
 import nimbat.feature.onboarding.generated.resources.page_of

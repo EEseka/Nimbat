@@ -19,11 +19,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.cardEntrance
-import com.eeseka.nimbat.core.design_system.components.util.rememberCardEntrance
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.cardEntrance
+import com.eeseka.nimbat.core.designSystem.components.util.rememberCardEntrance
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.lab.presentation.mappers.getAccentColor
 import com.eeseka.nimbat.lab.presentation.mappers.getIcon
 import com.eeseka.nimbat.lab.presentation.mappers.getOnAccentColor

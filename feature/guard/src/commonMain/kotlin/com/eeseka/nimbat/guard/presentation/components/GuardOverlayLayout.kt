@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.layouts.safeArea
+import com.eeseka.nimbat.core.designSystem.components.layouts.safeArea
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 
 private val MAX_VISUAL_SIZE = 280.dp

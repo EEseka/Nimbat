@@ -11,7 +11,7 @@ kotlin {
     android {
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
-        namespace = "com.eeseka.nimbat.find_it"
+        namespace = "com.eeseka.nimbat.findIt"
         androidResources { enable = true }
 
         withHostTest {}
@@ -54,4 +54,8 @@ kotlin {
             implementation(projects.testing)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "nimbat.feature.findit.generated.resources"
 }

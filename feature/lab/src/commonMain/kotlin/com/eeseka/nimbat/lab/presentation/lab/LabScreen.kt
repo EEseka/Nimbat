@@ -9,9 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatScaffold
-import com.eeseka.nimbat.core.design_system.components.navigation.NimbatTopAppBar
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatScaffold
+import com.eeseka.nimbat.core.designSystem.components.navigation.NimbatTopAppBar
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
 import com.eeseka.nimbat.lab.presentation.lab.components.LabContent
 import com.eeseka.nimbat.lab.presentation.model.LabTool

@@ -15,8 +15,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatTextField
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatTextField
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.FocusOnOpenEffect
 import com.eeseka.nimbat.join.presentation.util.codeInput
 import com.eeseka.nimbat.join.presentation.util.codeOutput

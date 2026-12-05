@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.composables.icons.lucide.AudioWaveform
 import com.composables.icons.lucide.Ear
 import com.composables.icons.lucide.Lucide
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.theme.extended
 import com.eeseka.nimbat.lab.presentation.model.LabTool
 import nimbat.feature.lab.generated.resources.Res
 import nimbat.feature.lab.generated.resources.hearing_test

@@ -32,11 +32,11 @@ import com.composables.icons.lucide.RotateCw
 import com.eeseka.nimbat.beam.presentation.model.NoteStatus
 import com.eeseka.nimbat.beam.presentation.model.NoteUi
 import com.eeseka.nimbat.beam.presentation.util.linksIn
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import nimbat.feature.beam.generated.resources.Res
 import nimbat.feature.beam.generated.resources.status_delivered
 import nimbat.feature.beam.generated.resources.status_no_answer

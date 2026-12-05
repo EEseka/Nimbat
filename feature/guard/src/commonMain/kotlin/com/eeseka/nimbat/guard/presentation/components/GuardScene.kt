@@ -20,11 +20,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawDevice
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawWave
-import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawDevice
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawWave
+import com.eeseka.nimbat.core.designSystem.components.illustrations.rememberLoopProgress
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.theme.extended
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 
 private const val WAVE_COUNT = 3
