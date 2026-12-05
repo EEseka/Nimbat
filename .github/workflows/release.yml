@@ -1,13 +1,13 @@
 name: KMP Release Pipeline
 
-# Runs only when a version tag like v1.0.0 is pushed: puts the web app on GitHub Pages and publishes the signed Android APK as a GitHub Release.
+# Runs only when a version tag like v1.0.0 is pushed: puts the web app on Cloudflare and publishes the signed Android APK as a GitHub Release.
 on:
   push:
     tags: [ "v*" ]
 
 jobs:
-  web-build:
-    name: Build the Web App
+  web:
+    name: Build and Deploy the Web App
     runs-on: ubuntu-latest
 
     steps:
@@ -32,36 +32,12 @@ jobs:
       - name: Build the Production Web App
         run: ./gradlew :webApp:wasmJsBrowserDistribution
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload the Web App for GitHub Pages
-        uses: actions/upload-pages-artifact@v4
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: webApp/build/dist/wasmJs/productionExecutable
-
-  web-deploy:
-    name: Deploy the Web App to GitHub Pages
-    needs: web-build
-    runs-on: ubuntu-latest
-
-    permissions:
-      pages: write
-      id-token: write
-
-    # A second tag pushed mid-deploy waits instead of cutting this one off
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
 
   android:
     name: Build and Publish the Android Release
