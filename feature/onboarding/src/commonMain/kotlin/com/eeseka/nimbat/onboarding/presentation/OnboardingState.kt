@@ -12,7 +12,6 @@ data class OnboardingState(
     val soundCheckStatus: SoundCheckStatus = SoundCheckStatus.NOT_STARTED,
     val soundCheckClarity: Float = 0f,
     val soundCheckError: UiText? = null,
-    val canHearOwnChirps: Boolean = true,
 
     val deviceNameTextState: TextFieldState = TextFieldState(),
     val deviceNameError: UiText? = null,

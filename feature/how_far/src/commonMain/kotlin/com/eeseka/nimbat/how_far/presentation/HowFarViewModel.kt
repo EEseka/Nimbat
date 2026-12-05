@@ -143,6 +143,7 @@ class HowFarViewModel(
         val name = appPreferences.deviceName.first() ?: deviceNameProvider.deviceName()
         emitAll(pairingTransport.host(_state.value.code.toInt(), PartnerFeature.HOW_FAR, name))
     }
+        .onStart { _state.update { it.copy(partnerName = null, hasStopped = false) } }
         .onEach { guestName ->
             missedInARow = 0
             _state.update { it.copy(partnerName = guestName, isContactLost = false) }
@@ -153,6 +154,7 @@ class HowFarViewModel(
         .catch { error -> stopListening(error) }
 
     private fun ranging(updates: Flow<RangingUpdate>): Flow<RangingUpdate> = updates
+        .onStart { _state.update { it.copy(hasStopped = false) } }
         .onEach { update -> onUpdate(update) }
         .catch { error -> stopListening(error) }
 
@@ -210,11 +212,12 @@ class HowFarViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
         if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

@@ -37,13 +37,15 @@ import nimbat.feature.wave.generated.resources.hold_still_message_upright
 import nimbat.feature.wave.generated.resources.microphone_blocked
 import nimbat.feature.wave.generated.resources.microphone_blocked_browser_message
 import nimbat.feature.wave.generated.resources.microphone_blocked_message
+import nimbat.feature.wave.generated.resources.not_in_safari
+import nimbat.feature.wave.generated.resources.not_in_safari_message
 import nimbat.feature.wave.generated.resources.open_settings
 import nimbat.feature.wave.generated.resources.stopped_listening
 import nimbat.feature.wave.generated.resources.stopped_listening_message
 import nimbat.feature.wave.generated.resources.try_again
 import org.jetbrains.compose.resources.stringResource
 
-private enum class WaveMessage { MICROPHONE_BLOCKED, STOPPED, TONE_QUIET, CALIBRATING, SENSING }
+private enum class WaveMessage { UNSUPPORTED, MICROPHONE_BLOCKED, STOPPED, TONE_QUIET, CALIBRATING, SENSING }
 
 @Composable
 fun WaveStatus(
@@ -56,6 +58,7 @@ fun WaveStatus(
 ) {
     val permission = state.microphonePermission ?: return
     val message = when {
+        !state.canHearOwnTone -> WaveMessage.UNSUPPORTED
         permission != PermissionState.GRANTED -> WaveMessage.MICROPHONE_BLOCKED
         state.sensorStatus == WaveSensorStatus.FAILED -> WaveMessage.STOPPED
         !state.isToneClear -> WaveMessage.TONE_QUIET
@@ -78,6 +81,7 @@ fun WaveStatus(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             val title = when (shown) {
+                WaveMessage.UNSUPPORTED -> stringResource(Res.string.not_in_safari)
                 WaveMessage.MICROPHONE_BLOCKED -> stringResource(Res.string.microphone_blocked)
                 WaveMessage.STOPPED -> stringResource(Res.string.stopped_listening)
                 WaveMessage.TONE_QUIET -> stringResource(Res.string.cant_hear_tone)
@@ -86,6 +90,7 @@ fun WaveStatus(
             }
             val isBlockedInBrowser = permission == PermissionState.PERMANENTLY_DENIED && !canOpenAppSettings
             val body = when (shown) {
+                WaveMessage.UNSUPPORTED -> stringResource(Res.string.not_in_safari_message)
                 WaveMessage.MICROPHONE_BLOCKED -> stringResource(
                     if (isBlockedInBrowser) Res.string.microphone_blocked_browser_message
                     else Res.string.microphone_blocked_message

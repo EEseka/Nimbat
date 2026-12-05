@@ -11,6 +11,7 @@ import com.eeseka.nimbat.core.domain.guard.model.GuardLogEntryKind
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
 import com.eeseka.nimbat.core.domain.guard.model.GuardPhase
 import com.eeseka.nimbat.core.domain.guard.model.GuardStatus
+import com.eeseka.nimbat.core.domain.util.onFailure
 import com.eeseka.nimbat.sound.Movement
 import com.eeseka.nimbat.sound.WalkAwayDetector
 import com.eeseka.nimbat.sound.WatchRange
@@ -214,7 +215,9 @@ class AudioGuardMonitor(
 
     private suspend fun ring() {
         _status.update { it.copy(phase = GuardPhase.RINGING, riseDb = 0.0) }
-        withTimeoutOrNull(LONGEST_RING) { audioEngine.loop(alarmSiren()) }
+        withTimeoutOrNull(LONGEST_RING) {
+            audioEngine.loop(alarmSiren()).onFailure { throw AudioErrorException(it) }
+        }
     }
 
     /** Runs [block] until the next request, then cancels it. */

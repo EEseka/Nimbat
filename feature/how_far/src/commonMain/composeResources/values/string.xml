@@ -3,7 +3,7 @@
     <string name="back">Back</string>
     <string name="connected_to">Connected to %1$s</string>
     <string name="first_reading">Measuring…</string>
-    <string name="placement_hint">Lay the devices down with their speakers pointing at each other.\nReadings are good to about 10&#160;cm. A laptop's speakers point up, so its readings can jump.</string>
+    <string name="placement_hint">Lay the devices down with their speakers pointing at each other. Readings are good to about 10&#160;cm. A laptop's speakers point up, so its readings can jump.</string>
     <string name="contact_lost">Lost Contact</string>
     <string name="contact_lost_message">Keep the devices within a few metres, speakers pointing at each other.</string>
     <string name="host_gone_message">%1$s stopped measuring. Go back to Join and enter its code.</string>

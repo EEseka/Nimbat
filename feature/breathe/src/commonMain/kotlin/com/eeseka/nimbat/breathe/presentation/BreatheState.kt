@@ -9,6 +9,7 @@ import kotlinx.collections.immutable.persistentListOf
 data class BreatheState(
     val microphonePermission: PermissionState? = null,
     val isRequestingMicrophone: Boolean = false,
+    val canHearOwnTone: Boolean = true,
 
     val phase: BreathePhase = BreathePhase.IDLE,
     val calibrationProgress: Float = 0f,

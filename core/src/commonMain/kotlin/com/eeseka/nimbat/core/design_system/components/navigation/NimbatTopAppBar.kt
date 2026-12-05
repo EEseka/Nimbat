@@ -17,15 +17,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.composables.icons.lucide.ChevronLeft
 import com.composables.icons.lucide.EllipsisVertical
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Share2
-import com.composables.icons.lucide.Trash2
 import com.eeseka.nimbat.core.design_system.components.buttons.NimbatIconButton
-import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.NimbatDropDownItem
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.mohamedrejeb.calf.ui.ExperimentalCalfUiApi
-import com.mohamedrejeb.calf.ui.dropdown.AdaptiveDropDownItem
-import com.mohamedrejeb.calf.ui.dropdown.AdaptiveDropDownSection
 import com.mohamedrejeb.calf.ui.navigation.AdaptiveTopBar
 import com.mohamedrejeb.calf.ui.navigation.UIKitUIBarButtonItem
 import com.mohamedrejeb.calf.ui.uikit.UIKitImage
@@ -37,15 +32,7 @@ data class NimbatIosBarButtonItem(
     val title: String? = null,
     val sfSymbol: String? = null,
     val enabled: Boolean = true,
-    val onClick: () -> Unit = {},
-    val menuItems: ImmutableList<NimbatDropDownItem> = persistentListOf(),
-    val menuSections: ImmutableList<NimbatIosDropDownMenuSection> = persistentListOf()
-)
-
-@Immutable
-data class NimbatIosDropDownMenuSection(
-    val title: String? = null,
-    val items: ImmutableList<NimbatDropDownItem> = persistentListOf()
+    val onClick: () -> Unit = {}
 )
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalCalfUiApi::class)
@@ -98,12 +85,6 @@ private fun NimbatIosBarButtonItem.toUIKitItem(): UIKitUIBarButtonItem {
     val image = sfSymbol?.let { UIKitImage.SystemName(it) }
 
     return when {
-        menuItems.isNotEmpty() || menuSections.isNotEmpty() -> UIKitUIBarButtonItem.withMenu(
-            image = image ?: UIKitImage.SystemName("ellipsis.circle"),
-            menuItems = menuItems.toAdaptiveItems(),
-            menuSections = menuSections.toAdaptiveSections(),
-        )
-
         image != null -> UIKitUIBarButtonItem.image(
             image = image,
             enabled = enabled,
@@ -119,25 +100,6 @@ private fun NimbatIosBarButtonItem.toUIKitItem(): UIKitUIBarButtonItem {
         else -> UIKitUIBarButtonItem.flexibleSpace()
     }
 }
-
-private fun List<NimbatDropDownItem>.toAdaptiveItems(): List<AdaptiveDropDownItem> =
-    map { item ->
-        AdaptiveDropDownItem(
-            title = item.title,
-            iosIcon = item.sfSymbol?.let { UIKitImage.SystemName(it) },
-            isDestructive = item.isDestructive,
-            isDisabled = item.isDisabled,
-            onClick = item.onClick
-        )
-    }
-
-private fun List<NimbatIosDropDownMenuSection>.toAdaptiveSections(): List<AdaptiveDropDownSection> =
-    map { section ->
-        AdaptiveDropDownSection(
-            title = section.title ?: "",
-            items = section.items.toAdaptiveItems()
-        )
-    }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @PreviewLightDark
@@ -166,24 +128,7 @@ private fun NimbatTopAppBarPreview() {
                 NimbatIosBarButtonItem(sfSymbol = "chevron.left", onClick = {})
             ),
             iosTrailingItems = persistentListOf(
-                NimbatIosBarButtonItem(
-                    sfSymbol = "ellipsis.circle",
-                    menuItems = persistentListOf(
-                        NimbatDropDownItem(
-                            title = "Share",
-                            icon = Lucide.Share2,
-                            sfSymbol = "square.and.arrow.up",
-                            onClick = {}
-                        ),
-                        NimbatDropDownItem(
-                            title = "Delete",
-                            icon = Lucide.Trash2,
-                            sfSymbol = "trash",
-                            isDestructive = true,
-                            onClick = {}
-                        )
-                    )
-                )
+                NimbatIosBarButtonItem(sfSymbol = "ellipsis.circle", onClick = {})
             )
         )
     }

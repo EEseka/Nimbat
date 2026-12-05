@@ -7,6 +7,7 @@ import kotlinx.collections.immutable.persistentListOf
 data class SpectrogramState(
     val microphonePermission: PermissionState? = null,
     val isRequestingMicrophone: Boolean = false,
+    val canHearOwnTone: Boolean = true,
 
     val isFailed: Boolean = false,
     val isTonePlaying: Boolean = false,

@@ -7,6 +7,7 @@ import com.eeseka.nimbat.core.domain.audio.SoundChecker
 import com.eeseka.nimbat.core.domain.audio.util.inBlocksOf
 import com.eeseka.nimbat.core.domain.audio.util.recordWhileLooping
 import com.eeseka.nimbat.core.domain.audio.util.recordWhilePlaying
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.domain.util.onFailure
 import com.eeseka.nimbat.core.domain.util.onSuccess
 import com.eeseka.nimbat.sound.DOPPLER_BLOCK_SIZE
@@ -34,39 +35,49 @@ class AudioSoundChecker(
 ) : SoundChecker {
 
     private companion object {
-        /** Needing several clear readings in a row stops one lucky reading from passing; three take about a quarter of a second. */
+        /**
+         * Needing several clear readings in a row stops one lucky reading from passing; three take about a
+         * quarter of a second.
+         */
         const val TONE_CLEAR_READINGS_IN_A_ROW = 3
         /** The clarity ring fills at this score. */
         const val TONE_FULL_CLARITY_DB = 40.0
         val TONE_CHECK_TIMEOUT = 5.seconds
-        /** The chirp search always finds its best match, so this is the pass mark: just above noise (12–14 dB), far below a real chirp (50+). */
+        /**
+         * The chirp search always finds its best match, so this is the pass mark: just above noise (12–14 dB),
+         * far below a real chirp (50+).
+         */
         const val CHIRP_CLEAR_DB = 20.0
     }
 
-    override fun check(includeChirps: Boolean): Flow<SoundCheckProgress> = channelFlow {
-        var clearInARow = 0
+    override fun check(): Flow<SoundCheckProgress> = channelFlow {
+        // Safari on Mac can't reliably hear its own steady tone, so there the chirps alone decide
+        if (!PlatformUtils.isMacSafari()) {
+            var clearInARow = 0
 
-        val isToneHeard = try {
-            withTimeoutOrNull(TONE_CHECK_TIMEOUT) {
-                audioEngine.recordWhileLooping(dopplerTone())
-                    .inBlocksOf(DOPPLER_BLOCK_SIZE)
-                    .map { toneClarityDb(it) }
-                    .flowOn(soundDispatcher)
-                    .first { clarityDb ->
-                        send(SoundCheckProgress.Listening((clarityDb / TONE_FULL_CLARITY_DB).toFloat().coerceIn(0f, 1f)))
-                        clearInARow = if (clarityDb >= TONE_CLEAR_DB) clearInARow + 1 else 0
-                        clearInARow >= TONE_CLEAR_READINGS_IN_A_ROW
-                    }
-                true
-            } ?: false
-        } catch (e: AudioErrorException) {
-            send(SoundCheckProgress.Failed(e.error))
-            return@channelFlow
-        }
+            val isToneHeard = try {
+                withTimeoutOrNull(TONE_CHECK_TIMEOUT) {
+                    audioEngine.recordWhileLooping(dopplerTone())
+                        .inBlocksOf(DOPPLER_BLOCK_SIZE)
+                        .map { toneClarityDb(it) }
+                        .flowOn(soundDispatcher)
+                        .first { clarityDb ->
+                            val clarity = (clarityDb / TONE_FULL_CLARITY_DB).toFloat().coerceIn(0f, 1f)
+                            send(SoundCheckProgress.Listening(clarity))
+                            clearInARow = if (clarityDb >= TONE_CLEAR_DB) clearInARow + 1 else 0
+                            clearInARow >= TONE_CLEAR_READINGS_IN_A_ROW
+                        }
+                    true
+                } ?: false
+            } catch (e: AudioErrorException) {
+                send(SoundCheckProgress.Failed(e.error))
+                return@channelFlow
+            }
 
-        if (!isToneHeard || !includeChirps) {
-            send(SoundCheckProgress.Finished(isToneHeard))
-            return@channelFlow
+            if (!isToneHeard) {
+                send(SoundCheckProgress.Finished(isToneHeard))
+                return@channelFlow
+            }
         }
 
         audioEngine.recordWhilePlaying(pairSamples(Role.Starter))

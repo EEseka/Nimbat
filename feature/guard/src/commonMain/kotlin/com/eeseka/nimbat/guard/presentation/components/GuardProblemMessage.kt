@@ -28,12 +28,14 @@ import nimbat.feature.guard.generated.resources.allow_microphone
 import nimbat.feature.guard.generated.resources.microphone_blocked
 import nimbat.feature.guard.generated.resources.microphone_blocked_browser_message
 import nimbat.feature.guard.generated.resources.microphone_blocked_message
+import nimbat.feature.guard.generated.resources.not_in_safari
+import nimbat.feature.guard.generated.resources.not_in_safari_message
 import nimbat.feature.guard.generated.resources.open_settings
 import nimbat.feature.guard.generated.resources.stopped_listening
 import nimbat.feature.guard.generated.resources.stopped_listening_message
 import org.jetbrains.compose.resources.stringResource
 
-private enum class GuardProblem { MICROPHONE_BLOCKED, STOPPED }
+private enum class GuardProblem { UNSUPPORTED, MICROPHONE_BLOCKED, STOPPED }
 
 @Composable
 fun GuardProblemMessage(
@@ -44,6 +46,7 @@ fun GuardProblemMessage(
 ) {
     val permission = state.microphonePermission
     val problem = when {
+        !state.canHearOwnTone -> GuardProblem.UNSUPPORTED
         permission != null && permission != PermissionState.GRANTED -> GuardProblem.MICROPHONE_BLOCKED
         state.phase == GuardPhase.FAILED -> GuardProblem.STOPPED
         else -> null
@@ -63,10 +66,12 @@ fun GuardProblemMessage(
         ) {
             val isBlockedInBrowser = permission == PermissionState.PERMANENTLY_DENIED && !canOpenAppSettings
             val title = when (shown) {
+                GuardProblem.UNSUPPORTED -> stringResource(Res.string.not_in_safari)
                 GuardProblem.MICROPHONE_BLOCKED -> stringResource(Res.string.microphone_blocked)
                 GuardProblem.STOPPED -> stringResource(Res.string.stopped_listening)
             }
             val body = when (shown) {
+                GuardProblem.UNSUPPORTED -> stringResource(Res.string.not_in_safari_message)
                 GuardProblem.MICROPHONE_BLOCKED -> stringResource(
                     if (isBlockedInBrowser) Res.string.microphone_blocked_browser_message
                     else Res.string.microphone_blocked_message

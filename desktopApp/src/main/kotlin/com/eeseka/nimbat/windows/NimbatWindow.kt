@@ -6,8 +6,10 @@ import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.window.Window
 import com.eeseka.nimbat.App
 import nimbat.desktopapp.generated.resources.Res
+import nimbat.desktopapp.generated.resources.nimbat
 import nimbat.desktopapp.generated.resources.nimbat_logo
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import java.awt.Desktop
 import java.awt.Frame
 
@@ -20,7 +22,7 @@ fun NimbatWindow(
     Window(
         onCloseRequest = onCloseRequest,
         visible = isVisible,
-        title = "Nimbat",
+        title = stringResource(Res.string.nimbat),
         icon = painterResource(Res.drawable.nimbat_logo)
     ) {
         LaunchedEffect(openRequests) {

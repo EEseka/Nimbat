@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -238,7 +239,6 @@ private fun NimbatFlashPill(
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .widthIn(max = 480.dp)
             .heightIn(min = 48.dp)
-            // Added semantic label so screen readers announce it instantly
             .semantics { liveRegion = LiveRegionMode.Polite }
             .shadow(elevation = 8.dp, shape = CircleShape)
             .border(
@@ -278,7 +278,7 @@ private fun NimbatFlashPill(
                 modifier = Modifier
                     .minimumInteractiveComponentSize()
                     .clip(CircleShape)
-                    .clickable {
+                    .clickable(role = Role.Button) {
                         triggerHaptic(AppHaptic.ImpactLight)
                         onAction()
                     }
@@ -296,7 +296,7 @@ private fun NimbatFlashPill(
                 modifier = Modifier
                     .minimumInteractiveComponentSize()
                     .clip(CircleShape)
-                    .clickable {
+                    .clickable(role = Role.Button) {
                         triggerHaptic(AppHaptic.ImpactLight)
                         onDismiss()
                     }

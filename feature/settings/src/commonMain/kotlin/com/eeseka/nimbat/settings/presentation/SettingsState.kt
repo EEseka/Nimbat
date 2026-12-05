@@ -19,7 +19,6 @@ data class SettingsState(
 
     val isSoundCheckPassed: Boolean? = null,
     val isRunningSoundCheck: Boolean = false,
-    val canHearOwnChirps: Boolean = true,
 
     val roomTemperatureCelsius: Double = DEFAULT_TEMPERATURE_C,
     val volume: Float = 1f,

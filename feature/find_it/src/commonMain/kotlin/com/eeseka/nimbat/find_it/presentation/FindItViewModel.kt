@@ -162,7 +162,7 @@ class FindItViewModel(
                 when (stage) {
                     null -> emptyFlow()
                     FindItStage.HOSTING -> hosting()
-                    FindItStage.HIDING -> loudnessSensor.beacon().catch { error -> stopListening(error) }
+                    FindItStage.HIDING -> hiding()
                     FindItStage.SEEKING -> seeking()
                 }
             }
@@ -200,6 +200,7 @@ class FindItViewModel(
         val name = appPreferences.deviceName.first() ?: deviceNameProvider.deviceName()
         emitAll(pairingTransport.host(_state.value.code.toInt(), PartnerFeature.FIND_IT, name))
     }
+        .onStart { _state.update { it.copy(partnerName = null, hasStopped = false) } }
         .onEach { guestName ->
             _state.update { it.copy(partnerName = guestName) }
             eventChannel.send(FindItEvent.GuestConnected)
@@ -208,7 +209,12 @@ class FindItViewModel(
         }
         .catch { error -> stopListening(error) }
 
+    private fun hiding(): Flow<Nothing> = loudnessSensor.beacon()
+        .onStart { _state.update { it.copy(hasStopped = false) } }
+        .catch { error -> stopListening(error) }
+
     private fun seeking(): Flow<LoudnessReading> = loudnessSensor.readings()
+        .onStart { _state.update { it.copy(hasStopped = false) } }
         .onEach { reading -> onReading(reading) }
         .catch { error -> stopListening(error) }
 
@@ -278,11 +284,12 @@ class FindItViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
         if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

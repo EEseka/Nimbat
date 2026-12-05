@@ -157,11 +157,12 @@ class JoinViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
         if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

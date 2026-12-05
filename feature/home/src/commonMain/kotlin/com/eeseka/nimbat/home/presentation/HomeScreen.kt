@@ -51,7 +51,7 @@ fun HomeRoot(
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
             is HomeEvent.SoundCheckFinished -> {
-                hapticFeedback(if (event.isHeard) AppHaptic.Success else AppHaptic.Error)
+                hapticFeedback(if (event.isHeard) AppHaptic.Success else AppHaptic.Warning)
             }
 
             is HomeEvent.Error -> {

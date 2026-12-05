@@ -3,6 +3,8 @@
     <string name="back">Back</string>
     <string name="write_a_note">Write a Note</string>
     <string name="write_a_note_message">Type or paste a note or link for %1$s, hold the devices close and tap Send.</string>
+    <string name="note_coming_in">Note Coming In</string>
+    <string name="note_coming_in_message">Keep the devices close until it lands.</string>
     <string name="note_placeholder">Say something</string>
     <string name="note_helper">About %1$d s to send</string>
     <string name="note_helper_full">Full · about %1$d s to send</string>

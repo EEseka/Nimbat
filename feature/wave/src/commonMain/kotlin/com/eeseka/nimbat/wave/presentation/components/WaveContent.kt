@@ -125,7 +125,8 @@ fun TwoPaneWave(
                 canOpenAppSettings = canOpenAppSettings,
                 isScreenUpright = isScreenUpright,
                 onAction = onAction,
-                isCentered = true
+                isCentered = true,
+                modifier = Modifier.widthIn(max = 480.dp)
             )
             Spacer(modifier = Modifier.weight(1f))
         }
@@ -229,7 +230,8 @@ private fun Stage(
 ) {
     WaveStage(
         configuration = configuration,
-        isListening = state.microphonePermission == PermissionState.GRANTED && state.sensorStatus != WaveSensorStatus.FAILED,
+        isListening = state.microphonePermission == PermissionState.GRANTED && state.canHearOwnTone &&
+            state.sensorStatus != WaveSensorStatus.FAILED,
         calibrationProgress = if (state.sensorStatus == WaveSensorStatus.CALIBRATING) state.calibrationProgress else 1f,
         towardLevel = state.towardLevel,
         awayLevel = state.awayLevel,

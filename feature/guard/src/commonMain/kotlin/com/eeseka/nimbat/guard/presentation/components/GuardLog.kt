@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -101,7 +102,7 @@ private fun ClearAction(onClick: () -> Unit) {
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(CircleShape)
-            .clickable {
+            .clickable(role = Role.Button) {
                 hapticFeedback(AppHaptic.ImpactLight)
                 onClick()
             }

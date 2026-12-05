@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -98,7 +99,7 @@ private fun ClearAction(onClick: () -> Unit) {
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(CircleShape)
-            .clickable {
+            .clickable(role = Role.Button) {
                 hapticFeedback(AppHaptic.ImpactLight)
                 onClick()
             }

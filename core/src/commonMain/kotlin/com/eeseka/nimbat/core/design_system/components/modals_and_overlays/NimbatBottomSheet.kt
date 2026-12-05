@@ -40,8 +40,6 @@ fun NimbatBottomSheet(
 ) {
     val scheme = MaterialTheme.colorScheme
 
-    // There is a weird scroll issue on ios with adaptive bottom sheet, so I'll just use m3
-    // Calf's native sheet also traps Compose dialogs inside it and only has medium/large heights
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier.windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top)),

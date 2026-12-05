@@ -40,6 +40,7 @@ import com.eeseka.nimbat.lab.presentation.navigation.labGraph
 import com.eeseka.nimbat.main_shell.presentation.components.NimbatBottomBar
 import com.eeseka.nimbat.main_shell.presentation.components.NimbatNavigationRail
 import com.eeseka.nimbat.main_shell.presentation.model.NimbatNavigationItem
+import com.eeseka.nimbat.settings.presentation.navigation.SettingsGraphRoutes
 import com.eeseka.nimbat.settings.presentation.navigation.settingsGraph
 
 @Composable
@@ -56,16 +57,10 @@ fun MainShellScreen(
     val showRail = currentDeviceConfiguration().isWideScreen && !isIOS()
 
     val isNavigationBarVisible = remember(currentDestination) {
-        currentDestination?.hierarchy?.none {
-            it.hasRoute(HomeGraphRoutes.Wave::class) ||
-                it.hasRoute(HomeGraphRoutes.Guard::class) ||
-                it.hasRoute(HomeGraphRoutes.Breathe::class) ||
-                it.hasRoute(HomeGraphRoutes.HowFar::class) ||
-                it.hasRoute(HomeGraphRoutes.FindIt::class) ||
-                it.hasRoute(HomeGraphRoutes.Beam::class) ||
-                it.hasRoute(LabGraphRoutes.Spectrogram::class) ||
-                it.hasRoute(LabGraphRoutes.HearingTest::class) ||
-                it.hasRoute(LabGraphRoutes.Lesson::class)
+        currentDestination?.run {
+            hasRoute(HomeGraphRoutes.Home::class) ||
+                hasRoute(LabGraphRoutes.Lab::class) ||
+                hasRoute(SettingsGraphRoutes.Settings::class)
         } ?: true
     }
 

@@ -7,6 +7,7 @@ import com.eeseka.nimbat.core.domain.guard.GuardMonitor
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.guard.model.GuardPhase
 import com.eeseka.nimbat.core.domain.guard.model.GuardStatus
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.guard.presentation.mappers.toGuardSessionUi
@@ -41,7 +42,11 @@ class GuardViewModel(
 
     // Starts from the monitor's phase, so coming back to a failed run doesn't announce the old failure again
     private val _state = MutableStateFlow(
-        GuardState(phase = guardMonitor.status.value.phase, canLockComputer = computerLock.canLock)
+        GuardState(
+            phase = guardMonitor.status.value.phase,
+            canLockComputer = computerLock.canLock,
+            canHearOwnTone = !PlatformUtils.isMacSafari()
+        )
     )
 
     val state = _state
@@ -138,11 +143,12 @@ class GuardViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
-        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
+        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone && _state.value.canHearOwnTone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

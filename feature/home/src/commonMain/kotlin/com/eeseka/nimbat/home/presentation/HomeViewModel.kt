@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.eeseka.nimbat.core.domain.audio.SoundCheckProgress
 import com.eeseka.nimbat.core.domain.audio.SoundChecker
 import com.eeseka.nimbat.core.domain.settings.AppPreferences
-import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,7 +32,6 @@ class HomeViewModel(
     val state = _state
         .onStart {
             if (!hasLoadedInitialData) {
-                _state.update { it.copy(canHearOwnChirps = !PlatformUtils.isMacSafari()) }
                 observeSoundCheckResult()
                 hasLoadedInitialData = true
             }
@@ -64,7 +62,7 @@ class HomeViewModel(
     private fun runSoundCheck() {
         _state.update { it.copy(isRunningSoundCheck = true) }
 
-        soundChecker.check(includeChirps = _state.value.canHearOwnChirps)
+        soundChecker.check()
             .onEach { progress ->
                 when (progress) {
                     is SoundCheckProgress.Listening -> Unit

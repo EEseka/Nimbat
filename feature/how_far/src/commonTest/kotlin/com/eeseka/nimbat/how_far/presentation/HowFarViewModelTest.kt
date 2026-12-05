@@ -195,6 +195,38 @@ class HowFarViewModelTest {
     }
 
     @Test
+    fun `coming back after a sound failure listens again`() = howFarTest { viewModel ->
+        rangingTransport.error = AudioError.MICROPHONE_UNAVAILABLE
+        viewModel.events.test {
+            viewModel.open(hostName = "Kitchen MacBook")
+            assertThat(awaitItem()).isInstanceOf(HowFarEvent.Error::class)
+        }
+
+        rangingTransport.error = null
+        viewModel.onAction(HowFarAction.OnScreenStopped)
+        viewModel.onAction(HowFarAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.hasStopped).isFalse()
+        assertThat(rangingTransport.isFollowing).isTrue()
+    }
+
+    @Test
+    fun `a host that leaves before the guest arrives shows its code again`() = howFarTest { viewModel ->
+        pairingTransport.guestNames = listOf("Emma's iPhone")
+        viewModel.events.test {
+            viewModel.open(hostName = null)
+            assertThat(awaitItem()).isEqualTo(HowFarEvent.GuestConnected)
+        }
+
+        pairingTransport.guestNames = emptyList()
+        viewModel.onAction(HowFarAction.OnScreenStopped)
+        viewModel.onAction(HowFarAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.partnerName).isNull()
+        assertThat(pairingTransport.isSounding).isTrue()
+    }
+
+    @Test
     fun `a blocked microphone does not listen`() = howFarTest { viewModel ->
         viewModel.onAction(HowFarAction.OnOpened(hostName = "Kitchen MacBook"))
         viewModel.onAction(HowFarAction.OnScreenStarted)

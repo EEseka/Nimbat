@@ -325,6 +325,38 @@ class FindItViewModelTest {
         assertThat(loudnessSensor.isListening).isTrue()
     }
 
+    @Test
+    fun `coming back after a sound failure listens again`() = findItTest { viewModel ->
+        loudnessSensor.error = AudioError.MICROPHONE_UNAVAILABLE
+        viewModel.events.test {
+            viewModel.open(hostName = HOST_NAME)
+            assertThat(awaitItem()).isInstanceOf(FindItEvent.Error::class)
+        }
+
+        loudnessSensor.error = null
+        viewModel.onAction(FindItAction.OnScreenStopped)
+        viewModel.onAction(FindItAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.hasStopped).isFalse()
+        assertThat(loudnessSensor.isListening).isTrue()
+    }
+
+    @Test
+    fun `a host that leaves before the guest arrives shows its code again`() = findItTest { viewModel ->
+        pairingTransport.guestNames = listOf("Emma's iPhone")
+        viewModel.events.test {
+            viewModel.open(hostName = null)
+            assertThat(awaitItem()).isEqualTo(FindItEvent.GuestConnected)
+        }
+
+        pairingTransport.guestNames = emptyList()
+        viewModel.onAction(FindItAction.OnScreenStopped)
+        viewModel.onAction(FindItAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.partnerName).isNull()
+        assertThat(pairingTransport.isSounding).isTrue()
+    }
+
     private fun findItTest(body: suspend TestScope.(FindItViewModel) -> Unit): TestResult = runTest {
         val viewModel = FindItViewModel(
             pairingTransport = pairingTransport,

@@ -56,12 +56,7 @@ class SettingsViewModel(
     val state = _state
         .onStart {
             if (!hasLoadedInitialData) {
-                _state.update {
-                    it.copy(
-                        canHearOwnChirps = !PlatformUtils.isMacSafari(),
-                        canUseHaptics = PlatformUtils.hasHaptics()
-                    )
-                }
+                _state.update { it.copy(canUseHaptics = PlatformUtils.hasHaptics()) }
                 observeAppearanceAndFeel()
                 observeMeasurementSettings()
                 observeDeviceName()
@@ -220,7 +215,7 @@ class SettingsViewModel(
     private fun runSoundCheck() {
         _state.update { it.copy(isRunningSoundCheck = true) }
 
-        soundChecker.check(includeChirps = _state.value.canHearOwnChirps)
+        soundChecker.check()
             .onEach { progress ->
                 when (progress) {
                     is SoundCheckProgress.Listening -> Unit

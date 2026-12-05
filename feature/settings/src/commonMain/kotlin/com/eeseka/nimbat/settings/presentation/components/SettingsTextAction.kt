@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
@@ -39,7 +40,7 @@ fun SettingsTextAction(
         modifier = modifier
             .minimumInteractiveComponentSize()
             .clip(CircleShape)
-            .clickable {
+            .clickable(role = Role.Button) {
                 hapticFeedback(AppHaptic.ImpactLight)
                 onClick()
             }

@@ -28,12 +28,14 @@ import nimbat.feature.breathe.generated.resources.allow_microphone
 import nimbat.feature.breathe.generated.resources.microphone_blocked
 import nimbat.feature.breathe.generated.resources.microphone_blocked_browser_message
 import nimbat.feature.breathe.generated.resources.microphone_blocked_message
+import nimbat.feature.breathe.generated.resources.not_in_safari
+import nimbat.feature.breathe.generated.resources.not_in_safari_message
 import nimbat.feature.breathe.generated.resources.open_settings
 import nimbat.feature.breathe.generated.resources.stopped_listening
 import nimbat.feature.breathe.generated.resources.stopped_listening_message
 import org.jetbrains.compose.resources.stringResource
 
-private enum class BreatheProblem { MICROPHONE_BLOCKED, STOPPED }
+private enum class BreatheProblem { UNSUPPORTED, MICROPHONE_BLOCKED, STOPPED }
 
 @Composable
 fun BreatheProblemMessage(
@@ -44,6 +46,7 @@ fun BreatheProblemMessage(
 ) {
     val permission = state.microphonePermission
     val problem = when {
+        !state.canHearOwnTone -> BreatheProblem.UNSUPPORTED
         permission != null && permission != PermissionState.GRANTED -> BreatheProblem.MICROPHONE_BLOCKED
         state.phase == BreathePhase.FAILED -> BreatheProblem.STOPPED
         else -> null
@@ -63,10 +66,12 @@ fun BreatheProblemMessage(
         ) {
             val isBlockedInBrowser = permission == PermissionState.PERMANENTLY_DENIED && !canOpenAppSettings
             val title = when (shown) {
+                BreatheProblem.UNSUPPORTED -> stringResource(Res.string.not_in_safari)
                 BreatheProblem.MICROPHONE_BLOCKED -> stringResource(Res.string.microphone_blocked)
                 BreatheProblem.STOPPED -> stringResource(Res.string.stopped_listening)
             }
             val body = when (shown) {
+                BreatheProblem.UNSUPPORTED -> stringResource(Res.string.not_in_safari_message)
                 BreatheProblem.MICROPHONE_BLOCKED -> stringResource(
                     if (isBlockedInBrowser) Res.string.microphone_blocked_browser_message
                     else Res.string.microphone_blocked_message

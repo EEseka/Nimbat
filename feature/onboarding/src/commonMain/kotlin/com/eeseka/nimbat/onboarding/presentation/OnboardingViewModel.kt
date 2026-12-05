@@ -75,8 +75,6 @@ class OnboardingViewModel(
     }
 
     private fun loadInitialData() {
-        _state.update { it.copy(canHearOwnChirps = !PlatformUtils.isMacSafari()) }
-
         viewModelScope.launch {
             val name = deviceNameProvider.deviceName()
             _state.value.deviceNameTextState.setTextAndPlaceCursorAtEnd(name.take(DeviceConstants.MAX_NAME_LENGTH))
@@ -131,7 +129,7 @@ class OnboardingViewModel(
             )
         }
 
-        soundChecker.check(includeChirps = _state.value.canHearOwnChirps)
+        soundChecker.check()
             .onEach { progress ->
                 when (progress) {
                     is SoundCheckProgress.Listening -> _state.update { it.copy(soundCheckClarity = progress.clarity) }

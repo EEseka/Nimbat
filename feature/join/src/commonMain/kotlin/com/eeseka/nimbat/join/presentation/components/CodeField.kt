@@ -15,11 +15,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.sp
 import com.eeseka.nimbat.core.design_system.components.textfields.NimbatTextField
 import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.FocusOnOpenEffect
 import com.eeseka.nimbat.join.presentation.util.codeInput
+import com.eeseka.nimbat.join.presentation.util.codeOutput
 import nimbat.feature.join.generated.resources.Res
 import nimbat.feature.join.generated.resources.code
 import nimbat.feature.join.generated.resources.code_placeholder
@@ -42,9 +42,9 @@ fun CodeField(
         enabled = enabled,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
         inputTransformation = codeInput,
+        outputTransformation = codeOutput,
         textStyle = MaterialTheme.typography.headlineMedium.copy(
             fontWeight = FontWeight.Bold,
-            letterSpacing = 8.sp,
             textAlign = TextAlign.Center
         ),
         modifier = modifier

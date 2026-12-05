@@ -18,7 +18,6 @@ import nimbat.feature.onboarding.generated.resources.sound_check_description
 import nimbat.feature.onboarding.generated.resources.sound_check_failed_description
 import nimbat.feature.onboarding.generated.resources.sound_check_listening_description
 import nimbat.feature.onboarding.generated.resources.sound_check_passed_description
-import nimbat.feature.onboarding.generated.resources.sound_check_passed_safari_description
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -41,11 +40,7 @@ fun OnboardingPage.getDescription(state: OnboardingState, canOpenAppSettings: Bo
         when (state.soundCheckStatus) {
             SoundCheckStatus.NOT_STARTED -> Res.string.sound_check_description
             SoundCheckStatus.LISTENING -> Res.string.sound_check_listening_description
-            SoundCheckStatus.PASSED -> if (state.canHearOwnChirps) {
-                Res.string.sound_check_passed_description
-            } else {
-                Res.string.sound_check_passed_safari_description
-            }
+            SoundCheckStatus.PASSED -> Res.string.sound_check_passed_description
             SoundCheckStatus.FAILED -> Res.string.sound_check_failed_description
         }
     )

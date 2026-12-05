@@ -6,6 +6,7 @@ import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
+import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import com.eeseka.nimbat.core.domain.audio.AudioError
 import com.eeseka.nimbat.core.domain.pairing.model.JoinProgress
@@ -241,13 +242,15 @@ class JoinViewModelTest {
     }
 
     @Test
-    fun `an undecided microphone is asked for once by itself`() = joinTest { viewModel ->
+    fun `an undecided microphone is asked for once by itself without showing as blocked`() = joinTest { viewModel ->
         viewModel.onAction(JoinAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isTrue()
+        assertThat(viewModel.state.value.microphonePermission).isNull()
 
         viewModel.onAction(JoinAction.OnMicrophonePermissionResolved(PermissionState.DENIED))
         viewModel.onAction(JoinAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isFalse()
+        assertThat(viewModel.state.value.microphonePermission).isEqualTo(PermissionState.NOT_DETERMINED)
     }
 
     @Test

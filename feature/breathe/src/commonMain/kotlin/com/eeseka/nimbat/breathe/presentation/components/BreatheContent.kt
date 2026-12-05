@@ -119,7 +119,7 @@ private fun BreatheControls(
     BreatheProblemMessage(state = state, canOpenAppSettings = canOpenAppSettings, onAction = onAction)
 
     val permission = state.microphonePermission
-    if (permission == null || permission == PermissionState.GRANTED) {
+    if (state.canHearOwnTone && (permission == null || permission == PermissionState.GRANTED)) {
         NimbatButton(
             text = stringResource(if (state.phase == BreathePhase.FAILED) Res.string.try_again else Res.string.start),
             onClick = {
