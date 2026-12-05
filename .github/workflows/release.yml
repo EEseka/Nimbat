@@ -1,0 +1,113 @@
+name: KMP Release Pipeline
+
+# Runs only when a version tag like v1.0.0 is pushed: puts the web app on GitHub Pages and publishes the signed Android APK as a GitHub Release.
+on:
+  push:
+    tags: [ "v*" ]
+
+jobs:
+  web-build:
+    name: Build the Web App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Unit Tests
+        run: ./gradlew wasmJsTest
+
+      - name: Build the Production Web App
+        run: ./gradlew :webApp:wasmJsBrowserDistribution
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the Web App for GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: webApp/build/dist/wasmJs/productionExecutable
+
+  web-deploy:
+    name: Deploy the Web App to GitHub Pages
+    needs: web-build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    # A second tag pushed mid-deploy waits instead of cutting this one off
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  android:
+    name: Build and Publish the Android Release
+    runs-on: ubuntu-latest
+
+    # Creating a release needs write access to the repository contents
+    permissions:
+      contents: write
+
+    env:
+      RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # The keystore is stored as base64 text; turn it back into a file and tell Gradle where it is
+      - name: Decode the release keystore
+        run: |
+          echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/nimbat-release.jks"
+          echo "RELEASE_STORE_FILE=$RUNNER_TEMP/nimbat-release.jks" >> "$GITHUB_ENV"
+
+      - name: Run Unit Tests
+        run: ./gradlew testAndroidHostTest
+
+      - name: Build the Signed Release APK
+        run: ./gradlew :androidApp:assembleRelease
+
+      - name: Rename the APK to nimbat.apk
+        run: cp androidApp/build/outputs/apk/release/androidApp-release.apk nimbat.apk
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" nimbat.apk --title "Nimbat $GITHUB_REF_NAME" --generate-notes
