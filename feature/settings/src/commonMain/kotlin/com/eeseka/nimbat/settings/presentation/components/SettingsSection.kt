@@ -32,12 +32,12 @@ import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Thermometer
 import com.composables.icons.lucide.Vibrate
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSwitch
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSwitch
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.theme.extended
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

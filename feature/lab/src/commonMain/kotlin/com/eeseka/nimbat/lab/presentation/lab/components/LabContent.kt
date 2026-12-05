@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import com.eeseka.nimbat.lab.presentation.model.LabTool
 import com.eeseka.nimbat.lab.presentation.model.Lesson

@@ -9,6 +9,7 @@ import com.eeseka.nimbat.core.domain.audio.AudioErrorException
 import com.eeseka.nimbat.core.domain.audio.BreathSensor
 import com.eeseka.nimbat.core.domain.breathe.BreatheConstants
 import com.eeseka.nimbat.core.domain.breathe.BreatheStorage
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.sound.BreathReading
@@ -50,7 +51,7 @@ class BreatheViewModel(
     private var startedAtMillis = 0L
     private var lastBreathsPerMinute: Int? = null
 
-    private val _state = MutableStateFlow(BreatheState())
+    private val _state = MutableStateFlow(BreatheState(canHearOwnTone = !PlatformUtils.isMacSafari()))
 
     val state = _state
         .onStart {
@@ -203,11 +204,12 @@ class BreatheViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
-        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
+        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone && _state.value.canHearOwnTone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

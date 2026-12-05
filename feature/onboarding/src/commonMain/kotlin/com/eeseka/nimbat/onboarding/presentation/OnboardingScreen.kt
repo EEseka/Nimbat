@@ -26,10 +26,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatScaffold
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatScaffold
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.device.components.DeviceNameField
 import com.eeseka.nimbat.core.presentation.device.mappers.getIcon
 import com.eeseka.nimbat.core.presentation.permissions.MicrophonePermissionEffect

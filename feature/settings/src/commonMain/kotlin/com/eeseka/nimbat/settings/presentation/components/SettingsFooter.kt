@@ -24,11 +24,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.brand.NimbatLogo
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.brand.NimbatLogo
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import kotlinx.coroutines.flow.filter
 import nimbat.feature.settings.generated.resources.Res
 import nimbat.feature.settings.generated.resources.app_version

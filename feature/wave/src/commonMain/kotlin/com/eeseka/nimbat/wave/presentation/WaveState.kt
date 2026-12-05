@@ -9,6 +9,7 @@ import com.eeseka.nimbat.wave.presentation.model.WaveSensorStatus
 data class WaveState(
     val microphonePermission: PermissionState? = null,
     val isRequestingMicrophone: Boolean = false,
+    val canHearOwnTone: Boolean = true,
 
     val sensorStatus: WaveSensorStatus = WaveSensorStatus.CALIBRATING,
     val calibrationProgress: Float = 0f,

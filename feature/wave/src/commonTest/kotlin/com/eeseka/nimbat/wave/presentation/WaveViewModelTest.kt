@@ -6,6 +6,7 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
 import assertk.assertions.isInstanceOf
+import assertk.assertions.isNull
 import assertk.assertions.isNotEmpty
 import assertk.assertions.isTrue
 import com.eeseka.nimbat.core.data.audio.AudioGestureSensor
@@ -94,13 +95,15 @@ class WaveViewModelTest {
     }
 
     @Test
-    fun `an undecided microphone is asked for once by itself`() = waveTest { viewModel ->
+    fun `an undecided microphone is asked for once by itself without showing as blocked`() = waveTest { viewModel ->
         viewModel.onAction(WaveAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isTrue()
+        assertThat(viewModel.state.value.microphonePermission).isNull()
 
         viewModel.onAction(WaveAction.OnMicrophonePermissionResolved(PermissionState.DENIED))
         viewModel.onAction(WaveAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isFalse()
+        assertThat(viewModel.state.value.microphonePermission).isEqualTo(PermissionState.NOT_DETERMINED)
     }
 
     @Test

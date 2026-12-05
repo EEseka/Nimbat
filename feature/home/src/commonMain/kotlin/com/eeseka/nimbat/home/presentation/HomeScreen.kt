@@ -14,13 +14,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatScaffold
-import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.NimbatFlashType
-import com.eeseka.nimbat.core.design_system.components.modals_and_overlays.showFlashMessage
-import com.eeseka.nimbat.core.design_system.components.navigation.NimbatTopAppBar
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatScaffold
+import com.eeseka.nimbat.core.designSystem.components.modalsAndOverlays.NimbatFlashType
+import com.eeseka.nimbat.core.designSystem.components.modalsAndOverlays.showFlashMessage
+import com.eeseka.nimbat.core.designSystem.components.navigation.NimbatTopAppBar
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.domain.pairing.model.PartnerFeature
 import com.eeseka.nimbat.core.presentation.util.ObserveAsEvents
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
@@ -51,7 +51,7 @@ fun HomeRoot(
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
             is HomeEvent.SoundCheckFinished -> {
-                hapticFeedback(if (event.isHeard) AppHaptic.Success else AppHaptic.Error)
+                hapticFeedback(if (event.isHeard) AppHaptic.Success else AppHaptic.Warning)
             }
 
             is HomeEvent.Error -> {

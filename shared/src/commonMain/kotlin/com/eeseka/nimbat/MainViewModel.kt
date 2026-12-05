@@ -24,8 +24,8 @@ class MainViewModel(
         appPreferences.theme,
         appPreferences.isPureBlackEnabled,
         appPreferences.areHapticsEnabled
-    ) { onboardingState, theme, isPureBlackEnabled, areHapticsEnabled ->
-        onboardingState.copy(
+    ) { state, theme, isPureBlackEnabled, areHapticsEnabled ->
+        state.copy(
             theme = theme,
             isPureBlackEnabled = isPureBlackEnabled,
             areHapticsEnabled = areHapticsEnabled

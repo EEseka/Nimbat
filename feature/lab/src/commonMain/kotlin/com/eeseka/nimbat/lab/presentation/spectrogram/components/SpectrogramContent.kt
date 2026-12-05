@@ -24,12 +24,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButtonStyle
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.lab.presentation.spectrogram.SpectrogramAction
 import com.eeseka.nimbat.lab.presentation.spectrogram.SpectrogramState
@@ -40,6 +40,7 @@ import nimbat.feature.lab.generated.resources.nothing_stands_out
 import nimbat.feature.lab.generated.resources.play_the_tone
 import nimbat.feature.lab.generated.resources.spectrogram_hint
 import nimbat.feature.lab.generated.resources.spectrogram_tone_hint
+import nimbat.feature.lab.generated.resources.spectrogram_tone_safari_hint
 import nimbat.feature.lab.generated.resources.stop_the_tone
 import nimbat.feature.lab.generated.resources.try_again
 import org.jetbrains.compose.resources.stringResource
@@ -123,15 +124,21 @@ private fun SpectrogramControls(
     SpectrogramProblemMessage(state = state, canOpenAppSettings = canOpenAppSettings, onAction = onAction)
 
     if (permission == null || permission == PermissionState.GRANTED) {
-        LoudestPitch(loudestHz = state.loudestHz)
+        if (!state.isFailed) {
+            LoudestPitch(loudestHz = state.loudestHz)
 
-        NimbatText(
-            text = stringResource(
-                if (state.isTonePlaying) Res.string.spectrogram_tone_hint else Res.string.spectrogram_hint
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            NimbatText(
+                text = stringResource(
+                    when {
+                        !state.isTonePlaying -> Res.string.spectrogram_hint
+                        state.canHearOwnTone -> Res.string.spectrogram_tone_hint
+                        else -> Res.string.spectrogram_tone_safari_hint
+                    }
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         NimbatButton(
             text = stringResource(

@@ -8,6 +8,7 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isInstanceOf
+import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import com.eeseka.nimbat.beam.presentation.model.BeamPhase
 import com.eeseka.nimbat.beam.presentation.model.NoteStatus
@@ -275,6 +276,38 @@ class BeamViewModelTest {
 
         assertThat(viewModel.state.value.hasStopped).isFalse()
         assertThat(noteTransport.isConnected).isTrue()
+    }
+
+    @Test
+    fun `coming back after a sound failure listens again`() = beamTest { viewModel ->
+        noteTransport.error = AudioError.MICROPHONE_UNAVAILABLE
+        viewModel.events.test {
+            viewModel.open(hostName = HOST_NAME)
+            assertThat(awaitItem()).isInstanceOf(BeamEvent.Error::class)
+        }
+
+        noteTransport.error = null
+        viewModel.onAction(BeamAction.OnScreenStopped)
+        viewModel.onAction(BeamAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.hasStopped).isFalse()
+        assertThat(noteTransport.isConnected).isTrue()
+    }
+
+    @Test
+    fun `a host that leaves before the guest arrives shows its code again`() = beamTest { viewModel ->
+        pairingTransport.guestNames = listOf("Emma's iPhone")
+        viewModel.events.test {
+            viewModel.open(hostName = null)
+            assertThat(awaitItem()).isEqualTo(BeamEvent.GuestConnected)
+        }
+
+        pairingTransport.guestNames = emptyList()
+        viewModel.onAction(BeamAction.OnScreenStopped)
+        viewModel.onAction(BeamAction.OnScreenStarted)
+
+        assertThat(viewModel.state.value.partnerName).isNull()
+        assertThat(pairingTransport.isSounding).isTrue()
     }
 
     private fun beamTest(body: suspend TestScope.(BeamViewModel) -> Unit): TestResult = runTest {

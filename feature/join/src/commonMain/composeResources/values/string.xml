@@ -1,7 +1,7 @@
 <resources>
     <string name="join">Join</string>
     <string name="code">Code</string>
-    <string name="code_placeholder">0000</string>
+    <string name="code_placeholder">0 0 0 0</string>
 
     <string name="entering_code">Type the 4-digit code showing on the other device.</string>
     <string name="sending_code">Sending the code…</string>

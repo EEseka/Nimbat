@@ -24,15 +24,16 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.theme.extended
 import com.eeseka.nimbat.core.domain.guard.GuardStorage
 import com.eeseka.nimbat.core.domain.guard.model.GuardLogEntryKind
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
@@ -101,7 +102,7 @@ private fun ClearAction(onClick: () -> Unit) {
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(CircleShape)
-            .clickable {
+            .clickable(role = Role.Button) {
                 hapticFeedback(AppHaptic.ImpactLight)
                 onClick()
             }

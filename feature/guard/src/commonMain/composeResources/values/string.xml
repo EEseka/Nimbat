@@ -38,6 +38,8 @@
     <string name="curtain_ready">Curtain Ready</string>
     <string name="curtain_ready_message">Get up whenever you like. The curtain falls once you've gone.</string>
 
+    <string name="not_in_safari">Not in Safari on Mac</string>
+    <string name="not_in_safari_message">Safari on Mac can't reliably hear its own tone, so Guard can't notice movement here. Open Nimbat in Chrome or the Mac app to use it.</string>
     <string name="cant_hear_tone">Can't Hear the Tone</string>
     <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call.</string>
     <string name="stopped_listening">Guard Stopped Listening</string>

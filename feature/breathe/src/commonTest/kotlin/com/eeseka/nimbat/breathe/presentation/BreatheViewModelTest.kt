@@ -101,13 +101,15 @@ class BreatheViewModelTest {
     }
 
     @Test
-    fun `an undecided microphone is asked for once by itself`() = breatheTest { viewModel ->
+    fun `an undecided microphone is asked for once by itself without showing as blocked`() = breatheTest { viewModel ->
         viewModel.onAction(BreatheAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isTrue()
+        assertThat(viewModel.state.value.microphonePermission).isNull()
 
         viewModel.onAction(BreatheAction.OnMicrophonePermissionResolved(PermissionState.DENIED))
         viewModel.onAction(BreatheAction.OnMicrophonePermissionChecked(PermissionState.NOT_DETERMINED))
         assertThat(viewModel.state.value.isRequestingMicrophone).isFalse()
+        assertThat(viewModel.state.value.microphonePermission).isEqualTo(PermissionState.NOT_DETERMINED)
     }
 
     @Test

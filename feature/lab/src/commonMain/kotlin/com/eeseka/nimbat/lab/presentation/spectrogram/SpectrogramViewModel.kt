@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.eeseka.nimbat.core.domain.audio.AudioError
 import com.eeseka.nimbat.core.domain.audio.AudioErrorException
 import com.eeseka.nimbat.core.domain.audio.SpectrumSensor
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.sound.HeardPitch
@@ -50,7 +51,7 @@ class SpectrogramViewModel(
     private var hasLoadedInitialData = false
     private var hasAskedForMicrophone = false
 
-    private val _state = MutableStateFlow(SpectrogramState())
+    private val _state = MutableStateFlow(SpectrogramState(canHearOwnTone = !PlatformUtils.isMacSafari()))
 
     val state = _state
         .onStart {
@@ -117,7 +118,7 @@ class SpectrogramViewModel(
     private fun spectrumReadings(): Flow<SpectrumColumn> = spectrumSensor.readings()
         .onStart {
             recentPitches.clear()
-            _state.update { it.copy(loudestHz = null) }
+            _state.update { it.copy(loudestHz = null, isFailed = false) }
         }
         .onEach { column -> onColumn(column) }
         .catch { error ->
@@ -163,11 +164,12 @@ class SpectrogramViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
         if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {

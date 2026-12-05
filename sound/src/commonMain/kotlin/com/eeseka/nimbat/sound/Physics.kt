@@ -20,12 +20,6 @@ private const val KELVIN_AT_0_C = 273.15
 fun speedOfSound(temperatureC: Double = DEFAULT_TEMPERATURE_C): Double =
     SPEED_OF_SOUND_AT_0_C * sqrt((temperatureC + KELVIN_AT_0_C) / KELVIN_AT_0_C)
 
-/** The air temperature, in °C, at which sound travels at [metersPerSecond]: [speedOfSound] run backwards. */
-fun temperatureFor(metersPerSecond: Double): Double {
-    val ratio = metersPerSecond / SPEED_OF_SOUND_AT_0_C
-    return KELVIN_AT_0_C * ratio * ratio - KELVIN_AT_0_C
-}
-
 /** How long [samples] of sound last, e.g. 48,000 → 1 s. A fraction of a sample is allowed. */
 fun samplesToSeconds(samples: Double): Double = samples / SAMPLE_RATE
 

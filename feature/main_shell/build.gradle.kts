@@ -12,7 +12,7 @@ kotlin {
     android {
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
-        namespace = "com.eeseka.nimbat.main_shell"
+        namespace = "com.eeseka.nimbat.mainShell"
         androidResources { enable = true }
 
         withHostTest {}
@@ -50,4 +50,8 @@ kotlin {
             implementation(projects.feature.settings)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "nimbat.feature.mainshell.generated.resources"
 }

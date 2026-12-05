@@ -25,11 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedControl
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedItem
-import com.eeseka.nimbat.core.design_system.components.toggles_and_control.NimbatSegmentedStyle
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedControl
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedItem
+import com.eeseka.nimbat.core.designSystem.components.togglesAndControl.NimbatSegmentedStyle
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import com.eeseka.nimbat.wave.presentation.WaveAction
@@ -125,7 +125,8 @@ fun TwoPaneWave(
                 canOpenAppSettings = canOpenAppSettings,
                 isScreenUpright = isScreenUpright,
                 onAction = onAction,
-                isCentered = true
+                isCentered = true,
+                modifier = Modifier.widthIn(max = 480.dp)
             )
             Spacer(modifier = Modifier.weight(1f))
         }
@@ -229,7 +230,8 @@ private fun Stage(
 ) {
     WaveStage(
         configuration = configuration,
-        isListening = state.microphonePermission == PermissionState.GRANTED && state.sensorStatus != WaveSensorStatus.FAILED,
+        isListening = state.microphonePermission == PermissionState.GRANTED && state.canHearOwnTone &&
+            state.sensorStatus != WaveSensorStatus.FAILED,
         calibrationProgress = if (state.sensorStatus == WaveSensorStatus.CALIBRATING) state.calibrationProgress else 1f,
         towardLevel = state.towardLevel,
         awayLevel = state.awayLevel,

@@ -34,6 +34,7 @@ import kotlinx.coroutines.test.setMain
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SpectrogramViewModelTest {
@@ -180,7 +181,24 @@ class SpectrogramViewModelTest {
 
         audioEngine.microphoneError = null
         viewModel.onAction(SpectrogramAction.OnTryAgainClick)
-        advanceTimeBy(1_000)
+        advanceTimeBy(1_000.milliseconds)
+
+        assertThat(viewModel.state.value.isFailed).isFalse()
+        assertThat(viewModel.state.value.columnCount).isGreaterThan(0L)
+    }
+
+    @Test
+    fun `coming back after a microphone failure listens again`() = spectrogramTest { viewModel ->
+        audioEngine.microphoneError = AudioError.MICROPHONE_UNAVAILABLE
+        viewModel.events.test {
+            viewModel.listen()
+            assertThat(awaitItem()).isInstanceOf<SpectrogramEvent.Error>()
+        }
+
+        audioEngine.microphoneError = null
+        viewModel.onAction(SpectrogramAction.OnScreenStopped)
+        viewModel.onAction(SpectrogramAction.OnScreenStarted)
+        advanceTimeBy(1_000.milliseconds)
 
         assertThat(viewModel.state.value.isFailed).isFalse()
         assertThat(viewModel.state.value.columnCount).isGreaterThan(0L)

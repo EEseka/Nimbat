@@ -23,6 +23,8 @@
     <string name="cant_find_breathing_message">Bring the device within arm's reach, in front of your chest, and keep your hands in your lap.</string>
     <string name="breaths_a_minute">breaths a minute</string>
 
+    <string name="not_in_safari">Not in Safari on Mac</string>
+    <string name="not_in_safari_message">Safari on Mac can't reliably hear its own tone, so Breathe can't follow your chest here. Open Nimbat in Chrome or the Mac app to use it.</string>
     <string name="cant_hear_tone">Can't Hear the Tone</string>
     <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call.</string>
     <string name="stopped_listening">Breathe Stopped Listening</string>

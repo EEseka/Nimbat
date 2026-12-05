@@ -17,10 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButtonStyle
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.domain.guard.model.GuardMode
 import com.eeseka.nimbat.core.domain.guard.model.GuardPhase
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
@@ -128,7 +128,7 @@ private fun GuardControls(
     GuardProblemMessage(state = state, canOpenAppSettings = canOpenAppSettings, onAction = onAction)
 
     val permission = state.microphonePermission
-    if (permission == null || permission == PermissionState.GRANTED) {
+    if (state.canHearOwnTone && (permission == null || permission == PermissionState.GRANTED)) {
         NimbatButton(
             text = stringResource(if (state.phase == GuardPhase.FAILED) Res.string.try_again else Res.string.start),
             onClick = {

@@ -35,13 +35,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawWave
-import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
-import com.eeseka.nimbat.core.design_system.components.layouts.NimbatCard
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.pageDepth
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
-import com.eeseka.nimbat.core.design_system.theme.extended
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawWave
+import com.eeseka.nimbat.core.designSystem.components.illustrations.rememberLoopProgress
+import com.eeseka.nimbat.core.designSystem.components.layouts.NimbatCard
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.pageDepth
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.theme.extended
 import com.eeseka.nimbat.wave.presentation.mappers.getBody
 import com.eeseka.nimbat.wave.presentation.mappers.getIcon
 import com.eeseka.nimbat.wave.presentation.mappers.getTitle
@@ -113,7 +113,7 @@ private fun SlideCard(
                         .padding(24.dp)
                 ) {
                     SlideCount(count = count, color = onSky, modifier = Modifier.align(Alignment.End))
-                    SlideWords(title = slide.getTitle(), body = body, color = onSky)
+                    SlideWords(title = slide.getTitle(), body = body, color = onSky, isCompact = true)
                 }
             }
         } else {
@@ -136,7 +136,7 @@ private fun SlideCard(
                             .height(badgeHeight)
                             .fillMaxWidth()
                     )
-                    SlideWords(title = slide.getTitle(), body = body, color = onSky)
+                    SlideWords(title = slide.getTitle(), body = body, color = onSky, isCompact = false)
                 }
             }
         }
@@ -154,11 +154,11 @@ private fun SlideCount(count: String, color: Color, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun SlideWords(title: String, body: String, color: Color) {
+private fun SlideWords(title: String, body: String, color: Color, isCompact: Boolean) {
     Column {
         NimbatText(
             text = title,
-            style = MaterialTheme.typography.headlineMedium,
+            style = if (isCompact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             color = color
         )
@@ -167,7 +167,7 @@ private fun SlideWords(title: String, body: String, color: Color) {
 
         NimbatText(
             text = body,
-            style = MaterialTheme.typography.bodyLarge,
+            style = if (isCompact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
             color = color
         )
     }

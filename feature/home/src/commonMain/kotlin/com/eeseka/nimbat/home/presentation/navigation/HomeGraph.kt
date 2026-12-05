@@ -9,11 +9,11 @@ import androidx.navigation.toRoute
 import com.eeseka.nimbat.beam.presentation.BeamRoot
 import com.eeseka.nimbat.breathe.presentation.BreatheRoot
 import com.eeseka.nimbat.core.domain.pairing.model.PartnerFeature
-import com.eeseka.nimbat.find_it.presentation.FindItRoot
+import com.eeseka.nimbat.findIt.presentation.FindItRoot
 import com.eeseka.nimbat.guard.presentation.GuardRoot
 import com.eeseka.nimbat.home.presentation.HomeRoot
 import com.eeseka.nimbat.home.presentation.model.HomeFeature
-import com.eeseka.nimbat.how_far.presentation.HowFarRoot
+import com.eeseka.nimbat.howFar.presentation.HowFarRoot
 import com.eeseka.nimbat.wave.presentation.WaveRoot
 
 fun NavGraphBuilder.homeGraph(

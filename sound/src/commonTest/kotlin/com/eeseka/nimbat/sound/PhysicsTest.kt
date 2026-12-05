@@ -20,13 +20,6 @@ class PhysicsTest {
     }
 
     @Test
-    fun `temperature for a speed undoes speed of sound`() {
-        listOf(-10.0, 0.0, 25.0, 40.0).forEach { temperature ->
-            assertThat(temperatureFor(speedOfSound(temperature))).isCloseTo(temperature, 1e-9)
-        }
-    }
-
-    @Test
     fun `48000 samples last one second`() {
         assertThat(samplesToSeconds(48_000.0)).isEqualTo(1.0)
     }

@@ -25,11 +25,11 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.beam.presentation.model.BeamPhase
-import com.eeseka.nimbat.core.design_system.components.illustrations.deviceScreen
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawDevice
-import com.eeseka.nimbat.core.design_system.components.illustrations.drawWave
-import com.eeseka.nimbat.core.design_system.components.illustrations.rememberLoopProgress
-import com.eeseka.nimbat.core.design_system.theme.NimbatTheme
+import com.eeseka.nimbat.core.designSystem.components.illustrations.deviceScreen
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawDevice
+import com.eeseka.nimbat.core.designSystem.components.illustrations.drawWave
+import com.eeseka.nimbat.core.designSystem.components.illustrations.rememberLoopProgress
+import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import kotlin.math.abs
 

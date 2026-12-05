@@ -22,11 +22,11 @@ import androidx.compose.ui.unit.dp
 import com.eeseka.nimbat.breathe.presentation.BreatheAction
 import com.eeseka.nimbat.breathe.presentation.BreatheState
 import com.eeseka.nimbat.breathe.presentation.model.BreathePhase
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButton
-import com.eeseka.nimbat.core.design_system.components.buttons.NimbatButtonStyle
-import com.eeseka.nimbat.core.design_system.components.textfields.NimbatText
-import com.eeseka.nimbat.core.design_system.components.util.AppHaptic
-import com.eeseka.nimbat.core.design_system.components.util.rememberAppHaptic
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButton
+import com.eeseka.nimbat.core.designSystem.components.buttons.NimbatButtonStyle
+import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatText
+import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
+import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
 import com.eeseka.nimbat.core.presentation.util.DeviceConfiguration
 import nimbat.feature.breathe.generated.resources.Res
@@ -119,7 +119,7 @@ private fun BreatheControls(
     BreatheProblemMessage(state = state, canOpenAppSettings = canOpenAppSettings, onAction = onAction)
 
     val permission = state.microphonePermission
-    if (permission == null || permission == PermissionState.GRANTED) {
+    if (state.canHearOwnTone && (permission == null || permission == PermissionState.GRANTED)) {
         NimbatButton(
             text = stringResource(if (state.phase == BreathePhase.FAILED) Res.string.try_again else Res.string.start),
             onClick = {

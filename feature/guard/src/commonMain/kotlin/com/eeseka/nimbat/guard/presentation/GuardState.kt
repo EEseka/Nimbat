@@ -10,6 +10,7 @@ import kotlinx.collections.immutable.persistentListOf
 data class GuardState(
     val microphonePermission: PermissionState? = null,
     val isRequestingMicrophone: Boolean = false,
+    val canHearOwnTone: Boolean = true,
 
     val phase: GuardPhase = GuardPhase.IDLE,
     val mode: GuardMode = GuardMode.ALARM,

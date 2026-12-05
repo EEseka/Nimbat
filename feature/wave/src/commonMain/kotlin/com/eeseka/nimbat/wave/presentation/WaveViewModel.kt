@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.eeseka.nimbat.core.domain.audio.AudioError
 import com.eeseka.nimbat.core.domain.audio.AudioErrorException
 import com.eeseka.nimbat.core.domain.audio.GestureSensor
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.domain.wave.WaveStorage
 import com.eeseka.nimbat.core.presentation.audio.mappers.toUiText
 import com.eeseka.nimbat.core.presentation.permissions.PermissionState
@@ -64,7 +65,7 @@ class WaveViewModel(
     private var hasAskedForMicrophone = false
     private var lastFrameNanos: Long? = null
 
-    private val _state = MutableStateFlow(WaveState())
+    private val _state = MutableStateFlow(WaveState(canHearOwnTone = !PlatformUtils.isMacSafari()))
 
     val state = _state
         .onStart {
@@ -112,10 +113,12 @@ class WaveViewModel(
     private fun observeGestures() {
         combine(
             isScreenStarted,
-            _state.map { it.microphonePermission == PermissionState.GRANTED }.distinctUntilChanged(),
+            _state
+                .map { it.microphonePermission == PermissionState.GRANTED && it.canHearOwnTone }
+                .distinctUntilChanged(),
             sensingAttempt
-        ) { isStarted, isMicrophoneGranted, _ ->
-            isStarted && isMicrophoneGranted
+        ) { isStarted, canSense, _ ->
+            isStarted && canSense
         }
             .flatMapLatest { isListening -> if (isListening) gestureReadings() else emptyFlow() }
             .launchIn(viewModelScope)
@@ -239,11 +242,12 @@ class WaveViewModel(
         val wasBlocked = _state.value.microphonePermission == PermissionState.PERMANENTLY_DENIED
         if (wasBlocked && permission != PermissionState.GRANTED) return
 
-        _state.update { it.copy(microphonePermission = permission) }
-        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone) {
+        if (permission == PermissionState.NOT_DETERMINED && !hasAskedForMicrophone && _state.value.canHearOwnTone) {
             hasAskedForMicrophone = true
             _state.update { it.copy(isRequestingMicrophone = true) }
+            return
         }
+        _state.update { it.copy(microphonePermission = permission) }
     }
 
     private fun allowMicrophone() {
