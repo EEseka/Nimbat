@@ -160,7 +160,6 @@ private fun createAudioContext(sampleRate: Int): JsAny = js(
 
 private fun jsSampleRate(audioContext: JsAny): Int = js("audioContext.sampleRate")
 
-// These promises never reject: await turns a rejection into a plain Exception, which no JsException catch sees
 private fun resumeContext(audioContext: JsAny): Promise<JsAny?> = js("audioContext.resume().catch(() => null)")
 
 private fun closeContext(audioContext: JsAny): Unit = js("{ audioContext.close().catch(() => {}); }")
