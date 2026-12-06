@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
@@ -48,7 +49,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -191,6 +191,8 @@ fun NimbatFlashMessageHost(
     }
 }
 
+private val PillShape = RoundedCornerShape(24.dp)
+
 @Composable
 private fun NimbatFlashPill(
     message: String,
@@ -240,12 +242,12 @@ private fun NimbatFlashPill(
             .widthIn(max = 480.dp)
             .heightIn(min = 48.dp)
             .semantics { liveRegion = LiveRegionMode.Polite }
-            .shadow(elevation = 8.dp, shape = CircleShape)
+            .shadow(elevation = 8.dp, shape = PillShape)
             .border(
                 BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.2f)),
-                CircleShape
+                PillShape
             )
-            .clip(CircleShape)
+            .clip(PillShape)
             .background(containerColor)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -262,8 +264,6 @@ private fun NimbatFlashPill(
             text = message,
             color = contentColor,
             style = MaterialTheme.typography.bodyMedium,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false)
         )
 
