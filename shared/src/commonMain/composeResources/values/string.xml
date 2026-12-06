@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headphones_connected">Take out any earphones. Nimbat needs this device's own speaker and mic.</string>
+</resources>

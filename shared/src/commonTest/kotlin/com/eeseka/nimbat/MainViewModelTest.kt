@@ -1,5 +1,6 @@
 package com.eeseka.nimbat
 
+import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
@@ -7,6 +8,7 @@ import assertk.assertions.isTrue
 import com.eeseka.nimbat.core.domain.settings.AppTheme
 import com.eeseka.nimbat.testing.collectInBackground
 import com.eeseka.nimbat.testing.data.FakeAppPreferences
+import com.eeseka.nimbat.testing.data.FakeHeadphoneMonitor
 import com.eeseka.nimbat.testing.data.FakeOnboardingStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +29,7 @@ class MainViewModelTest {
 
     private lateinit var appPreferences: FakeAppPreferences
     private lateinit var onboardingStorage: FakeOnboardingStorage
+    private lateinit var headphoneMonitor: FakeHeadphoneMonitor
 
     @BeforeTest
     fun setUp() {
@@ -34,6 +37,7 @@ class MainViewModelTest {
 
         appPreferences = FakeAppPreferences()
         onboardingStorage = FakeOnboardingStorage()
+        headphoneMonitor = FakeHeadphoneMonitor()
     }
 
     @AfterTest
@@ -85,10 +89,40 @@ class MainViewModelTest {
         assertThat(viewModel.state.value.areHapticsEnabled).isFalse()
     }
 
+    @Test
+    fun `earphones already in at launch are flagged`() = runTest {
+        headphoneMonitor.isConnected.value = true
+
+        val viewModel = createViewModel()
+
+        viewModel.events.test {
+            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
+        }
+    }
+
+    @Test
+    fun `plugging earphones in is flagged once until they come out`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.events.test {
+            expectNoEvents()
+
+            headphoneMonitor.isConnected.value = true
+            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
+
+            headphoneMonitor.isConnected.value = false
+            expectNoEvents()
+
+            headphoneMonitor.isConnected.value = true
+            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
+        }
+    }
+
     private fun TestScope.createViewModel(): MainViewModel {
         val viewModel = MainViewModel(
             appPreferences = appPreferences,
-            onboardingStorage = onboardingStorage
+            onboardingStorage = onboardingStorage,
+            headphoneMonitor = headphoneMonitor
         )
         collectInBackground(viewModel.state)
         advanceUntilIdle()

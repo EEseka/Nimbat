@@ -23,11 +23,11 @@ fun sampleCountFor(durationSeconds: Double): Int = (durationSeconds * SAMPLE_RAT
 
 /**
  * A steady tone: a chirp whose frequency never changes.
- * Only its first and last [TONE_FADE_SECONDS] fade, so a long tone stays at full volume in between.
+ * Only its first and last [fadeSeconds] fade, so a long tone stays at full volume in between.
  */
-fun tone(frequencyHz: Double, durationSeconds: Double): FloatArray {
+fun tone(frequencyHz: Double, durationSeconds: Double, fadeSeconds: Double = TONE_FADE_SECONDS): FloatArray {
     val samples = rawWave(startHz = frequencyHz, endHz = frequencyHz, sampleCount = sampleCountFor(durationSeconds))
-    fadeEdges(samples = samples, fadeSamples = sampleCountFor(TONE_FADE_SECONDS))
+    fadeEdges(samples = samples, fadeSamples = sampleCountFor(fadeSeconds))
     return samples
 }
 

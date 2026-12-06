@@ -13,6 +13,18 @@
 </head>
 <body>
     <img src="nimbat_logo.svg" width="160" height="160" alt="Nimbat">
-    <script type="application/javascript" src="webApp.js"></script>
+    <p id="outdated" hidden>Nimbat needs a newer browser. Update it, or try another one. On iPhone and iPad, update the system, then come back.</p>
+    <script>
+        // A tiny module with a struct type: browsers without WebAssembly garbage collection (Safari before 18.2) reject it
+        const hasWasmGc = typeof WebAssembly === 'object' &&
+            WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+        if (hasWasmGc) {
+            const app = document.createElement('script');
+            app.src = 'webApp.js';
+            document.body.appendChild(app);
+        } else {
+            document.getElementById('outdated').hidden = false;
+        }
+    </script>
 </body>
 </html>

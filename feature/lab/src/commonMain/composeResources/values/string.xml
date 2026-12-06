@@ -13,7 +13,7 @@
     <string name="stop_the_tone">Stop the Tone</string>
     <string name="spectrogram_hint">Talk, whistle or clap and watch the pitches light up. Low sounds sit at the bottom, high ones at the top.</string>
     <string name="spectrogram_tone_hint">The bright line near 19&#160;kHz is a tone this device is playing right now, too high to hear. Push your hand toward the screen and the line smears: that's its echo changing pitch.</string>
-    <string name="spectrogram_tone_safari_hint">This device is playing a tone near 19&#160;kHz, too high to hear. Safari on Mac can take a few seconds to settle on its own tone, or miss it. The Spectrogram on another device nearby shows it straight away.</string>
+    <string name="spectrogram_tone_safari_hint">This device is playing a tone near 19&#160;kHz, too high to hear. Safari on Mac can take a few seconds to settle on its own tone, or miss it. The Spectrogram on another device nearby shows it straight away. Safari can also make it crackle.</string>
     <string name="loudest_pitch">Loudest Pitch</string>
     <string name="nothing_stands_out">Nothing stands out</string>
     <string name="nimbat_band">Nimbat's sounds</string>
@@ -45,7 +45,7 @@
     <string name="result_typical_message">That's typical for adult ears. Nimbat's sounds start at 17.5&#160;kHz, just above your edge.</string>
     <string name="result_low_message">That's plenty for speech and music, which sit well below 8&#160;kHz. Nimbat's sounds start at 17.5&#160;kHz, far above your edge.</string>
     <string name="result_none_title">Couldn't Hear 8&#160;kHz</string>
-    <string name="result_none_message">Turn the device volume up a little, check nothing covers the speaker and try somewhere quieter.</string>
+    <string name="result_none_message">Turn the device volume up a little, check nothing covers the speaker and try somewhere quieter. If you still hear nothing, the speaker may be faulty.</string>
 
     <string name="start">Start</string>
     <string name="stop">Stop</string>

@@ -3,6 +3,7 @@ package com.eeseka.nimbat.core.data.audio
 import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
@@ -66,6 +67,7 @@ actual class NativeAudioEngine(
         }
 
         try {
+            record.setPreferredDevice(builtIn(AudioManager.GET_DEVICES_INPUTS, AudioDeviceInfo.TYPE_BUILTIN_MIC))
             record.startRecording()
             val block = FloatArray(BLOCK_SIZE)
             while (currentCoroutineContext().isActive) {
@@ -174,11 +176,17 @@ actual class NativeAudioEngine(
             .setTransferMode(AudioTrack.MODE_STREAM)
             .setBufferSizeInBytes(bufferBytes)
             .build()
+            .apply {
+                setPreferredDevice(builtIn(AudioManager.GET_DEVICES_OUTPUTS, AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
+            }
     } catch (_: UnsupportedOperationException) {
         null
     } catch (_: IllegalArgumentException) {
         null
     }
+
+    private fun builtIn(direction: Int, type: Int): AudioDeviceInfo? =
+        audioManager.getDevices(direction).firstOrNull { it.type == type }
 
     private fun minPlaybackBytes() =
         AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, ENCODING)
