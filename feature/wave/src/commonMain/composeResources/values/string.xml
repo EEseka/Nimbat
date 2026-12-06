@@ -18,7 +18,7 @@
     <string name="not_in_safari">Not in Safari on Mac</string>
     <string name="not_in_safari_message">Safari on Mac can't reliably hear its own tone, so Wave can't feel your hand here. Open Nimbat in Chrome or the Mac app to use it.</string>
     <string name="cant_hear_tone">Can't Hear the Tone</string>
-    <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call.</string>
+    <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call. Take out any earphones. If it still can't hear itself, its speaker or mic may be faulty.</string>
     <string name="stopped_listening">Wave Stopped Listening</string>
     <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
     <string name="try_again">Try Again</string>

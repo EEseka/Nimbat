@@ -3,6 +3,7 @@ package com.eeseka.nimbat.sound
 import assertk.assertThat
 import assertk.assertions.isCloseTo
 import assertk.assertions.isEqualTo
+import assertk.assertions.isLessThan
 import kotlin.math.abs
 import kotlin.test.Test
 
@@ -24,5 +25,14 @@ class BeepsTest {
 
         assertThat(beep.size).isEqualTo(sampleCountFor(HEARING_BEEP_SECONDS))
         assertThat(beep.maxOf { abs(it) }).isCloseTo(1f, 0.01f)
+    }
+
+    @Test
+    fun `a hearing beep starts and ends gently so it can't tick`() {
+        val beep = hearingBeep(frequencyHz = 20_000.0)
+        val firstTenMs = sampleCountFor(0.01)
+
+        assertThat((0 until firstTenMs).maxOf { abs(beep[it]) }).isLessThan(0.1f)
+        assertThat((beep.size - firstTenMs until beep.size).maxOf { abs(beep[it]) }).isLessThan(0.1f)
     }
 }

@@ -3,8 +3,8 @@
     <string name="back">Back</string>
 
     <string name="hero_title">See Your Breathing</string>
-    <string name="hero_body">Set your device on a desk within arm's reach, speaker toward you. Tap Start and sit still, hands in your lap, to see your breaths a minute live.</string>
-    <string name="hero_body_upright">Sit facing your computer within arm's reach, click Start and keep still, hands in your lap. Your breathing shows up live, with your breaths a minute.</string>
+    <string name="hero_body">Breathe follows your chest rising and falling, not the air from your mouth. Set your device on a desk within arm's reach, speaker toward your chest. Tap Start and sit still, hands in your lap, to see your breaths a minute live.</string>
+    <string name="hero_body_upright">Breathe follows your chest rising and falling, not the air from your mouth. Sit facing your computer within arm's reach, click Start and keep still, hands in your lap. Your breathing shows up live, with your breaths a minute.</string>
     <string name="not_a_medical_device">Not a medical device.</string>
 
     <string name="start">Start</string>
@@ -26,7 +26,7 @@
     <string name="not_in_safari">Not in Safari on Mac</string>
     <string name="not_in_safari_message">Safari on Mac can't reliably hear its own tone, so Breathe can't follow your chest here. Open Nimbat in Chrome or the Mac app to use it.</string>
     <string name="cant_hear_tone">Can't Hear the Tone</string>
-    <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call.</string>
+    <string name="cant_hear_tone_message">Turn the device volume up, keep the speaker and mic uncovered, switch off voice isolation if your mic has it, and close anything else using the mic, like dictation or a call. Take out any earphones. If it still can't hear itself, its speaker or mic may be faulty.</string>
     <string name="stopped_listening">Breathe Stopped Listening</string>
     <string name="stopped_listening_message">Something interrupted the sound. Give it another go.</string>
     <string name="measure_too_short">Too short to count. Sit still for at least half a minute.</string>

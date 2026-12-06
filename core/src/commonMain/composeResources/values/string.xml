@@ -6,6 +6,7 @@
     <string name="audio_error_microphone_unavailable">Nimbat couldn't use the microphone. Check that it's allowed and not busy in another app.</string>
     <string name="audio_error_speaker_unavailable">Nimbat couldn't play sound through the speaker.</string>
     <string name="audio_error_sample_rate_unsupported">This device's audio doesn't run at 48,000 samples a second, which Nimbat needs.</string>
+    <string name="audio_error_sample_rate_unsupported_web">This browser can't run the mic at 48,000 samples a second, which Nimbat needs. Try Chrome or Edge.</string>
 
     <string name="device_name">Device name</string>
     <string name="device_name_placeholder">My device</string>

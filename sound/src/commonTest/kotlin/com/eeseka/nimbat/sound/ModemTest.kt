@@ -5,7 +5,9 @@ import assertk.assertions.isBetween
 import assertk.assertions.isCloseTo
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
+import assertk.assertions.isGreaterThan
 import assertk.assertions.isInstanceOf
+import kotlin.math.abs
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -64,13 +66,14 @@ class ModemTest {
     }
 
     @Test
-    fun `every symbol fades to silence at its edges so tone changes don't tick`() {
+    fun `the volume holds steady from one symbol to the next so the speaker can't buzz`() {
         val sound = transmit(joinCode)
 
-        (0..54).forEach { boundary ->
+        assertThat(sound[DATA_START]).isCloseTo(0f, 0.001f)
+        assertThat(sound.last()).isCloseTo(0f, 0.01f)
+        (1 until (sound.size - DATA_START) / SYMBOL_SIZE).forEach { boundary ->
             val at = DATA_START + boundary * SYMBOL_SIZE
-            if (at < sound.size) assertThat(sound[at]).isCloseTo(0f, 0.001f)
-            assertThat(sound[at - 1]).isCloseTo(0f, 0.01f)
+            assertThat((at - 8 until at + 8).maxOf { abs(sound[it]) }).isGreaterThan(0.9f)
         }
     }
 

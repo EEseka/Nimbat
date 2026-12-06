@@ -13,8 +13,20 @@ body {
     background-color: #FFF7FD;
 }
 
+#outdated {
+    max-width: 320px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    font: 16px/1.5 -apple-system, system-ui, sans-serif;
+    color: #201924;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background-color: #17111C;
+    }
+
+    #outdated {
+        color: #EBDEEF;
     }
 }

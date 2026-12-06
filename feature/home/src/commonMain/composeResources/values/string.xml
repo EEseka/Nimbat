@@ -20,7 +20,7 @@
     <string name="beam_description">Send a note or link through the air.</string>
 
     <string name="hearing_trouble">Hearing Trouble</string>
-    <string name="hearing_trouble_message">This device couldn't hear itself last time. Turn the device volume up, switch off voice isolation if your mic has it, close anything else using the mic, like dictation or a call, and try somewhere quieter.</string>
+    <string name="hearing_trouble_message">This device couldn't hear itself last time. Turn the device volume up, switch off voice isolation if your mic has it, close anything else using the mic, like dictation or a call, and try somewhere quieter. Take out any earphones. If it still can't hear itself, its speaker or mic may be faulty.</string>
     <string name="check_again">Check Again</string>
     <string name="listening">Listening…</string>
 </resources>

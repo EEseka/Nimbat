@@ -48,7 +48,14 @@ import platform.AVFAudio.AVAudioSessionInterruptionNotification
 import platform.AVFAudio.AVAudioSessionInterruptionTypeEnded
 import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
 import platform.AVFAudio.AVAudioSessionModeMeasurement
+import platform.AVFAudio.AVAudioSessionPortBuiltInMic
+import platform.AVFAudio.AVAudioSessionPortBuiltInSpeaker
+import platform.AVFAudio.AVAudioSessionPortDescription
+import platform.AVFAudio.AVAudioSessionPortOverrideSpeaker
+import platform.AVFAudio.AVAudioSessionRouteChangeNotification
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
+import platform.AVFAudio.availableInputs
+import platform.AVFAudio.currentRoute
 import platform.AVFAudio.setActive
 import platform.AVFAudio.setPreferredSampleRate
 import platform.Foundation.NSError
@@ -209,6 +216,7 @@ actual class NativeAudioEngine(
         if (engine.running) return true
         // An interruption deactivates the session
         if (!attempt { error -> AVAudioSession.sharedInstance().setActive(true, error) }) return false
+        keepToBuiltInAudio()
         engine.prepare()
         return attempt { error -> engine.startAndReturnError(error) }
     }
@@ -232,6 +240,24 @@ actual class NativeAudioEngine(
         center.addObserverForName(AVAudioEngineConfigurationChangeNotification, `object` = engine, queue = null) { _ ->
             scope.launch { resumeAfterStop() }
         }
+        center.addObserverForName(AVAudioSessionRouteChangeNotification, `object` = null, queue = null) { _ ->
+            scope.launch { if (activeUses > 0) keepToBuiltInAudio() }
+        }
+    }
+
+    private fun keepToBuiltInAudio() {
+        val session = AVAudioSession.sharedInstance()
+        val builtInMic = session.availableInputs
+            ?.filterIsInstance<AVAudioSessionPortDescription>()
+            ?.firstOrNull { it.portType == AVAudioSessionPortBuiltInMic }
+        if (builtInMic != null && session.preferredInput?.portType != AVAudioSessionPortBuiltInMic) {
+            attempt { error -> session.setPreferredInput(builtInMic, error) }
+        }
+        val isOnSpeaker = session.currentRoute.outputs.any {
+            (it as? AVAudioSessionPortDescription)?.portType == AVAudioSessionPortBuiltInSpeaker
+        }
+        if (isOnSpeaker) return
+        attempt { error -> session.overrideOutputAudioPort(AVAudioSessionPortOverrideSpeaker, error) }
     }
 
     private fun resumeAfterStop() {

@@ -59,7 +59,8 @@ actual class NativeAudioEngine(
         }
         val capture = try {
             startCapture(audioContext, stream, BLOCK_SIZE) { block ->
-                trySend(FloatArray(jsLength(block)) { jsFloatAt(block, it) })
+                // Safari can leave the mic muted after the tab was hidden; dropping its silence lets the stall check reopen it
+                if (isLive(stream)) trySend(FloatArray(jsLength(block)) { jsFloatAt(block, it) })
             }
         } catch (_: JsException) {
             // Firefox can't connect a mic running at a different rate from the context
@@ -206,6 +207,9 @@ private fun stopCapture(capture: JsAny): Unit = js(
         capture.stream.getTracks().forEach((track) => track.stop());
     }"""
 )
+
+private fun isLive(stream: JsAny): Boolean =
+    js("stream.getAudioTracks().some((track) => track.readyState === 'live' && !track.muted)")
 
 private fun stopStream(stream: JsAny): Unit = js("{ stream.getTracks().forEach((track) => track.stop()); }")
 

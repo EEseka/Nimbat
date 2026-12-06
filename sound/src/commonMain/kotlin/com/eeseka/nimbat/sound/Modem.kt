@@ -30,8 +30,7 @@ private const val FIRST_SLOT = 747
 
 private const val SLOT_STEP = 2 // ≈ 47 Hz, so 32 tones fit in 17.5–19.0 kHz
 
-/** 5 ms, so tone changes don't tick. */
-private const val SYMBOL_FADE_SIZE = 240
+private const val TONES_FADE_SIZE = 240 // 5 ms
 
 /** A chirp not followed by these is a false start. */
 private val SYNC = byteArrayOf(0x5A, 0xC3.toByte())
@@ -82,14 +81,17 @@ internal fun readTail(recording: FloatArray, start: Int): ByteArray? {
     return reedSolomonDecode(heard, TAIL_CHECK_BYTES)?.copyOfRange(0, TAIL_BYTES)
 }
 
-/** Banks alternate, so a short echo lands in the bank not being read. */
+/**
+ * Banks alternate, so a short echo lands in the bank not being read.
+ * Only the run's ends fade, since a dip every symbol is a flutter a speaker turns into an audible buzz.
+ */
 private fun tones(nibbles: List<Int>): FloatArray {
     val samples = FloatArray(nibbles.size * SYMBOL_SIZE)
     nibbles.forEachIndexed { symbol, nibble ->
-        val tone = loopingTone(cycles = slotFor(symbol, nibble), sampleCount = SYMBOL_SIZE)
-        fadeEdges(samples = tone, fadeSamples = SYMBOL_FADE_SIZE)
-        tone.copyInto(samples, destinationOffset = symbol * SYMBOL_SIZE)
+        loopingTone(cycles = slotFor(symbol, nibble), sampleCount = SYMBOL_SIZE)
+            .copyInto(samples, destinationOffset = symbol * SYMBOL_SIZE)
     }
+    fadeEdges(samples = samples, fadeSamples = TONES_FADE_SIZE)
     return samples
 }
 
