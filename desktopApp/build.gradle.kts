@@ -4,7 +4,10 @@ plugins {
     alias(libs.plugins.kotlinJvm)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.conveyor)
 }
+
+version = libs.versions.app.versionName.get()
 
 compose.desktop {
     application {

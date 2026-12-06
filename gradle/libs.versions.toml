@@ -35,6 +35,7 @@ iconsLucideCmp = "2.2.1"
 calf = "0.14.0"
 buildkonfig = "0.24.1"
 jna = "5.19.1"
+conveyor = "2.0"
 
 # Testing
 assertk = "0.28.1"
@@ -111,6 +112,7 @@ kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", versio
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room3", version.ref = "room" }
+conveyor = { id = "dev.hydraulic.conveyor", version.ref = "conveyor" }
 
 [bundles]
 koin-common = [
