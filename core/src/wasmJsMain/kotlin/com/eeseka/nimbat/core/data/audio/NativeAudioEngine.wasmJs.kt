@@ -34,6 +34,10 @@ actual class NativeAudioEngine(
     private var context: JsAny? = null
     private var isCaptureLoaded = false
 
+    /** Safari can leave a context deaf after its tab was hidden, and only a new one hears again. */
+    private var isContextDeaf = false
+    private var soundsPlaying = 0
+
     actual override fun microphone(): Flow<FloatArray> = callbackFlow {
         // Mic first: browsers start audio more readily once a mic is live
         val stream = try {
@@ -41,33 +45,38 @@ actual class NativeAudioEngine(
         } catch (_: JsException) {
             throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
         }
-        val audioContext = when (val started = startContext()) {
-            is Result.Failure -> {
-                stopStream(stream)
-                throw AudioErrorException(started.error)
+        var capture: JsAny? = null
+        var isHeard = false
+        try {
+            val audioContext = when (val started = startContext()) {
+                is Result.Failure -> throw AudioErrorException(started.error)
+                is Result.Success -> started.data
             }
-            is Result.Success -> started.data
-        }
-        if (!isCaptureLoaded) {
-            try {
-                loadCapture(audioContext).await<JsAny?>()
-                isCaptureLoaded = true
+            if (!isCaptureLoaded) {
+                try {
+                    loadCapture(audioContext).await<JsAny?>()
+                    isCaptureLoaded = true
+                } catch (_: JsException) {
+                    throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
+                }
+            }
+            capture = try {
+                startCapture(audioContext, stream, BLOCK_SIZE) { block ->
+                    // Safari can leave the mic muted after the tab was hidden; dropping its silence lets the stall check reopen it
+                    if (isLive(stream)) {
+                        isHeard = true
+                        trySend(FloatArray(jsLength(block)) { jsFloatAt(block, it) })
+                    }
+                }
             } catch (_: JsException) {
-                stopStream(stream)
-                throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
+                // Firefox can't connect a mic running at a different rate from the context
+                throw AudioErrorException(AudioError.SAMPLE_RATE_UNSUPPORTED)
             }
+            awaitClose()
+        } finally {
+            capture?.let(::stopCapture) ?: stopStream(stream)
+            if (!isHeard) isContextDeaf = true
         }
-        val capture = try {
-            startCapture(audioContext, stream, BLOCK_SIZE) { block ->
-                // Safari can leave the mic muted after the tab was hidden; dropping its silence lets the stall check reopen it
-                if (isLive(stream)) trySend(FloatArray(jsLength(block)) { jsFloatAt(block, it) })
-            }
-        } catch (_: JsException) {
-            // Firefox can't connect a mic running at a different rate from the context
-            stopStream(stream)
-            throw AudioErrorException(AudioError.SAMPLE_RATE_UNSUPPORTED)
-        }
-        awaitClose { stopCapture(capture) }
     }
 
     actual override suspend fun play(samples: FloatArray): EmptyResult<AudioError> =
@@ -82,6 +91,7 @@ actual class NativeAudioEngine(
             is Result.Success -> started.data
         }
         val source = startSource(audioContext, samples, loop = false)
+        soundsPlaying++
         try {
             // A suspended context never fires "ended"
             val longestWait = (samples.size * 1_000L / SAMPLE_RATE + 1_000).milliseconds
@@ -92,6 +102,7 @@ actual class NativeAudioEngine(
             }
         } finally {
             stopSource(source, LOOP_FADE_SECONDS) // only audible if cancelled mid-sound
+            soundsPlaying--
         }
         return Result.Success(Unit)
     }
@@ -102,15 +113,23 @@ actual class NativeAudioEngine(
             is Result.Success -> started.data
         }
         val source = startSource(audioContext, samples, loop = true)
+        soundsPlaying++
         try {
             awaitCancellation()
         } finally {
             stopSource(source, LOOP_FADE_SECONDS)
+            soundsPlaying--
         }
     }
 
     /** Browsers keep the context paused until a tap, so it's resumed on every use. */
     private suspend fun startContext(): Result<JsAny, AudioError> {
+        if (isContextDeaf && soundsPlaying == 0) {
+            context?.let(::closeContext)
+            context = null
+            isCaptureLoaded = false
+            isContextDeaf = false
+        }
         val audioContext = context ?: try {
             createAudioContext(SAMPLE_RATE).also { context = it }
         } catch (_: JsException) {
@@ -148,6 +167,8 @@ private fun createAudioContext(sampleRate: Int): JsAny = js(
 private fun jsSampleRate(audioContext: JsAny): Int = js("audioContext.sampleRate")
 
 private fun resumeContext(audioContext: JsAny): Promise<JsAny?> = js("audioContext.resume()")
+
+private fun closeContext(audioContext: JsAny): Unit = js("{ audioContext.close().catch(() => {}); }")
 
 // These filters treat the high tones as noise
 private fun openMicrophone(): Promise<JsAny> = js(

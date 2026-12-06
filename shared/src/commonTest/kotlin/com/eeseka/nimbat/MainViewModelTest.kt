@@ -1,6 +1,5 @@
 package com.eeseka.nimbat
 
-import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
@@ -90,32 +89,46 @@ class MainViewModelTest {
     }
 
     @Test
-    fun `earphones already in at launch are flagged`() = runTest {
+    fun `earphones already in at launch show the warning`() = runTest {
         headphoneMonitor.isConnected.value = true
 
         val viewModel = createViewModel()
 
-        viewModel.events.test {
-            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
-        }
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isTrue()
     }
 
     @Test
-    fun `plugging earphones in is flagged once until they come out`() = runTest {
+    fun `plugging earphones in shows the warning`() = runTest {
+        val viewModel = createViewModel()
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isFalse()
+
+        headphoneMonitor.isConnected.value = true
+
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isTrue()
+    }
+
+    @Test
+    fun `taking the earphones out hides the warning`() = runTest {
+        headphoneMonitor.isConnected.value = true
         val viewModel = createViewModel()
 
-        viewModel.events.test {
-            expectNoEvents()
+        headphoneMonitor.isConnected.value = false
 
-            headphoneMonitor.isConnected.value = true
-            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isFalse()
+    }
 
-            headphoneMonitor.isConnected.value = false
-            expectNoEvents()
+    @Test
+    fun `a dismissed warning stays away until the earphones are plugged in again`() = runTest {
+        headphoneMonitor.isConnected.value = true
+        val viewModel = createViewModel()
 
-            headphoneMonitor.isConnected.value = true
-            assertThat(awaitItem()).isEqualTo(MainEvent.HeadphonesConnected)
-        }
+        viewModel.onAction(MainAction.OnHeadphonesWarningDismissed)
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isFalse()
+
+        headphoneMonitor.isConnected.value = false
+        headphoneMonitor.isConnected.value = true
+
+        assertThat(viewModel.state.value.isHeadphonesWarningVisible).isTrue()
     }
 
     private fun TestScope.createViewModel(): MainViewModel {

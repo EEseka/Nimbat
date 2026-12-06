@@ -17,8 +17,8 @@ fun NimbatDialog(
     message: String,
     confirmText: String,
     onConfirm: () -> Unit,
-    dismissText: String,
     modifier: Modifier = Modifier,
+    dismissText: String? = null,
     onDismiss: (() -> Unit)? = null,
     isDestructive: Boolean = false,
 ) {
@@ -53,17 +53,19 @@ fun NimbatDialog(
                 )
             }
         },
-        materialDismissButton = {
-            TextButton(
-                onClick = {
-                    onDismiss?.invoke()
-                    onDismissRequest()
+        materialDismissButton = dismissText?.let { text ->
+            {
+                TextButton(
+                    onClick = {
+                        onDismiss?.invoke()
+                        onDismissRequest()
+                    }
+                ) {
+                    NimbatText(
+                        text = text,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-            ) {
-                NimbatText(
-                    text = dismissText,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
         }
     )

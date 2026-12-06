@@ -7,5 +7,6 @@ data class MainState(
     val hasSeenOnboarding: Boolean = false,
     val theme: AppTheme = AppTheme.SYSTEM,
     val isPureBlackEnabled: Boolean = false,
-    val areHapticsEnabled: Boolean = true
+    val areHapticsEnabled: Boolean = true,
+    val isHeadphonesWarningVisible: Boolean = false
 )
