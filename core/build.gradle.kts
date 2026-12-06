@@ -61,7 +61,7 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.sqlite.web)
-            implementation(npm("nimbat-sqlite-worker", layout.projectDirectory.dir("sqlite-worker").asFile))
+            npm("nimbat-sqlite-worker", layout.projectDirectory.dir("sqlite-worker").asFile)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)

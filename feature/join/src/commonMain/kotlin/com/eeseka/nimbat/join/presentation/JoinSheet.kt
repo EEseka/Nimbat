@@ -13,8 +13,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -102,12 +104,16 @@ fun JoinSheet(
         onAction(JoinAction.OnMicrophonePermissionResolved(permissionState))
     }
 
+    val codeFocusRequester = remember { FocusRequester() }
+
     NimbatAdaptiveSheet(
         onDismissRequest = onDismissRequest,
-        modifier = modifier
+        modifier = modifier,
+        initialFocusRequester = codeFocusRequester.takeIf { state.microphonePermission == PermissionState.GRANTED }
     ) {
         JoinSheetContent(
             state = state,
+            codeFocusRequester = codeFocusRequester,
             onAction = onAction
         )
     }
@@ -116,6 +122,7 @@ fun JoinSheet(
 @Composable
 private fun JoinSheetContent(
     state: JoinState,
+    codeFocusRequester: FocusRequester,
     onAction: (JoinAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -163,6 +170,7 @@ private fun JoinSheetContent(
             CodeField(
                 state = state.codeState,
                 enabled = state.status != JoinStatus.CONNECTED,
+                focusRequester = codeFocusRequester,
                 modifier = Modifier
                     .widthIn(max = 240.dp)
                     .fillMaxWidth()
@@ -205,6 +213,7 @@ private fun JoinSheetContentPreview() {
                 status = JoinStatus.LISTENING,
                 microphonePermission = PermissionState.GRANTED
             ),
+            codeFocusRequester = remember { FocusRequester() },
             onAction = {},
             modifier = Modifier.background(MaterialTheme.colorScheme.surface)
         )

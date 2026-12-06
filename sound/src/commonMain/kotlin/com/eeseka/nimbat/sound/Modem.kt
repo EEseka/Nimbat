@@ -1,5 +1,9 @@
 package com.eeseka.nimbat.sound
 
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
 const val SYMBOL_SIZE = 2_048 // ≈ 43 ms, one tone carrying 4 bits
 
 private const val CHECK_BYTES = 16 // Repairs up to 8 wrong bytes
@@ -30,7 +34,9 @@ private const val FIRST_SLOT = 747
 
 private const val SLOT_STEP = 2 // ≈ 47 Hz, so 32 tones fit in 17.5–19.0 kHz
 
-private const val TONES_FADE_SIZE = 240 // 5 ms
+private const val TONES_FADE_SIZE = 960 // 20 ms
+
+private const val GLIDE_SIZE = 480 // 10 ms
 
 /** A chirp not followed by these is a false start. */
 private val SYNC = byteArrayOf(0x5A, 0xC3.toByte())
@@ -83,17 +89,38 @@ internal fun readTail(recording: FloatArray, start: Int): ByteArray? {
 
 /**
  * Banks alternate, so a short echo lands in the bank not being read.
- * Only the run's ends fade, since a dip every symbol is a flutter a speaker turns into an audible buzz.
+ * Each tone slides into the next and only the run's ends fade: a jump or a dip every symbol is a burst people hear.
  */
 private fun tones(nibbles: List<Int>): FloatArray {
-    val samples = FloatArray(nibbles.size * SYMBOL_SIZE)
-    nibbles.forEachIndexed { symbol, nibble ->
-        loopingTone(cycles = slotFor(symbol, nibble), sampleCount = SYMBOL_SIZE)
-            .copyInto(samples, destinationOffset = symbol * SYMBOL_SIZE)
+    val frequencies = nibbles.mapIndexed { symbol, nibble ->
+        slotFor(symbol, nibble).toDouble() * SAMPLE_RATE / SYMBOL_SIZE
+    }
+    val samples = FloatArray(frequencies.size * SYMBOL_SIZE)
+    var angle = 0.0
+    for (n in samples.indices) {
+        samples[n] = sin(angle).toFloat()
+        angle = (angle + 2 * PI * frequencyAt(frequencies, n) / SAMPLE_RATE) % (2 * PI)
     }
     fadeEdges(samples = samples, fadeSamples = TONES_FADE_SIZE)
     return samples
 }
+
+/** Centred on each boundary between symbols, along the Hann curve. */
+private fun frequencyAt(frequencies: List<Double>, n: Int): Double {
+    val symbol = n / SYMBOL_SIZE
+    val intoSymbol = n % SYMBOL_SIZE
+    val halfGlide = GLIDE_SIZE / 2
+    return when {
+        symbol > 0 && intoSymbol < halfGlide ->
+            glide(frequencies[symbol - 1], frequencies[symbol], step = intoSymbol + halfGlide)
+        symbol < frequencies.lastIndex && intoSymbol >= SYMBOL_SIZE - halfGlide ->
+            glide(frequencies[symbol], frequencies[symbol + 1], step = intoSymbol - (SYMBOL_SIZE - halfGlide))
+        else -> frequencies[symbol]
+    }
+}
+
+private fun glide(fromHz: Double, toHz: Double, step: Int): Double =
+    fromHz + (toHz - fromHz) * (0.5 - 0.5 * cos(PI * step / GLIDE_SIZE))
 
 /** Positions count samples since it started listening. */
 class MessageListener {

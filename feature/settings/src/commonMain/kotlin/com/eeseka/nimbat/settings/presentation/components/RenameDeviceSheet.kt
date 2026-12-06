@@ -25,7 +25,6 @@ import com.eeseka.nimbat.core.designSystem.components.util.AppHaptic
 import com.eeseka.nimbat.core.designSystem.components.util.rememberAppHaptic
 import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
 import com.eeseka.nimbat.core.presentation.device.components.DeviceNameField
-import com.eeseka.nimbat.core.presentation.util.FocusOnOpenEffect
 import com.eeseka.nimbat.core.presentation.util.clearFocusOnTap
 import nimbat.feature.settings.generated.resources.Res
 import nimbat.feature.settings.generated.resources.rename_device
@@ -42,12 +41,15 @@ fun RenameDeviceSheet(
     onSaveClick: () -> Unit,
     onDismissRequest: () -> Unit
 ) {
-    NimbatAdaptiveSheet(onDismissRequest = onDismissRequest) {
+    val focusRequester = remember { FocusRequester() }
+
+    NimbatAdaptiveSheet(onDismissRequest = onDismissRequest, initialFocusRequester = focusRequester) {
         RenameDeviceSheetContent(
             nameState = nameState,
             deviceIcon = deviceIcon,
             errorMessage = errorMessage,
             isSaving = isSaving,
+            focusRequester = focusRequester,
             onSaveClick = onSaveClick
         )
     }
@@ -59,13 +61,11 @@ private fun RenameDeviceSheetContent(
     deviceIcon: ImageVector,
     errorMessage: String?,
     isSaving: Boolean,
+    focusRequester: FocusRequester,
     onSaveClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val hapticFeedback = rememberAppHaptic()
-    val focusRequester = remember { FocusRequester() }
-
-    FocusOnOpenEffect(focusRequester)
 
     Column(
         modifier = modifier
@@ -119,6 +119,7 @@ private fun RenameDeviceSheetContentPreview() {
             deviceIcon = Lucide.Smartphone,
             errorMessage = null,
             isSaving = false,
+            focusRequester = remember { FocusRequester() },
             onSaveClick = {},
             modifier = Modifier.background(MaterialTheme.colorScheme.surface)
         )

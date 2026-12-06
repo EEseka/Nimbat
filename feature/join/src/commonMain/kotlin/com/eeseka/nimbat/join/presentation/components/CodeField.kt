@@ -17,7 +17,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eeseka.nimbat.core.designSystem.components.textfields.NimbatTextField
 import com.eeseka.nimbat.core.designSystem.theme.NimbatTheme
-import com.eeseka.nimbat.core.presentation.util.FocusOnOpenEffect
 import com.eeseka.nimbat.join.presentation.util.codeInput
 import com.eeseka.nimbat.join.presentation.util.codeOutput
 import nimbat.feature.join.generated.resources.Res
@@ -29,12 +28,10 @@ import org.jetbrains.compose.resources.stringResource
 fun CodeField(
     state: TextFieldState,
     enabled: Boolean,
+    focusRequester: FocusRequester,
     modifier: Modifier = Modifier
 ) {
-    val focusRequester = remember { FocusRequester() }
     val codeLabel = stringResource(Res.string.code)
-
-    FocusOnOpenEffect(focusRequester)
 
     NimbatTextField(
         state = state,
@@ -57,6 +54,6 @@ fun CodeField(
 @Composable
 private fun CodeFieldPreview() {
     NimbatTheme {
-        CodeField(state = TextFieldState("48"), enabled = true)
+        CodeField(state = TextFieldState("48"), enabled = true, focusRequester = remember { FocusRequester() })
     }
 }

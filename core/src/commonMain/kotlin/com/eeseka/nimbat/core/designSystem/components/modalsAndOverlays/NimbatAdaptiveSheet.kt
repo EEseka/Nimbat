@@ -12,12 +12,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.eeseka.nimbat.core.domain.util.PlatformUtils
 import com.eeseka.nimbat.core.presentation.util.currentDeviceConfiguration
+import kotlinx.coroutines.flow.first
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -26,9 +31,11 @@ fun NimbatAdaptiveSheet(
     modifier: Modifier = Modifier,
     skipBottomSheetPartiallyExpanded: Boolean = true,
     isDismissibleByGesture: Boolean = true,
+    initialFocusRequester: FocusRequester? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val configuration = currentDeviceConfiguration()
+    val focusRequester = initialFocusRequester?.takeUnless { PlatformUtils.isWeb() && !PlatformUtils.isComputer() }
 
     if (configuration.isMobile) {
         val sheetState = rememberBottomSheetState(
@@ -39,6 +46,13 @@ fun NimbatAdaptiveSheet(
                 setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded)
             }
         )
+
+        if (focusRequester != null) {
+            LaunchedEffect(sheetState, focusRequester) {
+                snapshotFlow { sheetState.currentValue }.first { it != SheetValue.Hidden }
+                focusRequester.requestFocus()
+            }
+        }
 
         NimbatBottomSheet(
             onDismissRequest = onDismissRequest,
@@ -60,6 +74,10 @@ fun NimbatAdaptiveSheet(
                 dismissOnClickOutside = isDismissibleByGesture
             )
         ) {
+            if (focusRequester != null) {
+                LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
+            }
+
             Box(
                 modifier = modifier
                     .widthIn(max = 480.dp)
