@@ -40,11 +40,7 @@ actual class NativeAudioEngine(
 
     actual override fun microphone(): Flow<FloatArray> = callbackFlow {
         // Mic first: browsers start audio more readily once a mic is live
-        val stream = try {
-            openMicrophone().await()
-        } catch (_: JsException) {
-            throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
-        }
+        val stream = openMicrophone().await<JsAny?>() ?: throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
         var capture: JsAny? = null
         var isHeard = false
         try {
@@ -53,12 +49,10 @@ actual class NativeAudioEngine(
                 is Result.Success -> started.data
             }
             if (!isCaptureLoaded) {
-                try {
-                    loadCapture(audioContext).await<JsAny?>()
-                    isCaptureLoaded = true
-                } catch (_: JsException) {
+                if (!loadCapture(audioContext).await<JsBoolean>().toBoolean()) {
                     throw AudioErrorException(AudioError.MICROPHONE_UNAVAILABLE)
                 }
+                isCaptureLoaded = true
             }
             capture = try {
                 startCapture(audioContext, stream, BLOCK_SIZE) { block ->
@@ -136,7 +130,7 @@ actual class NativeAudioEngine(
             return Result.Failure(AudioError.SAMPLE_RATE_UNSUPPORTED)
         }
         if (jsSampleRate(audioContext) != SAMPLE_RATE) return Result.Failure(AudioError.SAMPLE_RATE_UNSUPPORTED)
-        resumeContext(audioContext).await()
+        resumeContext(audioContext).await<JsAny?>()
         return Result.Success(audioContext)
     }
 
@@ -166,17 +160,18 @@ private fun createAudioContext(sampleRate: Int): JsAny = js(
 
 private fun jsSampleRate(audioContext: JsAny): Int = js("audioContext.sampleRate")
 
-private fun resumeContext(audioContext: JsAny): Promise<JsAny?> = js("audioContext.resume()")
+// These promises never reject: await turns a rejection into a plain Exception, which no JsException catch sees
+private fun resumeContext(audioContext: JsAny): Promise<JsAny?> = js("audioContext.resume().catch(() => null)")
 
 private fun closeContext(audioContext: JsAny): Unit = js("{ audioContext.close().catch(() => {}); }")
 
 // These filters treat the high tones as noise
-private fun openMicrophone(): Promise<JsAny> = js(
-    "navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } })"
+private fun openMicrophone(): Promise<JsAny?> = js(
+    "navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).catch(() => null)"
 )
 
 // Runs on the audio thread, so a busy UI can't drop samples
-private fun loadCapture(audioContext: JsAny): Promise<JsAny?> = js(
+private fun loadCapture(audioContext: JsAny): Promise<JsBoolean> = js(
     """{
         const code = `
             class NimbatCapture extends AudioWorkletProcessor {
@@ -204,7 +199,7 @@ private fun loadCapture(audioContext: JsAny): Promise<JsAny?> = js(
             registerProcessor('nimbat-capture', NimbatCapture);
         `;
         const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
-        return audioContext.audioWorklet.addModule(url).finally(() => URL.revokeObjectURL(url));
+        return audioContext.audioWorklet.addModule(url).then(() => true, () => false).finally(() => URL.revokeObjectURL(url));
     }"""
 )
 
