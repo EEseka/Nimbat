@@ -149,6 +149,20 @@ class GuardViewModelTest {
     }
 
     @Test
+    fun `stopping while someone is still moving logs their movement`() = guardTest { viewModel ->
+        audioEngine.heard = inOrder(still(blocks = 20), walking(speed = 1.2, blocks = 12))
+        audioEngine.background = walking(speed = 1.2, blocks = 1).single()
+        viewModel.onAction(GuardAction.OnModeSelected(GuardMode.SILENT))
+        viewModel.onAction(GuardAction.OnStartClick)
+        advanceTimeBy(COUNTDOWN + 1.seconds)
+
+        viewModel.onAction(GuardAction.OnStopClick)
+
+        assertThat(guardStorage.sessions.first().single().entries.map { it.kind })
+            .containsExactly(GuardLogEntryKind.MOVEMENT)
+    }
+
+    @Test
     fun `turning the alarm off stops guarding`() = guardTest { viewModel ->
         audioEngine.heard = inOrder(still(blocks = 20), walking(speed = 1.2, blocks = 12))
         viewModel.onAction(GuardAction.OnStartClick)

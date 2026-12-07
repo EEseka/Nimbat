@@ -31,7 +31,11 @@ Tap a platform for its install steps. The essay for the Kotlin Multiplatform Con
 
 ---
 
-<!-- Screencast link and screenshots go here. -->
+## Screencast
+
+[![Watch the Nimbat screencast on YouTube](https://img.youtube.com/vi/H_B3hxi8sio/hqdefault.jpg)](https://youtu.be/H_B3hxi8sio)
+
+Nimbat's features on real devices, in under five minutes: [watch on YouTube](https://youtu.be/H_B3hxi8sio).
 
 ## What it does
 

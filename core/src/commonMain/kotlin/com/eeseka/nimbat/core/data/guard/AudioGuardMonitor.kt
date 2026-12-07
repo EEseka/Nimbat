@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -164,6 +165,7 @@ class AudioGuardMonitor(
         var toneLostAt: TimeMark? = null
         var toneLostAtMillis = 0L
         var hasLoggedToneLost = false
+        var openMovement: Movement? = null
 
         movementSensor.readings(range)
             .takeWhile { reading ->
@@ -205,9 +207,15 @@ class AudioGuardMonitor(
                                 _status.update { it.copy(movementCount = it.movementCount + 1) }
                             }
                             reading.endedMovement?.let { guardStorage.addEntry(sessionId, movementEntry(it)) }
+                            openMovement = reading.movementSoFar
                         }
                         !isDone(reading)
                     }
+                }
+            }
+            .onCompletion {
+                openMovement?.let { movement ->
+                    withContext(NonCancellable) { guardStorage.addEntry(sessionId, movementEntry(movement)) }
                 }
             }
             .collect()

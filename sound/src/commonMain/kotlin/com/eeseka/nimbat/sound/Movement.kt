@@ -66,14 +66,16 @@ sealed interface WatchReading {
     data class Calibrating(val progress: Float, override val isToneClear: Boolean) : WatchReading
 
     /**
-     * [riseDb] is how far the louder echo stands above the still room. [isMoving] holds while a movement lasts;
-     * [hasMovementStarted] is set on its first reading and [endedMovement] once a second of quiet has ended it.
+     * [riseDb] is how far the louder echo stands above the still room. [isMoving] holds while a movement lasts, with
+     * [movementSoFar] as it stands; [hasMovementStarted] is set on its first reading and [endedMovement] once a
+     * second of quiet has ended it.
      */
     data class Watching(
         val riseDb: Double,
         val isMoving: Boolean,
         val hasMovementStarted: Boolean,
         val endedMovement: Movement?,
+        val movementSoFar: Movement?,
         override val isToneClear: Boolean,
     ) : WatchReading
 }
@@ -125,7 +127,9 @@ class MovementDetector(range: WatchRange) {
         if (readingIndex - current.startIndex > LONG_MOVEMENT_READINGS && isToneClear) {
             room.drift(motion, towardRiseDb, awayRiseDb)
         }
-        if (quietInARow < END_QUIET_READINGS) return watching(riseDb, isToneHeard, isMoving = true)
+        if (quietInARow < END_QUIET_READINGS) {
+            return watching(riseDb, isToneHeard, movementSoFar = current.toMovement())
+        }
 
         movement = null
         recentActivity.clear()
@@ -142,23 +146,25 @@ class MovementDetector(range: WatchRange) {
         if (recentActivity.count { it } < CONFIRM_READINGS) return watching(riseDb, isToneHeard)
 
         val readingsSinceFirstActive = recentActivity.size - 1 - recentActivity.indexOf(true)
-        movement = MovementInProgress(startIndex = readingIndex - readingsSinceFirstActive).apply {
+        val started = MovementInProgress(startIndex = readingIndex - readingsSinceFirstActive).apply {
             add(towardRiseDb, awayRiseDb, riseDb, isActive, readingIndex)
         }
-        return watching(riseDb, isToneHeard, isMoving = true, hasMovementStarted = true)
+        movement = started
+        return watching(riseDb, isToneHeard, hasMovementStarted = true, movementSoFar = started.toMovement())
     }
 
     private fun watching(
         riseDb: Double,
         isToneHeard: Boolean,
-        isMoving: Boolean = false,
         hasMovementStarted: Boolean = false,
-        endedMovement: Movement? = null
+        endedMovement: Movement? = null,
+        movementSoFar: Movement? = null
     ): WatchReading = WatchReading.Watching(
         riseDb = riseDb,
-        isMoving = isMoving,
+        isMoving = movementSoFar != null,
         hasMovementStarted = hasMovementStarted,
         endedMovement = endedMovement,
+        movementSoFar = movementSoFar,
         isToneClear = isToneHeard
     )
 
