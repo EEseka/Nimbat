@@ -22,6 +22,10 @@ buildkonfig {
 }
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+
     android {
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) {

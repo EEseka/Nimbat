@@ -65,7 +65,7 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 jetbrains-compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation" }
 compose-navigationevent = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "composeNavigationEvent" }
 
-# DataStore (Settings, -core for web)
+# DataStore (settings and small saved values, -core for web)
 datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
 
 # Room (bundled SQLite natively, a web worker on the web)
@@ -91,7 +91,7 @@ icons-lucide-cmp = { module = "com.composables:icons-lucide-cmp", version.ref = 
 # Material3, Cupertino and Liquid Glass adaptive ui
 adaptive-ui = { group = "com.mohamedrejeb.calf", name = "calf-ui", version.ref = "calf" }
 
-# Desktop calls into each OS's own APIs (keeping the display awake)
+# Desktop calls into each OS's own APIs (keeping the display awake, locking Windows)
 jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
 
 # Testing

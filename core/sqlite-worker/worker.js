@@ -6,7 +6,7 @@ const statements = new Map();
 let nextDatabaseId = 0;
 let nextStatementId = 0;
 
-// The SAH pool keeps files in the browser's private storage without the cross-origin headers GitHub Pages can't send.
+// The SAH pool keeps files in the browser's private storage without needing cross-origin isolation headers.
 // Only one tab can hold it, so a second tab falls back to memory and forgets on close.
 const ready = sqlite3InitModule().then(async (sqlite3) => {
     try {

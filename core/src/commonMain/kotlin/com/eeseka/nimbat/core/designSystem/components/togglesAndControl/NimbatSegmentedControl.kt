@@ -47,13 +47,8 @@ data class NimbatSegmentedItem(
 )
 
 enum class NimbatSegmentedStyle {
-    /** Horizontally scrolling chips — for feed filters, tags, categories */
     SCROLLABLE_CHIPS,
-
-    /** Full-width pill with animated thumb — for settings, binary/ternary mode switches */
     FIXED_BAR,
-
-    /** Wrapping flow row — for selectable grids or multi-line categories */
     WRAPPING_CHIPS
 }
 
